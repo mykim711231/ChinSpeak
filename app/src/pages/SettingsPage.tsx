@@ -130,7 +130,7 @@ export default function SettingsPage() {
   };
 
   const onClearAll = async () => {
-    if (!confirm('모든 캐시와 학습 진도·형광펜·설정이 삭제됩니다. 계속하시겠습니까?')) return;
+    if (!confirm('캐시와 학습 진도·복습·형광펜·플래시카드 기록 및 설정을 모두 삭제할까요?')) return;
     s.setAutoDownload(false);
     await pauseOfflineDownload();
     await cancelAudioDownloads();
@@ -315,7 +315,7 @@ export default function SettingsPage() {
       </section>
 
       <section>
-        <SectionHeader title="학습 진행상황 백업" subtitle="진도·형광펜·설정을 파일로 저장하거나, 새 기기에서 복원할 수 있어요." />
+        <SectionHeader title="학습 진행상황 백업" subtitle="진도·형광펜·복습·플래시카드·설정을 파일로 저장하거나 복원해요." />
         <Card className="p-4 space-y-3">
           <p className="text-sm text-slate-500 leading-snug">
             이 앱은 서버가 없어 기록이 이 기기 안에만 저장됩니다. 기기를 바꾸거나 앱을 다시 설치하기 전에 백업해 두세요.

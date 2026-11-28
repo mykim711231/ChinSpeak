@@ -43,7 +43,7 @@ export async function clearAllCaches(): Promise<number> {
   return count;
 }
 
-const KEYS = ['chinspeak-settings', 'chinspeak-progress', 'chinspeak-highlight'];
+const KEYS = ['chinspeak-settings', 'chinspeak-progress', 'chinspeak-highlight', 'chinspeak-review', 'chinspeak-flashcards'];
 export type Backup = { app: 'chinspeak'; version: 1; exportedAt: string; data: Record<string, string> };
 
 export function exportBackup(): Backup {
@@ -56,15 +56,35 @@ export function exportBackup(): Backup {
 }
 
 export function importBackup(b: Backup): number {
-  if (b?.app !== 'chinspeak' || typeof b.data !== 'object') throw new Error('ChinSpeak 백업 파일이 아닙니다.');
-  let n = 0;
-  for (const k of KEYS) {
-    if (typeof b.data[k] === 'string') {
-      localStorage.setItem(k, b.data[k]);
-      n++;
-    }
+  if (b?.app !== 'chinspeak' || b.version !== 1 || !b.data || typeof b.data !== 'object' || Array.isArray(b.data)) {
+    throw new Error('ChinSpeak 백업 파일이 아닙니다.');
   }
-  return n;
+  const entries = KEYS.flatMap((key) => {
+    if (!Object.prototype.hasOwnProperty.call(b.data, key)) return [];
+    const value = b.data[key];
+    try {
+      if (typeof value !== 'string') throw new Error();
+      const store = JSON.parse(value);
+      if (!store?.state || typeof store.state !== 'object' || Array.isArray(store.state)) throw new Error();
+    } catch {
+      throw new Error('백업 파일에 읽을 수 없는 학습 기록이 있어요.');
+    }
+    return [{ key, value, previous: localStorage.getItem(key) }];
+  });
+
+  let applied = 0;
+  try {
+    for (const { key, value } of entries) {
+      localStorage.setItem(key, value);
+      applied++;
+    }
+  } catch {
+    const changed = entries.slice(0, applied);
+    changed.forEach(({ key }) => localStorage.removeItem(key));
+    changed.forEach(({ key, previous }) => { if (previous !== null) localStorage.setItem(key, previous); });
+    throw new Error('저장 공간을 확인한 뒤 복원을 다시 시도해 주세요.');
+  }
+  return entries.length;
 }
 
 export function resetAllUserData() {
