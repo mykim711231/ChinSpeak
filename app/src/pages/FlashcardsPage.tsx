@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { onPlaybackExit } from '../lib/playbackLifecycle';
 import { Link, useSearchParams } from 'react-router-dom';
 import Icon from '../components/Icon';
 import { loadMeta, loadVol, loadVocabularyGroups } from '../lib/contentLoader';
@@ -112,8 +113,10 @@ export default function FlashcardsPage() {
   const showNativeFirst = direction === 'native' || (direction === 'mixed' && cursor % 2 === 0);
   const autoText = autoPlay && (showNativeFirst || revealed) ? current?.term : undefined;
   useEffect(() => {
-    const timer = autoText ? window.setTimeout(() => { void speakAsync(autoText); }, 250) : undefined;
-    return () => { window.clearTimeout(timer); stopSpeak(); };
+    const timer = autoText ? window.setTimeout(() => { if (!document.hidden) void speakAsync(autoText); }, 250) : undefined;
+    const release = onPlaybackExit(() => window.clearTimeout(timer));
+    return () => {
+      release(); window.clearTimeout(timer); stopSpeak(); };
   }, [current, autoText]);
 
   const answer = (known: boolean) => {
