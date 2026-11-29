@@ -1,0 +1,306 @@
+{
+  "schemaVersion": 1,
+  "app": "ChinSpeak",
+  "lang": "zh",
+  "generatedAt": "2026-11-29",
+  "source": "ai-context",
+  "aiGenerated": true,
+  "approvedBy": "user-product-owner",
+  "languageExpertVerified": false,
+  "purpose": "Accepted AI Korean gloss fallback for single characters that have no Korean meaning in the word dictionary. Shown with an AI warning because they are not language-expert verified.",
+  "policy": {
+    "use": "fallback-only",
+    "readings": false,
+    "pinyin": false,
+    "pos": false,
+    "examples": false,
+    "audio": false,
+    "sourceReports": [
+      "reports/wordbook/gloss-review/ChinSpeak.json",
+      "reports/wordbook/gloss-review/ChinSpeak-resolved.json"
+    ],
+    "acceptedFrom": "accepted entries only; still-needs-context and rejected entries are excluded"
+  },
+  "entries": [
+    {
+      "term": "十",
+      "glosses": ["10", "열"],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "term": "天",
+      "glosses": ["날", "하늘"],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "term": "五",
+      "glosses": ["5", "다섯"],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "term": "几",
+      "glosses": ["몇", "거의"],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "term": "经",
+      "glosses": ["지나다", "경영", "이미"],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "term": "下",
+      "glosses": ["아래", "내리다", "다음"],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "term": "回",
+      "glosses": ["돌아오다", "돌려주다", "회신"],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "term": "六",
+      "glosses": ["6", "여섯"],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "term": "地",
+      "glosses": ["땅", "지역", "곳"],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "term": "七",
+      "glosses": ["7", "일곱"],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "term": "国",
+      "glosses": ["나라", "국가"],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "term": "房",
+      "glosses": ["방", "집"],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "term": "位",
+      "glosses": ["자리", "좌석", "분(사람 수)"],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "term": "办",
+      "glosses": ["처리하다", "사무소"],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "term": "韩",
+      "glosses": ["한국(韓國)", "한(국)"],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "term": "周",
+      "glosses": ["주", "주변"],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "term": "分",
+      "glosses": ["나누다", "분", "퍼센트"],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "term": "王",
+      "glosses": ["왕(성씨)", "임금"],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "term": "次",
+      "glosses": ["번", "차례"],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "term": "寄",
+      "glosses": ["보내다", "맡기다"],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "term": "邮",
+      "glosses": ["우편", "메일"],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "term": "项",
+      "glosses": ["항목", "사항"],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "term": "儿",
+      "glosses": ["아이", "~어미(구어 접미)"],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "term": "午",
+      "glosses": ["낮", "오전·오후"],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "term": "从",
+      "glosses": ["~에서", "~부터", "따르다"],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "term": "色",
+      "glosses": ["색", "색깔"],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "term": "之",
+      "glosses": ["~의", "그것"],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "term": "间",
+      "glosses": ["사이", "간", "방(객실)"],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "term": "半",
+      "glosses": ["반", "절반"],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "term": "药",
+      "glosses": ["약"],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "term": "报",
+      "glosses": ["신고하다", "보고", "표"],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "term": "期",
+      "glosses": ["기간", "때", "주기"],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "term": "复",
+      "glosses": ["다시", "회신하다", "검사하다"],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "term": "计",
+      "glosses": ["계획", "계산하다"],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    },
+    {
+      "term": "机",
+      "glosses": ["기계", "기회", "비행기"],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false
+    }
+  ]
+}

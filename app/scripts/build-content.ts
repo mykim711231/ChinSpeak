@@ -368,6 +368,28 @@ console.log(`approved examples: ${appliedExamples} applied, ${keptExamples} kept
 if (exampleConflicts.length) console.log(`example conflicts: ${exampleConflicts.join(' / ')}`);
 writeFileSync(join(OUT, 'word-dict.json'), JSON.stringify(dict));
 console.log(`dict: ${Object.keys(dict).length}`);
+// AI 뜻 대체(fallback): 뜻이 없는 글자에만 쓰인다. 앱에는 Doc/Dictionary/ai-glosses.json 사본만 내보낸다.
+type AiGlossEntry = {
+  term: string; glosses: string[]; aiGenerated: boolean; source: string;
+  approvedBy: string; languageExpertVerified: boolean;
+};
+const aiGlossesData: { app: string; entries: AiGlossEntry[] } = JSON.parse(
+  readFileSync(join(ROOT, 'Doc', 'Dictionary', 'ai-glosses.json'), 'utf8'),
+);
+if (aiGlossesData.app !== 'ChinSpeak') throw new Error(`ai-glosses app mismatch: ${aiGlossesData.app}`);
+for (const entry of aiGlossesData.entries) {
+  if (!entry.term || entry.aiGenerated !== true || entry.source !== 'ai-context') {
+    throw new Error(`invalid ai-gloss entry: ${entry.term}`);
+  }
+  if (entry.languageExpertVerified !== false) {
+    throw new Error(`ai-gloss entry must stay unverified: ${entry.term}`);
+  }
+  if (!entry.glosses?.length || entry.glosses.some(g => !g)) {
+    throw new Error(`ai-gloss entry has no gloss: ${entry.term}`);
+  }
+}
+writeFileSync(join(OUT, 'ai-glosses.json'), JSON.stringify(aiGlossesData));
+console.log(`ai-glosses: ${aiGlossesData.entries.length}`);
 writeVocabularyTopics(ROOT, volumes.flat());
 writeFileSync(join(OUT, 'lessons-meta.json'), JSON.stringify(meta));
 console.log(`meta: ${meta.length}`);

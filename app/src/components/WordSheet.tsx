@@ -53,8 +53,13 @@ export default function WordSheet() {
               </button>
               <span lang="zh-Hans" className="reading-zh">{word}</span>
               {entry.p && <span lang="zh-Latn-pinyin" className="reading-pinyin">{entry.p}</span>}
-              {entry.pos && <span className="text-xs text-slate-500">· {entry.pos}</span>}
+              {entry.pos && !entry.ai && <span className="text-xs text-slate-500">· {entry.pos}</span>}
             </div>
+            {entry.ai && (
+              <p className="mt-1 inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-800">
+                AI 생성 뜻 · 틀릴 수 있음
+              </p>
+            )}
             {primary && <p className="mt-1 text-sm text-slate-800 font-medium">{primary}</p>}
             {entry.h && <p className="mt-1 text-xs text-slate-500">{entry.h}</p>}
             {others.length > 0 && (
@@ -75,7 +80,7 @@ export default function WordSheet() {
                 {example[2] && <span>— {example[2]}</span>}
               </div>
             )}
-            <Link to={`/lesson/${entry.l}`} onClick={close} className="mt-1 inline-block text-xs text-brand underline">{entry.l} 과에서 보기</Link>
+            {entry.l && <Link to={`/lesson/${entry.l}`} onClick={close} className="mt-1 inline-block text-xs text-brand underline">{entry.l} 과에서 보기</Link>}
             {related && related.length > 0 && (
               <div className="mt-2">
                 <p className="text-xs font-semibold text-slate-500">관련 어휘</p>

@@ -4,6 +4,8 @@ export type DictEntry = {
   p: string; pos?: string; ko: string; h?: string;
   ex?: [string, string, string]; l: string; senses?: string[];
   related?: RelatedWord[];
+  /** AI가 문맥으로 만든 뜻(전문가 검증 전). 표시할 때 경고를 붙인다. */
+  ai?: true;
 };
 const B = import.meta.env.BASE_URL;
 let dictP: Promise<Record<string, DictEntry>> | null = null;
@@ -12,10 +14,36 @@ export const loadDict = (): Promise<Record<string, DictEntry>> =>
     .then((r) => (r.ok ? (r.json() as Promise<Record<string, DictEntry>>) : {}))
     .catch(() => ({} as Record<string, DictEntry>)));
 
+export type AiGlossEntry = {
+  term: string; glosses: string[]; aiGenerated: boolean; source: string;
+  approvedBy: string; languageExpertVerified: boolean;
+};
+type AiGlossData = { app?: string; entries?: AiGlossEntry[] };
+let aiP: Promise<Record<string, AiGlossEntry>> | null = null;
+export const loadAiGlosses = (): Promise<Record<string, AiGlossEntry>> =>
+  (aiP ??= fetch(`${B}data/ai-glosses.json`)
+    .then((r) => (r.ok ? (r.json() as Promise<AiGlossData>) : { entries: [] }))
+    .then((d) => Object.fromEntries((d.entries ?? []).filter((e) => e.aiGenerated && e.glosses?.length).map((e) => [e.term, e])))
+    .catch(() => ({} as Record<string, AiGlossEntry>)));
+
+/** 사전 항목이 한국어 뜻을 갖고 있는지 */
+const hasKorean = (e: DictEntry) => !!e.senses?.length || !!e.ko?.trim();
+
+/** AI 뜻으로 채운 항목. 병음·품사·예문·음성은 만들지 않는다. */
+const fromAi = (gloss: AiGlossEntry, base?: DictEntry): DictEntry => ({
+  p: base?.p ?? '',
+  pos: base?.pos,
+  h: base?.h,
+  l: base?.l ?? '',
+  ko: gloss.glosses[0],
+  senses: gloss.glosses,
+  ai: true,
+});
+
 export type Hit = { word: string; entry: DictEntry };
 /** sentence 의 idx 번째 글자를 포함하는 단어들을 긴 것부터 반환 */
 export async function lookup(sentence: string, idx: number): Promise<Hit[]> {
-  const d = await loadDict();
+  const [d, ai] = await Promise.all([loadDict(), loadAiGlosses()]);
   const chars = [...sentence];
   const hits: Hit[] = [];
   const seen = new Set<string>();
@@ -24,6 +52,13 @@ export async function lookup(sentence: string, idx: number): Promise<Hit[]> {
       const w = chars.slice(s, s + len).join('');
       if (d[w] && !seen.has(w)) { seen.add(w); hits.push({ word: w, entry: d[w] }); }
     }
+  }
+  // 그 글자의 사전 항목에 한국어 뜻이 없을 때만 AI 뜻으로 대체한다.
+  const ch = chars[idx];
+  if (ch && ai[ch] && (!d[ch] || !hasKorean(d[ch]))) {
+    const hit = hits.find((h) => h.word === ch);
+    if (hit) hit.entry = fromAi(ai[ch], hit.entry);
+    else hits.push({ word: ch, entry: fromAi(ai[ch]) });
   }
   return hits;
 }
