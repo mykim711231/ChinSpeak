@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { lookup, type Hit } from '../lib/dict';
-import { speak } from '../lib/tts';
+import { speakAsync, stopSpeak } from '../lib/tts';
 import { useWordSheet } from '../stores/useWordSheet';
 import Icon from './Icon';
 
@@ -9,8 +9,14 @@ import Icon from './Icon';
 export default function WordSheet() {
   const { target, close } = useWordSheet();
   const [hits, setHits] = useState<Hit[] | null>(null);
+  const [playing, setPlaying] = useState<string | null>(null);
+  const playToken = useRef(0);
+  const playingKey = useRef<string | null>(null);
 
   useEffect(() => {
+    playingKey.current = null;
+    playToken.current++;
+    setPlaying(null);
     setHits(null);
     if (!target) return;
     let off = false;
@@ -23,9 +29,52 @@ export default function WordSheet() {
     window.addEventListener('keydown', k);
     return () => window.removeEventListener('keydown', k);
   }, [target, close]);
+  useEffect(() => () => { playToken.current++; }, []);
 
   if (!target) return null;
   const ch = [...target.zh][target.idx];
+
+  const play = (key: string, text: string) => {
+    if (playingKey.current === key) {
+      playingKey.current = null;
+      playToken.current++;
+      stopSpeak();
+      setPlaying(null);
+      return;
+    }
+    const my = ++playToken.current;
+    playingKey.current = key;
+    setPlaying(key);
+    void speakAsync(text).then(() => {
+      if (playToken.current !== my) return;
+      playingKey.current = null;
+      setPlaying(null);
+    });
+  };
+
+  const audioButton = (text: string, kind: 'char' | 'word' | 'example', noun: '글자' | '단어' | '예문') => {
+    const key = `${kind}:${text}`;
+    const on = playing === key;
+    const focus = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-2';
+    if (kind === 'example') {
+      const label = `예문 ${on ? '멈추기' : '듣기'}`;
+      return (
+        <button type="button" onClick={() => play(key, text)} aria-pressed={on} aria-label={label} title={label}
+          className={`inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-full bg-brand px-3 text-sm font-medium text-white ${focus}`}>
+          <Icon name={on ? 'stop' : 'speaker'} size={16} />
+          <span>{on ? '예문 멈추기' : '예문 듣기'}</span>
+        </button>
+      );
+    }
+    const label = `${noun} 발음 ${on ? '멈추기' : '듣기'}`;
+    return (
+      <button type="button" onClick={() => play(key, text)} aria-pressed={on} aria-label={label} title={label}
+        className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand text-white ${focus}`}>
+        <Icon name={on ? 'stop' : 'speaker'} size={20} />
+      </button>
+    );
+  };
+
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40" onClick={close}>
       <div role="dialog" aria-modal="true" aria-label="단어장" onClick={(e) => e.stopPropagation()}
@@ -36,10 +85,7 @@ export default function WordSheet() {
             className="shrink-0 rounded-full border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700">닫기</button>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <button type="button" aria-label="글자 듣기" onClick={() => speak(ch)}
-            className="inline-flex items-center gap-2 rounded-full bg-brand px-4 py-2 text-sm font-semibold text-white">
-            <Icon name="speaker" size={15} /> 발음
-          </button>
+          {audioButton(ch, 'char', '글자')}
           <span lang="zh-Hans" className="font-hanzi text-2xl font-semibold text-slate-900">{ch}</span>
           {target.py && <span lang="zh-Latn-pinyin" className="font-pinyin text-sm text-slate-600">{target.py}</span>}
         </div>
@@ -56,10 +102,7 @@ export default function WordSheet() {
           return (
           <div key={word} className="rounded-xl border border-slate-200 p-3 space-y-2">
             <div className="flex flex-wrap items-center gap-2">
-              <button type="button" aria-label={`${word} 듣기`} onClick={() => speak(word)}
-                className="w-8 h-8 shrink-0 rounded-full bg-brand text-white flex items-center justify-center">
-                <Icon name="speaker" size={14} />
-              </button>
+              {audioButton(word, 'word', '단어')}
               <span lang="zh-Hans" className="font-hanzi text-2xl font-semibold text-slate-900">{word}</span>
               {pinyin && <span lang="zh-Latn-pinyin" className="font-pinyin text-sm text-slate-600">{pinyin}</span>}
               {entry.pos && !entry.ai && <span className="text-xs text-slate-500">· {entry.pos}</span>}
@@ -81,12 +124,11 @@ export default function WordSheet() {
             )}
             {example && (
               <div className="rounded-xl bg-slate-50 p-3">
-                <button type="button" aria-label="예문 듣기" onClick={() => speak(example[0])}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-brand">
-                  <Icon name="speaker" size={13} /> 예문
-                </button>
-                <p lang="zh-Hans" className="mt-1 font-hanzi text-lg leading-relaxed text-slate-900">{example[0]}</p>
-                {example[1] && <p lang="zh-Latn-pinyin" className="font-pinyin text-sm text-slate-600">{example[1]}</p>}
+                <div className="flex flex-wrap items-center gap-2">
+                  {audioButton(example[0], 'example', '예문')}
+                  <p lang="zh-Hans" className="font-hanzi text-lg leading-relaxed text-slate-900">{example[0]}</p>
+                </div>
+                {example[1] && <p lang="zh-Latn-pinyin" className="mt-1 font-pinyin text-sm text-slate-600">{example[1]}</p>}
                 <p className="text-sm text-slate-600">— {example[2]}</p>
               </div>
             )}
