@@ -96,11 +96,6 @@ export default function WordSheet() {
               {pinyin && <span lang="zh-Latn-pinyin" className="font-pinyin text-sm text-slate-600">{pinyin}</span>}
               {entry.pos && !entry.ai && <span className="text-xs text-slate-500">· {entry.pos}</span>}
             </div>
-            {entry.ai && (
-              <p className="inline-flex rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-900">
-                AI 생성 뜻 · 틀릴 수 있음
-              </p>
-            )}
             <p className="text-base font-medium text-slate-900">{primary}</p>
             {entry.h && <p className="text-xs text-slate-500">어원 · {entry.h}</p>}
             {others.length > 0 && (

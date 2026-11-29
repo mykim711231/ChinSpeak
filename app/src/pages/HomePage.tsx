@@ -73,11 +73,6 @@ export default function HomePage() {
         </button>
       )}
 
-      <div role="note" className="rounded-2xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
-        <p className="font-semibold inline-flex items-center gap-1.5"><Icon name="alert" size={16} /> AI 생성 뜻 안내</p>
-        <p className="mt-0.5">AI가 생성한 뜻이 포함되어 있어 틀릴 수 있습니다.</p>
-      </div>
-
       <div className="flex items-center gap-2">
         <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-200 bg-brand-50 text-brand text-sm font-semibold px-3 py-1" aria-label={`연속 학습 ${streak}일`}>
           <Icon name="flame" size={16} /> 연속 학습 {streak}일

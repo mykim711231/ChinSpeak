@@ -14,16 +14,13 @@ export const loadDict = (): Promise<Record<string, DictEntry>> =>
     .then((r) => (r.ok ? (r.json() as Promise<Record<string, DictEntry>>) : {}))
     .catch(() => ({} as Record<string, DictEntry>)));
 
-export type AiGlossEntry = {
-  term: string; glosses: string[]; aiGenerated: boolean; source: string;
-  approvedBy: string; languageExpertVerified: boolean;
-};
+export type AiGlossEntry = { term: string; glosses: string[] };
 type AiGlossData = { app?: string; entries?: AiGlossEntry[] };
 let aiP: Promise<Record<string, AiGlossEntry>> | null = null;
 export const loadAiGlosses = (): Promise<Record<string, AiGlossEntry>> =>
   (aiP ??= fetch(`${B}data/ai-glosses.json`)
     .then((r) => (r.ok ? (r.json() as Promise<AiGlossData>) : { entries: [] }))
-    .then((d) => Object.fromEntries((d.entries ?? []).filter((e) => e.aiGenerated && e.glosses?.length).map((e) => [e.term, e])))
+    .then((d) => Object.fromEntries((d.entries ?? []).filter((e) => !!e.glosses?.length).map((e) => [e.term, e])))
     .catch(() => ({} as Record<string, AiGlossEntry>)));
 
 /** 공개 가능한 한국어 뜻을 갖고 있는지 (빈 문자열 뜻은 없는 것으로 본다) */
