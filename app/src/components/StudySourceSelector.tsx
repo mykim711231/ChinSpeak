@@ -9,9 +9,9 @@ export default function StudySourceSelector({ value, onChange, lesson }: {
       <span className="w-full text-sm font-semibold">학습 대상</span>
       {STUDY_SOURCES.map(({ value: source, label }) => (
         <button key={source} type="button" aria-pressed={value === source}
-          disabled={!!lesson && source !== 'memory' && studyLines(lesson, source).length === 0}
+          disabled={!!lesson && studyLines(lesson, source).length === 0}
           onClick={() => { if (value !== source) onChange(source); }}
-          className={`flex-1 whitespace-nowrap rounded-full border px-3 py-2 text-sm font-semibold disabled:opacity-40 ${value === source ? 'border-brand bg-brand text-white' : 'border-slate-200 bg-white text-slate-600'}`}>
+          className={`flex-1 whitespace-nowrap rounded-full border px-1 py-2 text-xs sm:px-3 sm:text-sm font-semibold disabled:opacity-40 ${value === source ? 'border-brand bg-brand text-white' : 'border-slate-200 bg-white text-slate-600'}`}>
           {label}
         </button>
       ))}

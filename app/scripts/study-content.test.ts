@@ -36,16 +36,18 @@ test('old expression links resolve to the original turn or the appended expressi
   assert.equal(placements.get('pattern-3')?.key, 'pattern-2');
 });
 
-test('vocabulary uses the lesson or supplied group vocabulary in order', () => {
-  assert.deepEqual(studyLines(lesson, 'vocab').map(({ verse }) => verse.zh), ['你好']);
-  assert.deepEqual(studyLines(lesson, 'memory', [verse('下午好'), verse('早上好')]).map(({ verse }) => verse.zh), ['下午好', '早上好']);
-  assert.deepEqual(studyLines(lesson, 'memory'), []);
+test('combined target plays basic dialogue, extras, then applied dialogue', () => {
+  const lines = studyLines(lesson, 'combined');
+  assert.deepEqual(lines.map(({ verse }) => verse.zh), ['你好！最近忙吗？', '我刚到。', '我很好。']);
+  assert.equal(lines.at(-1)?.speaker, 'B');
+  const withoutApplied = { ...lesson, dialogs: lesson.dialogs.slice(0, 1) };
+  assert.deepEqual(studyLines(withoutApplied, 'combined'), studyLines(withoutApplied, 'basic'));
 });
 
 test('old URLs and saved choices retain a valid target', () => {
-  for (const source of ['basic', 'applied', 'vocab', 'memory'] as const) assert.equal(parseStudySource(source), source);
-  for (const source of ['dialog', 'text', 'phrases', 'pattern', 'all']) assert.equal(parseStudySource(source), 'basic');
-  assert.equal(parseStudySource('topic'), 'memory');
-  assert.equal(parseStudySource(null, 'vocab'), 'vocab');
+  for (const source of ['basic', 'applied', 'combined'] as const) assert.equal(parseStudySource(source), source);
+  for (const source of ['dialog', 'text', 'phrases', 'pattern', 'vocab', 'memory', 'topic']) assert.equal(parseStudySource(source), 'basic');
+  assert.equal(parseStudySource('all'), 'combined');
+  assert.equal(parseStudySource(null, 'combined'), 'combined');
   assert.equal(parseStudySource('invalid', 'applied'), 'applied');
 });

@@ -3,7 +3,7 @@ import { persist } from 'zustand/middleware';
 import { toLocalDateKey } from '../lib/date';
 import type { MasterySource } from '../types/lesson';
 
-type RecordedSource = MasterySource | 'all' | 'dialog' | 'text' | 'phrases' | 'pattern';
+type RecordedSource = MasterySource | 'all' | 'dialog' | 'text' | 'phrases' | 'pattern' | 'vocab' | 'memory';
 type MasteryResult = { score: number; at: string };
 
 type P = {
@@ -31,6 +31,7 @@ export const isUnlocked = (s: Pick<P, 'mastered' | 'dailyDone'>, id: string) => 
 export const getMasteryResult = (s: Pick<P, 'mastered' | 'masteryBySource'>, id: string, source: MasterySource) => {
   const bySource = s.masteryBySource[id];
   if (bySource?.[source]) return bySource[source];
+  if (source === 'combined') return bySource?.all;
   if (source === 'basic' || source === 'applied') return bySource?.all ?? bySource?.dialog ?? bySource?.text
     ?? (source === 'basic' && !bySource ? s.mastered[id] : undefined);
 };

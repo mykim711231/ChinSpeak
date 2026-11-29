@@ -4,7 +4,7 @@ import { loadLesson, loadMeta, loadVocabularyGroups } from '../lib/contentLoader
 import { speak } from '../lib/tts';
 import ChunkCard from '../components/ChunkCard';
 import { lessonDialogues } from '../lib/lessonDialogues';
-import { parseStudySource, STUDY_SOURCES, studySourceLabel, vocabularyVerse } from '../lib/studyContent';
+import { LESSON_TABS, lessonTabLabel, parseLessonTab, parseStudySource, vocabularyVerse, type LessonTab } from '../lib/studyContent';
 import Icon from '../components/Icon';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import { useProgressStore } from '../stores/useProgressStore';
@@ -12,9 +12,9 @@ import { useLessonPlayback } from '../hooks/useLessonPlayback';
 import { usePlaybackFollow } from '../hooks/usePlaybackFollow';
 import { DIALOG_PASSES, LISTENING_GUIDE, VOCAB_GUIDE, VOCAB_PASSES } from '../lib/learningListening';
 import { isBasicMode } from '../lib/compatibility';
-import type { Lesson, LessonMeta, StudySource, Vocab, VocabularyGroup } from '../types/lesson';
+import type { Lesson, LessonMeta, Vocab, VocabularyGroup } from '../types/lesson';
 
-type Tab = StudySource;
+type Tab = LessonTab;
 
 const chip = (on: boolean) =>
   `px-3 py-1 rounded-full text-sm border ${
@@ -33,7 +33,7 @@ export default function LessonPage() {
   const placement = target && dialogue?.placements.get(target[0]);
   const focus = placement?.key ?? target?.[0];
   const dialogueTab = dialogue && Number(focus?.split('-')[1]) >= basicTurns ? 'applied' : 'basic';
-  const focusTab = placement?.tab ?? (target?.[1] === 'dialog' ? dialogueTab : parseStudySource(target?.[1] ?? params.get('tab')));
+  const focusTab = placement?.tab ?? (target?.[1] === 'dialog' ? dialogueTab : parseLessonTab(target?.[1] ?? params.get('tab')));
   const [meta, setMeta] = useState<LessonMeta[]>([]);
   const [tab, setTab] = useState<Tab>(focusTab);
   const [loadedGroups, setLoadedGroups] = useState<{ id: string; groups: VocabularyGroup[] } | null>(null);
@@ -68,7 +68,7 @@ export default function LessonPage() {
   const follow = usePlaybackFollow(playing, scope, !!lesson);
   const caption = display ?? { showZh, showPinyin, showKo };
   const passCount = passList.length;
-  const tabLabel = studySourceLabel(tab);
+  const tabLabel = lessonTabLabel(tab);
   const selectTab = (next: Tab): void => {
     if (next === tab) return;
     stopAll();
@@ -194,12 +194,12 @@ export default function LessonPage() {
 
       <div ref={follow.controlsRef} role="group" aria-label="학습 도구" className="sticky z-20 flex flex-wrap items-center gap-2 bg-paper py-1">
         {!basic && (
-          <Link to={`/daily?id=${lesson.id}&source=${tab}`} className="inline-flex items-center gap-1.5 rounded-full bg-brand text-white text-sm font-semibold px-3 py-1">
+          <Link to={`/daily?id=${lesson.id}&source=${parseStudySource(tab)}`} className="inline-flex items-center gap-1.5 rounded-full bg-brand text-white text-sm font-semibold px-3 py-1">
             <Icon name="timer" size={14} /> 10분 데일리
           </Link>
         )}
         {!basic && (
-          <Link to={`/lesson/${lesson.id}/mastery?source=${tab}`} className="inline-flex items-center gap-1.5 rounded-full bg-brand text-white text-sm font-semibold px-3 py-1">
+          <Link to={`/lesson/${lesson.id}/mastery?source=${parseStudySource(tab)}`} className="inline-flex items-center gap-1.5 rounded-full bg-brand text-white text-sm font-semibold px-3 py-1">
             <Icon name="target" size={14} /> 심화 학습
           </Link>
         )}
@@ -237,7 +237,7 @@ export default function LessonPage() {
       </p>
 
       <div role="tablist" aria-label="레슨 영역" className="flex gap-1 overflow-x-auto overflow-y-hidden border-b border-slate-200">
-        {STUDY_SOURCES.map(({ value: key, label }) => (
+        {LESSON_TABS.map(({ value: key, label }) => (
           <button
             key={key}
             type="button"

@@ -10,8 +10,7 @@ import { useOfflineStore } from '../stores/useOfflineStore';
 import Icon from '../components/Icon';
 import LessonSelect from '../components/LessonSelect';
 import type { Lesson, LessonMeta, MasterySource, Verse } from '../types/lesson';
-import { useStudyLines } from '../hooks/useStudyLines';
-import { studySourceLabel, studyTargetText, type StudyLine } from '../lib/studyContent';
+import { studyLines, studySourceLabel, studyTargetText, type StudyLine } from '../lib/studyContent';
 import HanText from '../components/HanText';
 import { alignChars } from '../lib/pinyin';
 import { Toggle } from '../components/ui';
@@ -90,7 +89,7 @@ function MasteryContent({ id, source, onSourceChange }: { id: string; source: Ma
   const { markMastered, setLast } = prog;
   const level = useSettingsStore((s) => s.level);
   const { showMeaningUnits, toggle } = useSettingsStore();
-  const lines = useStudyLines(lesson, source);
+  const lines = useMemo(() => lesson ? studyLines(lesson, source) : [], [lesson, source]);
   const all = usePlayAll(lines);
   const shadow = useShadowing(lines, all.stop);
   const follow = usePlaybackFollow(stage === 2 ? all.playing : -1, `${lesson?.id ?? ''}:${source}:${stage}`);

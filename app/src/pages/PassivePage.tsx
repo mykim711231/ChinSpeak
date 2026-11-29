@@ -7,7 +7,6 @@ import { useSettingsStore } from '../stores/useSettingsStore';
 import { useOfflineStore } from '../stores/useOfflineStore';
 import Icon from '../components/Icon';
 import type { LessonMeta } from '../types/lesson';
-import { loadStudyMemory } from '../lib/studyMemory';
 import { studyLines, studySourceLabel, studyTargetText } from '../lib/studyContent';
 import { useStudySource } from '../hooks/useStudySource';
 import StudySourceSelector from '../components/StudySourceSelector';
@@ -90,9 +89,7 @@ export default function PassivePage() {
         navigator.mediaSession.metadata = new MediaMetadata({ title: `${lesson.no}. ${lesson.titleZh} · ${studySourceLabel(source)}`, artist: 'ChinSpeak', album: `Vol.${lesson.vol}` });
         navigator.mediaSession.playbackState = 'playing';
       }
-      const memory = source === 'memory' ? await loadStudyMemory(id) : undefined;
-      if (signal.aborted) return;
-      const lines = studyLines(lesson, source, memory);
+      const lines = studyLines(lesson, source);
       const position = checkpoint.current;
       const offset = position?.id === id && position.selection === source ? position.index : 0;
       let played = offset;

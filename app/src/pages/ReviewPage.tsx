@@ -4,7 +4,7 @@ import { loadLesson } from '../lib/contentLoader';
 import { dueCards, useReviewStore } from '../stores/useReviewStore';
 import RecallDeck from '../components/RecallDeck';
 import { QuizRun } from './MasteryPage';
-import { studyLines, type StudyLine } from '../lib/studyContent';
+import { studyLines, vocabularyVerse, type StudyLine } from '../lib/studyContent';
 import { loadStudyMemory } from '../lib/studyMemory';
 import type { ReviewKind } from '../lib/srs';
 
@@ -33,17 +33,14 @@ export default function ReviewPage() {
       for (const c of all) {
         const lesson = await loadLesson(c.lessonId);
         if (!lesson) continue;
-        const candidates = [
-          ...studyLines(lesson, 'basic'),
-          ...studyLines(lesson, 'applied'),
-          ...studyLines(lesson, 'vocab'),
-        ];
+        const candidates = studyLines(lesson, 'combined');
+        candidates.push(...lesson.vocab.map((word): StudyLine => ({ verse: vocabularyVerse(word), source: 'vocab' })));
         others.push(...candidates);
         const current = candidates.find(({ verse }) => verse.zh === c.zh);
         const historical = lesson.patterns.flatMap((group) => group.examples).find((verse) => verse.zh === c.zh);
-        const line = current ?? (historical ? { verse: historical, source: 'dialog' as const } :
-          studyLines(lesson, 'memory', await loadStudyMemory(lesson.id)).find(({ verse }) => verse.zh === c.zh));
-        if (line) out.push({ ...line, lessonId: c.lessonId });
+        const verse = historical ?? (!current ? (await loadStudyMemory(lesson.id)).find((word) => word.zh === c.zh) : undefined);
+        if (current) out.push({ ...current, lessonId: c.lessonId });
+        else if (verse) out.push({ verse, source: historical ? 'dialog' : 'vocab', lessonId: c.lessonId });
       }
       if (active) { setExtra(others); setLines(out); }
     })();

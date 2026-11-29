@@ -10,7 +10,7 @@ import LessonSelect from '../components/LessonSelect';
 import { Toggle } from '../components/ui';
 import type { LessonMeta } from '../types/lesson';
 import { useStudySource } from '../hooks/useStudySource';
-import { studySourceLabel } from '../lib/studyContent';
+import { parseLessonTab, studySourceLabel } from '../lib/studyContent';
 import { isBasicMode } from '../lib/compatibility';
 import { dueCards, useReviewStore } from '../stores/useReviewStore';
 
@@ -40,7 +40,7 @@ export default function StudyPage() {
       <StudySourceSelector value={source} onChange={setSource} />
 
       {basic ? (
-        <Link to={sel ? `/lesson/${sel}?tab=${source}` : '/path'} className={card}>
+        <Link to={sel ? `/lesson/${sel}?tab=${parseLessonTab(source)}` : '/path'} className={card}>
           <Icon name="map" size={26} className="text-brand flex-none" />
           <span className="min-w-0 flex-1"><b className="block">교재 학습</b><span className="block text-xs text-slate-500">대화와 단어 전체 듣기</span></span>
           <Icon name="arrowRight" size={18} className="text-slate-400" />
@@ -65,15 +65,6 @@ export default function StudyPage() {
       </Link>
 
       </>}
-      <Link to={sel ? `/lesson/${sel}/practice` : '/path'} className={card}>
-        <Icon name="repeat" size={26} className="text-brand flex-none" />
-        <span className="min-w-0 flex-1">
-          <b className="block">롤플레이 연습</b>
-          <span className="block text-xs text-slate-500">과별 상황과 필수 표현을 확인하고 역할을 맡아 말해요.</span>
-        </span>
-        <Icon name="arrowRight" size={18} className="text-slate-400" />
-      </Link>
-
       {!basic && <Link to="/review" className={card}>
         <Icon name="repeat" size={26} className="text-brand flex-none" />
         <span className="min-w-0 flex-1">

@@ -10,8 +10,7 @@ import { useSettingsStore } from '../stores/useSettingsStore';
 import { useOfflineStore } from '../stores/useOfflineStore';
 import Icon from '../components/Icon';
 import type { Lesson, LessonMeta, StudySource, Verse } from '../types/lesson';
-import { useStudyLines } from '../hooks/useStudyLines';
-import { studyTargetText } from '../lib/studyContent';
+import { studyLines, studyTargetText } from '../lib/studyContent';
 import { useStudySource } from '../hooks/useStudySource';
 import StudySourceSelector from '../components/StudySourceSelector';
 import HanText from '../components/HanText';
@@ -48,7 +47,7 @@ export default function DailyPage() {
   const stepRef = useRef(0);
   const cursor = useRef(0);
   stepRef.current = step;
-  const lines = useStudyLines(lesson, source);
+  const lines = useMemo(() => lesson ? studyLines(lesson, source) : [], [lesson, source]);
 
   useEffect(() => { void loadMeta().then(setMeta); }, []);
   const rec = useMemo(() => recommendLesson(meta, prog, level), [meta, prog.last, prog.mastered, prog.dailyDone, level]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -202,7 +201,7 @@ export default function DailyPage() {
           <div className="rounded-2xl border border-slate-200 bg-white p-4 min-h-40 space-y-2">
             {v && (
               <div className={cur.blur ? 'blur-md select-none' : ''} aria-hidden={cur.blur}>
-                <p className="text-xs text-slate-500 mb-2">{line.source === 'vocab' ? '단어' : '대화'}{line.speaker ? ` · ${line.speaker}` : ''}</p>
+                <p className="text-xs text-slate-500 mb-2">대화{line.speaker ? ` · ${line.speaker}` : ''}</p>
                 {step === 2 || step === 3 ? (
                   <div className="flex flex-wrap gap-2">
                     {v.chunks.map((c) => {
