@@ -42,7 +42,7 @@ export default function LessonPage() {
   const [loadedGroups, setLoadedGroups] = useState<{ id: string; groups: VocabularyGroup[] } | null>(null);
   const settings = useSettingsStore();
   const { showZh, showPinyin, showKo, showMeaningUnits, toggle } = settings;
-  const { done, markDone, markUndone, setLast } = useProgressStore();
+  const setLast = useProgressStore((state) => state.setLast);
   const basic = isBasicMode();
   const loaded = loadedGroups?.id === id;
   const memoryGroups = loaded ? loadedGroups.groups : [];
@@ -229,10 +229,6 @@ export default function LessonPage() {
             <Icon name={playing >= 0 && !learning ? 'stop' : 'play'} size={14} /> {playing >= 0 && !learning ? '멈추기' : `${tabLabel} 전체 듣기`}
           </button>
         )}
-        <button type="button" aria-pressed={!!done[id]} onClick={() => done[id] ? markUndone(id) : markDone(id)}
-          className={`ml-auto rounded-full border px-3 py-1 text-sm font-semibold ${done[id] ? 'border-brand bg-brand text-white' : 'border-brand text-brand'}`}>
-          {done[id] ? '완료됨' : '학습 완료'}
-        </button>
         {playing >= 0 && (
           <span role="status" className="basis-full rounded-lg border border-brand bg-white px-3 py-1.5 text-xs text-brand">
             {learning ? `${(pass ?? 0) + 1}/${passCount}회 · ${passLabel} · ` : '재생 중 '}
