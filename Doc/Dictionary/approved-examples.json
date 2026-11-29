@@ -26941,6 +26941,327 @@
         "taskUpdatedAt": "2026-11-29T08:33:58.768200+00:00",
         "note": " | user approved; not language-expert verified"
       }
+    },
+    {
+      "word": "三",
+      "text": "三晚。",
+      "pinyin": "sān wǎn。",
+      "ko": "3박입니다.",
+      "provenance": {
+        "taskId": "chinspeak:三:example",
+        "candidateRef": "reports/wordbook/review/ChinSpeak.json#三#1",
+        "sourceRef": "ChinSpeak/app/public/data/lessons-vol3.json#v3-03",
+        "candidateSource": {
+          "lessonId": "v3-03",
+          "field": "text",
+          "index": 2
+        },
+        "match": "exact",
+        "approvalType": "product_owner",
+        "status": "approved",
+        "reviewer": "user",
+        "taskUpdatedAt": "2026-11-29T09:14:41.021Z",
+        "note": "language-review medium correction: original applied example used 三 inside 三十八 (=38); recovered accepted candidate where 三 is the stated number 3.",
+        "languageReviewRef": "reports/wordbook/language-review/ChinSpeak.json#三"
+      }
+    },
+    {
+      "word": "菜",
+      "text": "如果菜上得太慢，可以先上凉菜吗？",
+      "pinyin": "rú guǒ cài shàng de tài màn， kě yǐ xiān shàng liáng cài ma？",
+      "ko": "음식이 너무 늦게 나오면 먼저 냉채를 주실 수 있습니까?",
+      "provenance": {
+        "taskId": "chinspeak:菜:example",
+        "candidateRef": "reports/wordbook/review/ChinSpeak.json#菜#0",
+        "sourceRef": "ChinSpeak/app/public/data/lessons-vol2.json#v2-01",
+        "candidateSource": {
+          "lessonId": "v2-01",
+          "field": "text",
+          "index": 6
+        },
+        "match": "exact",
+        "approvalType": "product_owner",
+        "status": "approved",
+        "reviewer": "user",
+        "taskUpdatedAt": "2026-11-29T09:14:41.021Z",
+        "note": "language-review medium correction: removed wǒ men from pinyin; Chinese text has no 我们.",
+        "languageReviewRef": "reports/wordbook/language-review/ChinSpeak.json#菜"
+      },
+      "correction": {
+        "type": "pinyin",
+        "original": {
+          "text": "如果菜上得太慢，可以先上凉菜吗？",
+          "pinyin": "rú guǒ cài shàng de tài màn， wǒ men kě yǐ xiān shàng liáng cài ma？",
+          "ko": "음식이 너무 늦게 나오면 먼저 냉채를 주실 수 있습니까?"
+        },
+        "appliedBy": "language-review medium/low restoration"
+      }
+    },
+    {
+      "word": "得",
+      "text": "如果菜上得太慢，可以先上凉菜吗？",
+      "pinyin": "rú guǒ cài shàng de tài màn， kě yǐ xiān shàng liáng cài ma？",
+      "ko": "음식이 너무 늦게 나오면 먼저 냉채를 주실 수 있습니까?",
+      "provenance": {
+        "taskId": "chinspeak:得:example",
+        "candidateRef": "reports/wordbook/review/ChinSpeak.json#得#0",
+        "sourceRef": "ChinSpeak/app/public/data/lessons-vol2.json#v2-01",
+        "candidateSource": {
+          "lessonId": "v2-01",
+          "field": "text",
+          "index": 6
+        },
+        "match": "exact",
+        "approvalType": "product_owner",
+        "status": "approved",
+        "reviewer": "user",
+        "taskUpdatedAt": "2026-11-29T09:14:41.021Z",
+        "note": "language-review medium correction: removed wǒ men from pinyin; Chinese text has no 我们.",
+        "languageReviewRef": "reports/wordbook/language-review/ChinSpeak.json#得"
+      },
+      "correction": {
+        "type": "pinyin",
+        "original": {
+          "text": "如果菜上得太慢，可以先上凉菜吗？",
+          "pinyin": "rú guǒ cài shàng de tài màn， wǒ men kě yǐ xiān shàng liáng cài ma？",
+          "ko": "음식이 너무 늦게 나오면 먼저 냉채를 주실 수 있습니까?"
+        },
+        "appliedBy": "language-review medium/low restoration"
+      }
+    },
+    {
+      "word": "太慢",
+      "text": "如果菜上得太慢，可以先上凉菜吗？",
+      "pinyin": "rú guǒ cài shàng de tài màn， kě yǐ xiān shàng liáng cài ma？",
+      "ko": "음식이 너무 늦게 나오면 먼저 냉채를 주실 수 있습니까?",
+      "provenance": {
+        "taskId": "chinspeak:太慢:example",
+        "candidateRef": "reports/wordbook/review/ChinSpeak.json#太慢#0",
+        "sourceRef": "ChinSpeak/app/public/data/lessons-vol2.json#v2-01",
+        "candidateSource": {
+          "lessonId": "v2-01",
+          "field": "text",
+          "index": 6
+        },
+        "match": "exact",
+        "approvalType": "product_owner",
+        "status": "approved",
+        "reviewer": "user",
+        "taskUpdatedAt": "2026-11-29T09:14:41.021Z",
+        "note": "language-review medium correction: removed wǒ men from pinyin; Chinese text has no 我们.",
+        "languageReviewRef": "reports/wordbook/language-review/ChinSpeak.json#太慢"
+      },
+      "correction": {
+        "type": "pinyin",
+        "original": {
+          "text": "如果菜上得太慢，可以先上凉菜吗？",
+          "pinyin": "rú guǒ cài shàng de tài màn， wǒ men kě yǐ xiān shàng liáng cài ma？",
+          "ko": "음식이 너무 늦게 나오면 먼저 냉채를 주실 수 있습니까?"
+        },
+        "appliedBy": "language-review medium/low restoration"
+      }
+    },
+    {
+      "word": "二",
+      "text": "因为两个三声连读，前一个变二声。",
+      "pinyin": "yīn wèi liǎng gè sān shēng lián dú， qián yí gè biàn èr shēng。",
+      "ko": "3성이 연속되면 앞의 3성이 2성으로 변하기 때문입니다.",
+      "provenance": {
+        "taskId": "chinspeak:二:example",
+        "candidateRef": "reports/wordbook/review/ChinSpeak.json#二#2",
+        "sourceRef": "ChinSpeak/app/public/data/lessons-vol6.json#v6-08",
+        "candidateSource": {
+          "lessonId": "v6-08",
+          "field": "text",
+          "index": 1
+        },
+        "match": "exact",
+        "approvalType": "product_owner",
+        "status": "approved",
+        "reviewer": "user",
+        "taskUpdatedAt": "2026-11-29T09:14:41.021Z",
+        "note": "language-review low correction: original applied example used 二 as a 2-jiao component inside 七块二; recovered accepted candidate where 二 is the numeral 2 (二声, second tone).",
+        "languageReviewRef": "reports/wordbook/language-review/ChinSpeak.json#二"
+      }
+    },
+    {
+      "word": "两百",
+      "text": "地下二层，消费满两百免停车费。",
+      "pinyin": "dì xià èr céng， xiāo fèi mǎn liǎng bǎi miǎn tíng chē fèi。",
+      "ko": "지하 2층이고, 200위안 이상 구매하면 주차비가 무료입니다.",
+      "provenance": {
+        "taskId": "chinspeak:两百:example",
+        "candidateRef": "reports/wordbook/review/ChinSpeak.json#两百#1",
+        "sourceRef": "ChinSpeak/app/public/data/lessons-vol3.json#v3-14",
+        "candidateSource": {
+          "lessonId": "v3-14",
+          "field": "text",
+          "index": 5
+        },
+        "match": "exact",
+        "approvalType": "product_owner",
+        "status": "approved",
+        "reviewer": "user",
+        "taskUpdatedAt": "2026-11-29T09:14:41.021Z",
+        "note": "language-review medium correction: original applied example used 两百二 (=220); recovered accepted candidate where 两百 is exactly 200.",
+        "languageReviewRef": "reports/wordbook/language-review/ChinSpeak.json#两百"
+      }
+    },
+    {
+      "word": "一个月",
+      "text": "这个，一个月三十G。",
+      "pinyin": "zhè ge， yí gè yuè sān shí G。",
+      "ko": "이것은 한 달에 30GB입니다.",
+      "provenance": {
+        "taskId": "chinspeak:一个月:example",
+        "candidateRef": "reports/wordbook/review/ChinSpeak.json#一个月#0",
+        "sourceRef": "ChinSpeak/app/public/data/lessons-vol2.json#v2-20",
+        "candidateSource": {
+          "lessonId": "v2-20",
+          "field": "text",
+          "index": 3
+        },
+        "match": "exact",
+        "approvalType": "product_owner",
+        "status": "approved",
+        "reviewer": "user",
+        "taskUpdatedAt": "2026-11-29T09:14:41.021Z",
+        "note": "language-review low correction: punctuation-only fix (added comma after 这个) to separate topic and measure phrase.",
+        "languageReviewRef": "reports/wordbook/language-review/ChinSpeak.json#一个月"
+      },
+      "correction": {
+        "type": "punctuation",
+        "original": {
+          "text": "这个一个月三十G。",
+          "pinyin": "zhè ge yí gè yuè sān shí G。",
+          "ko": "이것은 한 달에 30GB입니다."
+        },
+        "appliedBy": "language-review medium/low restoration"
+      }
+    },
+    {
+      "word": "三十",
+      "text": "这个，一个月三十G。",
+      "pinyin": "zhè ge， yí gè yuè sān shí G。",
+      "ko": "이것은 한 달에 30GB입니다.",
+      "provenance": {
+        "taskId": "chinspeak:三十:example",
+        "candidateRef": "reports/wordbook/review/ChinSpeak.json#三十#0",
+        "sourceRef": "ChinSpeak/app/public/data/lessons-vol2.json#v2-20",
+        "candidateSource": {
+          "lessonId": "v2-20",
+          "field": "text",
+          "index": 3
+        },
+        "match": "exact",
+        "approvalType": "product_owner",
+        "status": "approved",
+        "reviewer": "user",
+        "taskUpdatedAt": "2026-11-29T09:14:41.021Z",
+        "note": "language-review low correction: punctuation-only fix (added comma after 这个) to separate topic and measure phrase.",
+        "languageReviewRef": "reports/wordbook/language-review/ChinSpeak.json#三十"
+      },
+      "correction": {
+        "type": "punctuation",
+        "original": {
+          "text": "这个一个月三十G。",
+          "pinyin": "zhè ge yí gè yuè sān shí G。",
+          "ko": "이것은 한 달에 30GB입니다."
+        },
+        "appliedBy": "language-review medium/low restoration"
+      }
+    },
+    {
+      "word": "素",
+      "text": "有，这几道菜都可以做成素的。",
+      "pinyin": "yǒu， zhè jǐ dào cài dōu kě yǐ zuò chéng sù de。",
+      "ko": "네, 이 몇 가지 요리는 채식으로 만들 수 있습니다.",
+      "provenance": {
+        "taskId": "chinspeak:素:example",
+        "candidateRef": "reports/wordbook/review/ChinSpeak.json#素#0",
+        "sourceRef": "ChinSpeak/app/public/data/lessons-vol3.json#v3-07",
+        "candidateSource": {
+          "lessonId": "v3-07",
+          "field": "text",
+          "index": 7
+        },
+        "match": "exact",
+        "approvalType": "product_owner",
+        "status": "approved",
+        "reviewer": "user",
+        "taskUpdatedAt": "2026-11-29T09:14:41.021Z",
+        "note": "language-review low correction: added the missing Korean gloss 채식 (vegetarian) supported by the example and its Korean translation; example unchanged.",
+        "languageReviewRef": "reports/wordbook/language-review/ChinSpeak.json#素"
+      }
+    },
+    {
+      "word": "火",
+      "text": "有，“躺平”特别火。",
+      "pinyin": "yǒu，“ tǎng píng ” tè bié huǒ。",
+      "ko": "응, \"탕핑\"이 특히 유행이야.",
+      "provenance": {
+        "taskId": "chinspeak:火:example",
+        "candidateRef": "reports/wordbook/review/ChinSpeak.json#火#0",
+        "sourceRef": "ChinSpeak/app/public/data/lessons-vol6.json#v6-04",
+        "candidateSource": {
+          "lessonId": "v6-04",
+          "field": "text",
+          "index": 1
+        },
+        "match": "exact",
+        "approvalType": "product_owner",
+        "status": "approved",
+        "reviewer": "user",
+        "taskUpdatedAt": "2026-11-29T09:14:41.021Z",
+        "note": "language-review low correction: added the missing Korean gloss 유행하다, 인기 있다 (popular) supported by the textbook pattern and example; example unchanged.",
+        "languageReviewRef": "reports/wordbook/language-review/ChinSpeak.json#火"
+      }
+    },
+    {
+      "word": "友",
+      "text": "“朋友”的“友”是轻声吗？",
+      "pinyin": "“ péng you ” de “ yǒu ” shì qīng shēng ma？",
+      "ko": "\"펑유(朋友)\"의 \"유(友)\"는 경성입니까?",
+      "provenance": {
+        "taskId": "chinspeak:友:example",
+        "candidateRef": "reports/wordbook/review/ChinSpeak.json#友#0",
+        "sourceRef": "ChinSpeak/app/public/data/lessons-vol6.json#v6-07",
+        "candidateSource": {
+          "lessonId": "v6-07",
+          "field": "text",
+          "index": 0
+        },
+        "match": "exact",
+        "approvalType": "product_owner",
+        "status": "approved",
+        "reviewer": "user",
+        "taskUpdatedAt": "2026-11-29T09:14:41.021Z",
+        "note": "language-review low correction: treated 友 as a character/morpheme entry and added the missing gloss 벗, 친구; the example explicitly discusses the character 友; example unchanged.",
+        "languageReviewRef": "reports/wordbook/language-review/ChinSpeak.json#友"
+      }
+    },
+    {
+      "word": "可",
+      "text": "短期有矛盾，长期可统一。",
+      "pinyin": "duǎn qī yǒu máo dùn， cháng qī kě tǒng yī。",
+      "ko": "단기 모순, 장기 통일 가능.",
+      "provenance": {
+        "taskId": "chinspeak:可:example",
+        "candidateRef": "reports/wordbook/review/ChinSpeak.json#可#1",
+        "sourceRef": "ChinSpeak/app/public/data/lessons-vol8.json#v8-04",
+        "candidateSource": {
+          "lessonId": "v8-04",
+          "field": "basic",
+          "index": 3
+        },
+        "match": "exact",
+        "approvalType": "product_owner",
+        "status": "approved",
+        "reviewer": "user",
+        "taskUpdatedAt": "2026-11-29T09:14:41.021Z",
+        "note": "language-review medium correction: original applied example used the emphatic particle 可; recovered accepted candidate where 可 means \"can\", matching the entry gloss.",
+        "languageReviewRef": "reports/wordbook/language-review/ChinSpeak.json#可"
+      }
     }
   ]
 }
