@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { onPlaybackExit } from '../lib/playbackLifecycle';
 import { Link, useSearchParams } from 'react-router-dom';
+import { lessonDialogues } from '../lib/lessonDialogues';
+import { LESSON_TABS, type LessonTab } from '../lib/studyContent';
 import Icon from '../components/Icon';
 import { loadMeta, loadVol, loadVocabularyGroups } from '../lib/contentLoader';
 import { speakAsync, stopSpeak } from '../lib/tts';
@@ -8,38 +10,55 @@ import { flashcardIsDue, useFlashcardStore } from '../stores/useFlashcardStore';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import type { Lesson, LessonMeta, VocabularyGroup } from '../types/lesson';
 
-type Kind = 'word' | 'example' | 'phrase' | 'dialog';
-type Card = { id: string; kind: Kind; term: string; reading: string; meaning: string; lesson: string; theme: string; speaker?: string };
-const KINDS = { word: '단어', example: '예문', phrase: '핵심 문장', dialog: '대화' } as const;
+type LegacyKind = 'word' | 'example' | 'phrase' | 'dialog';
+type Card = { id: string; sources: Set<LessonTab>; term: string; reading: string; meaning: string; lesson: string; theme: string; speaker?: string };
+const sourceOptions = LESSON_TABS;
+const LESSON_LABELS = Object.fromEntries(LESSON_TABS.map(({ value, label }) => [value, label])) as Record<LessonTab, string>;
 const buttonClass = (selected: boolean) =>
   `rounded-full border px-3 py-1.5 text-sm font-semibold ${selected ? 'border-brand bg-brand text-white' : 'border-slate-200 bg-white text-slate-600'}`;
 
 function buildCards(lessons: Lesson[], groups: Record<string, VocabularyGroup[]>): Card[] {
   const result: Card[] = [];
   for (const lesson of lessons) {
-    const seen = new Set<string>();
-    const add = (kind: Kind, term: string, reading: string, meaning: string, theme: string, speaker?: string) => {
+    const seen = new Map<string, Card>();
+    const add = (source: LessonTab, kind: LegacyKind, term: string, reading: string, meaning: string, theme: string, speaker?: string) => {
       if (!term || !meaning) return;
       const id = JSON.stringify([lesson.id, kind, term, meaning]);
-      if (seen.has(id)) return;
-      seen.add(id);
-      result.push({ id, kind, term, reading, meaning, lesson: lesson.titleKo, theme, speaker });
+      const existing = seen.get(id);
+      if (existing) {
+        existing.sources.add(source);
+        return;
+      }
+      const card = { id, sources: new Set([source]), term, reading, meaning, lesson: lesson.titleKo, theme, speaker };
+      seen.set(id, card);
+      result.push(card);
     };
 
-    const vocab = [...lesson.vocab, ...(groups[lesson.id] ?? []).flatMap((group) => group.words)];
-    for (const item of vocab) {
-      if (item.pos === '표현') {
-        add('phrase', item.zh, item.pinyin, item.ko, '묶음 단어');
-        continue;
+    const addWords = (words: Lesson['vocab'], source: 'vocab' | 'memory') => {
+      for (const item of words) {
+        if (item.pos === '표현') {
+          add(source, 'phrase', item.zh, item.pinyin, item.ko, LESSON_LABELS[source]);
+        } else {
+          add(source, 'word', item.zh, item.pinyin, item.ko, LESSON_LABELS[source]);
+          if (item.exZh && item.exKo) add(source, 'example', item.exZh, item.exPinyin ?? '', item.exKo, item.zh);
+        }
       }
-      add('word', item.zh, item.pinyin, item.ko, '단어');
-      if (item.exZh && item.exKo) add('example', item.exZh, item.exPinyin ?? '', item.exKo, item.zh);
-    }
+    };
+    addWords(lesson.vocab, 'vocab');
+    addWords((groups[lesson.id] ?? []).flatMap((group) => group.words), 'memory');
+    const dialogues = lessonDialogues(lesson);
+    const { placements } = dialogues;
+    let patternIndex = 0;
     for (const pattern of lesson.patterns) {
-      for (const item of pattern.examples) add('phrase', item.zh, item.pinyin, item.ko, pattern.title);
+      for (const item of pattern.examples) {
+        const source = placements.get('pattern-' + patternIndex++)?.tab ?? 'basic';
+        add(source, 'phrase', item.zh, item.pinyin, item.ko, pattern.title);
+      }
     }
-    for (const dialogue of lesson.dialogs) {
-      for (const item of dialogue.turns) add('dialog', item.verse.zh, item.verse.pinyin, item.verse.ko, dialogue.title, item.speaker);
+    for (const source of ['basic', 'applied'] as const) {
+      for (const dialogue of dialogues[source]) {
+        for (const item of dialogue.turns) add(source, 'dialog', item.verse.zh, item.verse.pinyin, item.verse.ko, dialogue.title, item.speaker);
+      }
     }
   }
   return result;
@@ -51,7 +70,7 @@ export default function FlashcardsPage() {
   const [meta, setMeta] = useState<LessonMeta[]>([]);
   const [scope, setScope] = useState<number | 'all'>(1);
   const [lessonId, setLessonId] = useState('');
-  const [kind, setKind] = useState<Kind | 'all'>('all');
+  const [sources, setSources] = useState<LessonTab[]>(() => sourceOptions.map(({ value }) => value));
   const [deck, setDeck] = useState<'due' | 'all'>('due');
   const [direction, setDirection] = useState<'native' | 'ko' | 'mixed'>('native');
   const autoPlay = useSettingsStore((state) => state.flashcardAutoPlay);
@@ -95,7 +114,7 @@ export default function FlashcardsPage() {
     return () => { active = false; };
   }, [volumes, scope, lessonId]);
 
-  const filtered = useMemo(() => (cards ?? []).filter((card) => kind === 'all' || card.kind === kind), [cards, kind]);
+  const filtered = useMemo(() => (cards ?? []).filter((card) => sources.some((source) => card.sources.has(source))), [cards, sources]);
   const due = useMemo(() => filtered.filter((card) => flashcardIsDue(progress[card.id])), [filtered, progress]);
   const restart = (next: Card[]) => {
     setSession(next);
@@ -162,9 +181,17 @@ export default function FlashcardsPage() {
         </select>
       </label>
       <div className="flex flex-wrap gap-1.5" role="group" aria-label="카드 종류">
-        {(['all', ...Object.keys(KINDS)] as (Kind | 'all')[]).map((value) => (
-          <button key={value} type="button" aria-pressed={kind === value} onClick={() => setKind(value)} className={buttonClass(kind === value)}>{value === 'all' ? '전체' : KINDS[value]}</button>
-        ))}
+        {sourceOptions.map(({ value, label }) => {
+          const selected = sources.includes(value);
+          return (
+            <button key={value} type="button" aria-pressed={selected}
+              aria-disabled={selected && sources.length === 1 ? true : undefined}
+              onClick={() => setSources((current) => current.includes(value)
+                ? current.length > 1 ? current.filter((source) => source !== value) : current
+                : [...current, value])}
+              className={buttonClass(selected)}>{label}</button>
+          );
+        })}
       </div>
       <div className="flex flex-wrap gap-2" role="group" aria-label="복습 방식">
         <button type="button" aria-pressed={deck === 'due'} onClick={() => setDeck('due')} className={buttonClass(deck === 'due')}>복습 대상 ({due.length})</button>
@@ -180,7 +207,7 @@ export default function FlashcardsPage() {
       {current && (
         <section className="space-y-3" aria-label="현재 카드">
           <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm">
-            <p className="text-xs text-slate-500">{KINDS[current.kind]} · {current.lesson} · {current.theme}{current.speaker ? ` · ${current.speaker}` : ''}</p>
+            <p className="text-xs text-slate-500">{sourceOptions.filter(({ value }) => sources.includes(value) && current.sources.has(value)).map(({ label }) => label).join(' / ')} · {current.lesson} · {current.theme}{current.speaker ? ` · ${current.speaker}` : ''}</p>
             {showNativeFirst ? sourceText : <p className="text-lg font-semibold">{current.meaning}</p>}
             {revealed && <div className="border-t border-slate-200 pt-4">{showNativeFirst ? <p className="text-lg font-semibold">{current.meaning}</p> : sourceText}</div>}
           </div>
@@ -196,7 +223,7 @@ export default function FlashcardsPage() {
       )}
       {cards && !current && (
         <section className="rounded-2xl border border-slate-200 bg-white p-5 text-center">
-          <h2 className="font-semibold">{session.length ? '세션 완료' : '선택한 범위에 카드가 없어요.'}</h2>
+          <h2 className="font-semibold">{session.length ? '세션 완료' : deck === 'due' && filtered.length ? '복습 대상 카드가 없어요.' : '선택한 범위에 카드가 없어요.'}</h2>
           {session.length > 0 && <button type="button" onClick={() => restart(deck === 'due' ? due : filtered)} className="mt-3 rounded-full bg-brand px-4 py-2 font-semibold text-white">다시 시작</button>}
         </section>
       )}

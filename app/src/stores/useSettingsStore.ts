@@ -81,7 +81,7 @@ export const useSettingsStore = create<S>()(
       setTtsVoiceUri: (ttsVoiceUri) => set({ ttsVoiceUri }),
       level: 1,
       onboarded: false,
-      studySource: 'basic',
+      studySource: 'combined',
       setStudySource: (studySource) => set({ studySource }),
       autoDownload: true,
       setAutoDownload: (autoDownload) => set({ autoDownload }),

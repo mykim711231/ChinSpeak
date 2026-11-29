@@ -4,7 +4,7 @@ import { loadLesson, loadMeta, loadVocabularyGroups } from '../lib/contentLoader
 import { speak } from '../lib/tts';
 import ChunkCard from '../components/ChunkCard';
 import { lessonDialogues } from '../lib/lessonDialogues';
-import { LESSON_TABS, lessonTabLabel, parseLessonTab, parseStudySource, vocabularyVerse, type LessonTab } from '../lib/studyContent';
+import { LESSON_TABS, lessonTabLabel, parseLessonTab, vocabularyVerse, type LessonTab } from '../lib/studyContent';
 import Icon from '../components/Icon';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import { useProgressStore } from '../stores/useProgressStore';
@@ -194,12 +194,12 @@ export default function LessonPage() {
 
       <div ref={follow.controlsRef} role="group" aria-label="학습 도구" className="sticky z-20 flex flex-wrap items-center gap-2 bg-paper py-1">
         {!basic && (
-          <Link to={`/daily?id=${lesson.id}&source=${parseStudySource(tab)}`} className="inline-flex items-center gap-1.5 rounded-full bg-brand text-white text-sm font-semibold px-3 py-1">
+          <Link to={`/daily?id=${lesson.id}`} className="inline-flex items-center gap-1.5 rounded-full bg-brand text-white text-sm font-semibold px-3 py-1">
             <Icon name="timer" size={14} /> 10분 데일리
           </Link>
         )}
         {!basic && (
-          <Link to={`/lesson/${lesson.id}/mastery?source=${parseStudySource(tab)}`} className="inline-flex items-center gap-1.5 rounded-full bg-brand text-white text-sm font-semibold px-3 py-1">
+          <Link to={`/lesson/${lesson.id}/mastery`} className="inline-flex items-center gap-1.5 rounded-full bg-brand text-white text-sm font-semibold px-3 py-1">
             <Icon name="target" size={14} /> 심화 학습
           </Link>
         )}

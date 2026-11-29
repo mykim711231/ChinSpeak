@@ -2,7 +2,7 @@ import type { DialogSection, Lesson, StudySource, Verse } from '../types/lesson'
 import { lessonDialogues } from './lessonDialogues';
 
 export type StudyLine = { verse: Verse; source: 'dialog' | 'vocab'; speaker?: string; section?: string };
-const DIALOG_TABS = [
+export const DIALOG_TABS = [
   { value: 'basic', label: '기본 대화' },
   { value: 'applied', label: '응용 대화' },
 ] as const;
@@ -40,8 +40,8 @@ function knownStudySource(value: string | null): StudySource | undefined {
   }
 }
 
-export function parseStudySource(value: string | null, fallback: string = 'basic'): StudySource {
-  return knownStudySource(value) ?? knownStudySource(fallback) ?? 'basic';
+export function parseStudySource(value: string | null, fallback: string = 'combined'): StudySource {
+  return knownStudySource(value) ?? knownStudySource(fallback) ?? 'combined';
 }
 
 export const lessonTabLabel = (tab: LessonTab) => LESSON_TABS.find((item) => item.value === tab)!.label;

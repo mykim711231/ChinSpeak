@@ -47,6 +47,7 @@ test('combined target plays basic dialogue, extras, then applied dialogue', () =
 test('old URLs and saved choices retain a valid target', () => {
   for (const source of ['basic', 'applied', 'combined'] as const) assert.equal(parseStudySource(source), source);
   for (const source of ['dialog', 'text', 'phrases', 'pattern', 'vocab', 'memory', 'topic']) assert.equal(parseStudySource(source), 'basic');
+  assert.equal(parseStudySource(null), 'combined');
   assert.equal(parseStudySource('all'), 'combined');
   assert.equal(parseStudySource(null, 'combined'), 'combined');
   assert.equal(parseStudySource('invalid', 'applied'), 'applied');
