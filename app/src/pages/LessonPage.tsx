@@ -172,11 +172,15 @@ export default function LessonPage() {
                     >
                       <Icon name="speaker" size={14} />
                     </button>
-                    {caption.showZh && <span lang="zh-Hans" className="font-hanzi">{v.exZh}</span>}
-                    <div className="text-xs text-slate-500">
-                      {caption.showPinyin && <span lang="zh-Latn-pinyin" className="reading-pinyin">{v.exPinyin}</span>}
-                      {caption.showKo && v.exKo && <> · {v.exKo}</>}
-                    </div>
+                    {(caption.showZh || caption.showPinyin) && (alignChars(v.exZh, v.exPinyin ?? '') ? (
+                      <HanText zh={v.exZh} pinyin={v.exPinyin ?? ''} ruby={caption.showPinyin} interactive={false} />
+                    ) : (
+                      <>
+                        {caption.showZh && <span lang="zh-Hans" className="font-hanzi">{v.exZh}</span>}
+                        {caption.showPinyin && <span lang="zh-Latn-pinyin" className="reading-pinyin">{v.exPinyin}</span>}
+                      </>
+                    ))}
+                    {caption.showKo && v.exKo && <div className="text-xs text-slate-500">· {v.exKo}</div>}
                   </div>
                 )}
               </div>
