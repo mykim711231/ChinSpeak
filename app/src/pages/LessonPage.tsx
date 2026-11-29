@@ -6,6 +6,8 @@ import ChunkCard from '../components/ChunkCard';
 import { lessonDialogues } from '../lib/lessonDialogues';
 import { LESSON_TABS, lessonTabLabel, parseLessonTab, vocabularyVerse, type LessonTab } from '../lib/studyContent';
 import Icon from '../components/Icon';
+import HanText from '../components/HanText';
+import { alignChars } from '../lib/pinyin';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import { useProgressStore } from '../stores/useProgressStore';
 import { useLessonPlayback } from '../hooks/useLessonPlayback';
@@ -146,8 +148,16 @@ export default function LessonPage() {
               </button>
               <div className="min-w-0">
                 <div className="flex flex-wrap items-baseline gap-2">
-                  {caption.showZh && <span lang="zh-Hans" className="font-hanzi text-xl">{v.zh}</span>}
-                  {caption.showPinyin && <span lang="zh-Latn-pinyin" className="reading-pinyin text-sm">{v.pinyin}</span>}
+                  {(caption.showZh || caption.showPinyin) && (
+                    alignChars(v.zh, v.pinyin) ? (
+                      <HanText zh={v.zh} pinyin={v.pinyin} ruby={caption.showPinyin} interactive={false} className="text-xl" />
+                    ) : (
+                      <>
+                        {caption.showZh && <span lang="zh-Hans" className="font-hanzi text-xl">{v.zh}</span>}
+                        {caption.showPinyin && <span lang="zh-Latn-pinyin" className="reading-pinyin text-sm">{v.pinyin}</span>}
+                      </>
+                    )
+                  )}
                   <span className="text-xs text-slate-500">{v.pos}</span>
                 </div>
                 {caption.showKo && <p className="text-sm text-slate-800 mt-0.5">{v.ko}</p>}
