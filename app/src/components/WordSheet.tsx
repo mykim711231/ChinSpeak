@@ -52,20 +52,10 @@ export default function WordSheet() {
     });
   };
 
-  const audioButton = (text: string, kind: 'char' | 'word' | 'example', noun: '글자' | '단어' | '예문') => {
+  const audioButton = (text: string, kind: 'char' | 'word', noun: '글자' | '단어') => {
     const key = `${kind}:${text}`;
     const on = playing === key;
     const focus = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-2';
-    if (kind === 'example') {
-      const label = `예문 ${on ? '멈추기' : '듣기'}`;
-      return (
-        <button type="button" onClick={() => play(key, text)} aria-pressed={on} aria-label={label} title={label}
-          className={`inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-full bg-brand px-3 text-sm font-medium text-white ${focus}`}>
-          <Icon name={on ? 'stop' : 'speaker'} size={16} />
-          <span>{on ? '예문 멈추기' : '예문 듣기'}</span>
-        </button>
-      );
-    }
     const label = `${noun} 발음 ${on ? '멈추기' : '듣기'}`;
     return (
       <button type="button" onClick={() => play(key, text)} aria-pressed={on} aria-label={label} title={label}
@@ -97,7 +87,6 @@ export default function WordSheet() {
           if (!primary) return null;
           // AI 뜻 항목은 병음·품사·예문을 만들지 않는다. 병음은 같은 글자의 교재 병음이 있을 때만 쓴다.
           const pinyin = entry.ai ? (word === ch ? target.py : undefined) : entry.p?.trim();
-          const example = entry.ex && entry.ex[0]?.trim() && entry.ex[2]?.trim() ? entry.ex : null;
           const related = entry.related?.filter((r) => !!r.zh?.trim() && !!r.ko?.trim()) ?? [];
           return (
           <div key={word} className="rounded-xl border border-slate-200 p-3 space-y-2">
@@ -121,16 +110,6 @@ export default function WordSheet() {
                   {others.map((m, i) => <li key={i}>{m}</li>)}
                 </ol>
               </details>
-            )}
-            {example && (
-              <div className="rounded-xl bg-slate-50 p-3">
-                <div className="flex flex-wrap items-center gap-2">
-                  {audioButton(example[0], 'example', '예문')}
-                  <p lang="zh-Hans" className="font-hanzi text-lg leading-relaxed text-slate-900">{example[0]}</p>
-                </div>
-                {example[1] && <p lang="zh-Latn-pinyin" className="mt-1 font-pinyin text-sm text-slate-600">{example[1]}</p>}
-                <p className="text-sm text-slate-600">— {example[2]}</p>
-              </div>
             )}
             {entry.l && (
               <div className="space-y-1">

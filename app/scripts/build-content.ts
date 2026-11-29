@@ -283,13 +283,45 @@ function parseLesson(vol: number, file: string, text: string): Lesson {
 }
 
 const meta: LessonMeta[] = [];
-// 단어장: 각 과 '단어' 섹션 + 관련 어휘 행에서 만든다 (외부 사전 미사용 → 라이선스 이슈 없음)
+// 단어장: 각 과 '단어' 섹션 + 관련 어휘 행 + 공통 사전 md(Doc/Dictionary/dict-*.md)에서 만든다 (외부 사전 미사용).
 type DictEntry = { p: string; pos?: string; ko: string; h?: string; ex?: [string, string, string]; l: string; senses?: string[] };
 const dict: Record<string, DictEntry> = {};
 // 문장 단어의 한국어 뜻 보강 (Doc/Dictionary/ko-meanings.json)
 const koMeanings: Record<string, string> = JSON.parse(readFileSync(join(ROOT, 'Doc', 'Dictionary', 'ko-meanings.json'), 'utf8'));
 // 흔한 다의어의 다중 뜻 (Doc/Dictionary/senses.json)
 const sensesData: Record<string, string[]> = JSON.parse(readFileSync(join(ROOT, 'Doc', 'Dictionary', 'senses.json'), 'utf8'));
+
+/** Doc/Dictionary/dict-*.md → 표제어별 병음/읽기·뜻·한자 풀이. 표제어와 읽기는 `|` 또는 첫 공백으로 나눈다. */
+type MdDictEntry = { p: string; senses: string[]; h?: string };
+function parseDictMd(): Record<string, MdDictEntry> {
+  const dir = join(ROOT, 'Doc', 'Dictionary');
+  const out: Record<string, MdDictEntry> = {};
+  if (!existsSync(dir)) return out;
+  for (const f of readdirSync(dir).filter((x) => /^dict-[a-z]\.md$/.test(x)).sort()) {
+    let cur: MdDictEntry | null = null;
+    for (const line of readFileSync(join(dir, f), 'utf8').replace(/\r\n/g, '\n').split('\n')) {
+      const head = line.match(/^###\s+(.+?)\s*$/);
+      if (head) {
+        const body = head[1].trim();
+        const bar = body.indexOf('|');
+        const sp = body.indexOf(' ');
+        const cut = bar >= 0 ? bar : sp;
+        const word = cut >= 0 ? body.slice(0, cut).trim() : body;
+        const reading = cut >= 0 ? body.slice(cut + 1).trim() : '';
+        if (!word) { cur = null; continue; }
+        cur = out[word] ?? (out[word] = { p: reading, senses: [] });
+        if (!cur.p && reading) cur.p = reading;
+        continue;
+      }
+      if (!cur) continue;
+      const metaLine = line.match(/^-\s*(한자 풀이|어원)\s*:\s*(.*)$/);
+      if (metaLine) { if (!cur.h) cur.h = metaLine[2].trim(); continue; }
+      const sense = line.match(/^\s*\d+\.\s+(.*)$/);
+      if (sense && sense[1].trim()) cur.senses.push(sense[1].trim());
+    }
+  }
+  return out;
+}
 const volumes = Array.from({ length: 8 }, (_, index) => {
   const vol = index + 1;
   const dir = join(SRC, `vol${vol}`);
@@ -331,6 +363,24 @@ for (const [index, lessons] of volumes.entries()) {
   for (const l of lessons) meta.push({ id: l.id, vol: l.vol, no: l.no, level: l.level, titleZh: l.titleZh, titlePinyin: l.titlePinyin, titleKo: l.titleKo });
   console.log(`vol${vol}: ${lessons.length} lessons`);
 }
+// 공통 사전 md 병합 (Doc/Dictionary/dict-*.md): 표제어·읽기·뜻·한자 풀이를 보강/추가한다.
+const mdDict = parseDictMd();
+let mdAdded = 0, mdEnriched = 0;
+for (const [word, e] of Object.entries(mdDict)) {
+  const cur = dict[word];
+  if (!cur) {
+    dict[word] = { p: e.p, ko: e.senses[0] ?? '', h: e.h, senses: e.senses.length ? e.senses : undefined, l: '' };
+    mdAdded++;
+    continue;
+  }
+  let changed = false;
+  if (e.p && !cur.p) { cur.p = e.p; changed = true; }
+  if (!cur.h && e.h) { cur.h = e.h; changed = true; }
+  if (!cur.ko && e.senses[0]) { cur.ko = e.senses[0]; changed = true; }
+  if (!cur.senses && e.senses.length) { cur.senses = e.senses; changed = true; }
+  if (changed) mdEnriched++;
+}
+console.log(`dict md: added ${mdAdded}, enriched ${mdEnriched}`);
 // 다의어 senses 병합
 for (const [w, senses] of Object.entries(sensesData)) {
   if (dict[w]) dict[w].senses = senses;
