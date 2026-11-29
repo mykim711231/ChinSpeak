@@ -338,6 +338,34 @@ for (const [index, lessons] of volumes.entries()) {
 for (const [w, senses] of Object.entries(sensesData)) {
   if (dict[w]) dict[w].senses = senses;
 }
+type ApprovedExample = { word: string; text: string; pinyin: string; ko: string };
+const approvedExamplesData: { app: string; examples: ApprovedExample[] } = JSON.parse(
+  readFileSync(join(ROOT, 'Doc', 'Dictionary', 'approved-examples.json'), 'utf8'),
+);
+if (approvedExamplesData.app !== 'ChinSpeak') throw new Error(`approved-examples app mismatch: ${approvedExamplesData.app}`);
+let appliedExamples = 0;
+let keptExamples = 0;
+let conflictExamples = 0;
+let missingExampleWords = 0;
+let invalidExamples = 0;
+const exampleConflicts: string[] = [];
+for (const ex of approvedExamplesData.examples) {
+  if (!ex.word || !ex.text || !ex.pinyin || !ex.ko) { invalidExamples++; continue; }
+  const entry = dict[ex.word];
+  if (!entry) { missingExampleWords++; continue; }
+  if (entry.ex) {
+    if (entry.ex[0] === ex.text && entry.ex[1] === ex.pinyin && entry.ex[2] === ex.ko) keptExamples++;
+    else {
+      conflictExamples++;
+      if (exampleConflicts.length < 5) exampleConflicts.push(`${ex.word}: existing example kept`);
+    }
+    continue;
+  }
+  entry.ex = [ex.text, ex.pinyin, ex.ko];
+  appliedExamples++;
+}
+console.log(`approved examples: ${appliedExamples} applied, ${keptExamples} kept, ${conflictExamples} conflicts, ${missingExampleWords} missing words, ${invalidExamples} invalid`);
+if (exampleConflicts.length) console.log(`example conflicts: ${exampleConflicts.join(' / ')}`);
 writeFileSync(join(OUT, 'word-dict.json'), JSON.stringify(dict));
 console.log(`dict: ${Object.keys(dict).length}`);
 writeVocabularyTopics(ROOT, volumes.flat());
