@@ -4386,6 +4386,1389 @@
       "languageExpertVerified": false,
       "status": "approved-ai",
       "category": "single-char-ambiguity"
+    },
+    {
+      "term": "示",
+      "glosses": [
+        "보이다",
+        "알리다",
+        "나타내다"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "式",
+      "glosses": [
+        "방식",
+        "형식",
+        "의식"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "息",
+      "glosses": [
+        "숨",
+        "소식",
+        "이자"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "身",
+      "glosses": [
+        "몸",
+        "신분",
+        "자신"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "失",
+      "glosses": [
+        "잃다",
+        "잃어버리다",
+        "실수"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "室",
+      "glosses": [
+        "방",
+        "실",
+        "사무실"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "悉",
+      "glosses": [
+        "익숙하다",
+        "모두",
+        "다"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "深",
+      "glosses": [
+        "깊다",
+        "심오하다",
+        "심각하다"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "染",
+      "glosses": [
+        "염색하다",
+        "물들다",
+        "감염되다"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "外",
+      "glosses": [
+        "밖",
+        "바깥",
+        "외국"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "俑",
+      "glosses": [
+        "인형",
+        "용(俑)"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "原",
+      "glosses": [
+        "근원",
+        "원래",
+        "원료"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "援",
+      "glosses": [
+        "돕다",
+        "원조",
+        "구원"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "油",
+      "glosses": [
+        "기름",
+        "유류"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "游",
+      "glosses": [
+        "놀다",
+        "여행하다",
+        "유람하다"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "音",
+      "glosses": [
+        "소리",
+        "음",
+        "음악"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "而",
+      "glosses": [
+        "그리고",
+        "그러나",
+        "~하면서"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "function-word"
+    },
+    {
+      "term": "孕",
+      "glosses": [
+        "임신하다",
+        "잉태하다"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "作",
+      "glosses": [
+        "짓다",
+        "만들다",
+        "하다"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "障",
+      "glosses": [
+        "막다",
+        "장애",
+        "고장"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "折",
+      "glosses": [
+        "꺾다",
+        "할인",
+        "접다"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "情",
+      "glosses": [
+        "감정",
+        "기분",
+        "정"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "助",
+      "glosses": [
+        "돕다",
+        "도움",
+        "원조"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "宗",
+      "glosses": [
+        "종교",
+        "종파",
+        "근본"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "踪",
+      "glosses": [
+        "자취",
+        "흔적",
+        "추적"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "主",
+      "glosses": [
+        "주인",
+        "주로",
+        "주요"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "持",
+      "glosses": [
+        "가지다",
+        "유지하다",
+        "지니다"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "支",
+      "glosses": [
+        "지지하다",
+        "지불",
+        "가지"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "至",
+      "glosses": [
+        "~까지",
+        "이르다",
+        "적어도"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "function-word"
+    },
+    {
+      "term": "震",
+      "glosses": [
+        "흔들리다",
+        "진동",
+        "지진"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "集",
+      "glosses": [
+        "모으다",
+        "모이다",
+        "집중"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "村",
+      "glosses": [
+        "마을",
+        "촌"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "葱",
+      "glosses": [
+        "파",
+        "대파"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "催",
+      "glosses": [
+        "재촉하다",
+        "독촉하다"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "追",
+      "glosses": [
+        "쫓다",
+        "추적하다",
+        "추가하다"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "蓄",
+      "glosses": [
+        "쌓다",
+        "저축하다"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "逐",
+      "glosses": [
+        "쫓다",
+        "하나씩",
+        "점차"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "致",
+      "glosses": [
+        "초래하다",
+        "이르다"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "妥",
+      "glosses": [
+        "온당하다",
+        "타당하다",
+        "확실하다"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "投",
+      "glosses": [
+        "던지다",
+        "투자하다",
+        "투입하다"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "破",
+      "glosses": [
+        "깨다",
+        "부수다",
+        "무너지다"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "板",
+      "glosses": [
+        "판",
+        "널빤지",
+        "사장"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "偏",
+      "glosses": [
+        "치우치다",
+        "벗어나다",
+        "편향"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "幅",
+      "glosses": [
+        "폭",
+        "너비"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "漂",
+      "glosses": [
+        "뜨다",
+        "표류하다",
+        "예쁘다"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "夏",
+      "glosses": [
+        "여름",
+        "하(夏)"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "限",
+      "glosses": [
+        "한도",
+        "제한",
+        "한정"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "瞎",
+      "glosses": [
+        "함부로",
+        "그냥",
+        "멋대로"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "合",
+      "glosses": [
+        "합하다",
+        "맞다",
+        "적합하다"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "抗",
+      "glosses": [
+        "막다",
+        "대항하다",
+        "항거하다"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "港",
+      "glosses": [
+        "항구",
+        "항만",
+        "홍콩"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "香",
+      "glosses": [
+        "향기",
+        "향",
+        "맛있다"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "革",
+      "glosses": [
+        "가죽",
+        "개혁하다",
+        "혁신"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "血",
+      "glosses": [
+        "피",
+        "혈액",
+        "혈"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "型",
+      "glosses": [
+        "형",
+        "유형",
+        "모델"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "化",
+      "glosses": [
+        "되다",
+        "~화하다",
+        "변화"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "花",
+      "glosses": [
+        "꽃",
+        "피다",
+        "쓰다"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "效",
+      "glosses": [
+        "효과",
+        "효력",
+        "본받다"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "乐",
+      "glosses": [
+        "즐겁다",
+        "음악",
+        "즐기다"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "亚",
+      "glosses": [
+        "아시아",
+        "아세아"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "proper-noun"
+    },
+    {
+      "term": "产",
+      "glosses": [
+        "낳다",
+        "생산하다",
+        "산물"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "亿",
+      "glosses": [
+        "억"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "储",
+      "glosses": [
+        "저장하다",
+        "저축",
+        "비축"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "兑",
+      "glosses": [
+        "바꾸다",
+        "환전하다",
+        "교환하다"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "兴",
+      "glosses": [
+        "흥하다",
+        "기쁘다",
+        "흥미"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "农",
+      "glosses": [
+        "농사",
+        "농업",
+        "농민"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "击",
+      "glosses": [
+        "치다",
+        "공격하다",
+        "부딪치다"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "创",
+      "glosses": [
+        "창조하다",
+        "창출하다",
+        "혁신"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "务",
+      "glosses": [
+        "일",
+        "업무",
+        "반드시"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "动",
+      "glosses": [
+        "움직이다",
+        "행동",
+        "자동"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "厢",
+      "glosses": [
+        "칸",
+        "차칸",
+        "방"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "吵",
+      "glosses": [
+        "시끄럽다",
+        "떠들다",
+        "다투다"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "啦",
+      "glosses": [
+        "~구나",
+        "~해라"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "function-word"
+    },
+    {
+      "term": "喻",
+      "glosses": [
+        "비유",
+        "비유하다",
+        "깨닫다"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "园",
+      "glosses": [
+        "정원",
+        "동산",
+        "공원"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "圳",
+      "glosses": [
+        "선전(深圳)"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "proper-noun"
+    },
+    {
+      "term": "墙",
+      "glosses": [
+        "벽",
+        "담"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "声",
+      "glosses": [
+        "소리",
+        "목소리",
+        "성조"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "头",
+      "glosses": [
+        "머리",
+        "처음",
+        "끝"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "审",
+      "glosses": [
+        "심사하다",
+        "심의하다",
+        "살피다"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "导",
+      "glosses": [
+        "이끌다",
+        "안내하다",
+        "지도"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "属",
+      "glosses": [
+        "속하다",
+        "부속",
+        "무리"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "币",
+      "glosses": [
+        "화폐",
+        "돈",
+        "위안화"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "库",
+      "glosses": [
+        "창고",
+        "재고",
+        "저장소"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "怀",
+      "glosses": [
+        "품다",
+        "임신하다",
+        "마음"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "扰",
+      "glosses": [
+        "방해하다",
+        "소란",
+        "폐"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "拥",
+      "glosses": [
+        "끌어안다",
+        "붐비다",
+        "소유하다"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "摆",
+      "glosses": [
+        "놓다",
+        "흔들다",
+        "배치하다"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "数",
+      "glosses": [
+        "수",
+        "숫자",
+        "세다"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "构",
+      "glosses": [
+        "짜다",
+        "구성하다",
+        "구조"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "柜",
+      "glosses": [
+        "캐비닛",
+        "장",
+        "창구"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "标",
+      "glosses": [
+        "표시",
+        "표지",
+        "기준"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "桌",
+      "glosses": [
+        "책상",
+        "탁자",
+        "테이블"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "横",
+      "glosses": [
+        "가로",
+        "옆으로",
+        "가로지르다"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "污",
+      "glosses": [
+        "더럽다",
+        "오염",
+        "얼룩"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "涨",
+      "glosses": [
+        "오르다",
+        "상승하다",
+        "붓다"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "渍",
+      "glosses": [
+        "얼룩",
+        "때",
+        "절이다"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "温",
+      "glosses": [
+        "따뜻하다",
+        "온도",
+        "기온"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "烫",
+      "glosses": [
+        "뜨겁다",
+        "데다",
+        "파마하다"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "爱",
+      "glosses": [
+        "사랑하다",
+        "좋아하다",
+        "즐기다"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
     }
   ]
 }
