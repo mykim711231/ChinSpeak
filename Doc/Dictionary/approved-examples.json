@@ -1401,28 +1401,6 @@
       }
     },
     {
-      "word": "十八块",
-      "text": "三十八块。",
-      "pinyin": "sān shí bā kuài。",
-      "ko": "38위안입니다.",
-      "provenance": {
-        "taskId": "chinspeak:十八块:example",
-        "candidateRef": "reports/wordbook/review/ChinSpeak.json#十八块#0",
-        "sourceRef": "ChinSpeak/app/public/data/lessons-vol1.json#v1-03",
-        "candidateSource": {
-          "lessonId": "v1-03",
-          "field": "text",
-          "index": 5
-        },
-        "match": "exact",
-        "approvalType": "product_owner",
-        "status": "approved",
-        "reviewer": "user",
-        "taskUpdatedAt": "2026-11-29T08:33:58.768200+00:00",
-        "note": " | user approved; not language-expert verified"
-      }
-    },
-    {
       "word": "七十块",
       "text": "两个七十块。",
       "pinyin": "liǎng gè qī shí kuài。",
@@ -6967,28 +6945,6 @@
       }
     },
     {
-      "word": "想开",
-      "text": "您好，我想开个账户。",
-      "pinyin": "nín hǎo， wǒ xiǎng kāi gè zhàng hù。",
-      "ko": "안녕하세요, 계좌를 하나 만들고 싶습니다.",
-      "provenance": {
-        "taskId": "chinspeak:想开:example",
-        "candidateRef": "reports/wordbook/review/ChinSpeak.json#想开#0",
-        "sourceRef": "ChinSpeak/app/public/data/lessons-vol2.json#v2-08",
-        "candidateSource": {
-          "lessonId": "v2-08",
-          "field": "text",
-          "index": 0
-        },
-        "match": "exact",
-        "approvalType": "product_owner",
-        "status": "approved",
-        "reviewer": "user",
-        "taskUpdatedAt": "2026-11-29T08:33:58.768200+00:00",
-        "note": " | user approved; not language-expert verified"
-      }
-    },
-    {
       "word": "填",
       "text": "请出示护照，先填这张表。",
       "pinyin": "qǐng chū shì hù zhào， xiān tián zhè zhāng biǎo。",
@@ -8507,50 +8463,6 @@
       }
     },
     {
-      "word": "三百",
-      "text": "三百八。",
-      "pinyin": "sān bǎi bā。",
-      "ko": "380위안입니다.",
-      "provenance": {
-        "taskId": "chinspeak:三百:example",
-        "candidateRef": "reports/wordbook/review/ChinSpeak.json#三百#0",
-        "sourceRef": "ChinSpeak/app/public/data/lessons-vol2.json#v2-12",
-        "candidateSource": {
-          "lessonId": "v2-12",
-          "field": "text",
-          "index": 9
-        },
-        "match": "exact",
-        "approvalType": "product_owner",
-        "status": "approved",
-        "reviewer": "user",
-        "taskUpdatedAt": "2026-11-29T08:33:58.768200+00:00",
-        "note": " | user approved; not language-expert verified"
-      }
-    },
-    {
-      "word": "八",
-      "text": "三百八。",
-      "pinyin": "sān bǎi bā。",
-      "ko": "380위안입니다.",
-      "provenance": {
-        "taskId": "chinspeak:八:example",
-        "candidateRef": "reports/wordbook/review/ChinSpeak.json#八#0",
-        "sourceRef": "ChinSpeak/app/public/data/lessons-vol2.json#v2-12",
-        "candidateSource": {
-          "lessonId": "v2-12",
-          "field": "text",
-          "index": 9
-        },
-        "match": "exact",
-        "approvalType": "product_owner",
-        "status": "approved",
-        "reviewer": "user",
-        "taskUpdatedAt": "2026-11-29T08:33:58.768200+00:00",
-        "note": " | user approved; not language-expert verified"
-      }
-    },
-    {
       "word": "染",
       "text": "染完几天不能洗头？",
       "pinyin": "rǎn wán jǐ tiān bù néng xǐ tóu？",
@@ -8737,28 +8649,6 @@
         "sourceRef": "ChinSpeak/app/public/data/lessons-vol2.json#v2-13",
         "candidateSource": {
           "lessonId": "v2-13",
-          "field": "text",
-          "index": 0
-        },
-        "match": "exact",
-        "approvalType": "product_owner",
-        "status": "approved",
-        "reviewer": "user",
-        "taskUpdatedAt": "2026-11-29T08:33:58.768200+00:00",
-        "note": " | user approved; not language-expert verified"
-      }
-    },
-    {
-      "word": "靠",
-      "text": "这事儿靠谱吗？",
-      "pinyin": "zhè shìr kào pǔ ma？",
-      "ko": "이 일 믿을 만합니까?",
-      "provenance": {
-        "taskId": "chinspeak:靠:example",
-        "candidateRef": "reports/wordbook/review/ChinSpeak.json#靠#0",
-        "sourceRef": "ChinSpeak/app/public/data/lessons-vol2.json#v2-13",
-        "candidateSource": {
-          "lessonId": "v6-17",
           "field": "text",
           "index": 0
         },
@@ -11829,28 +11719,6 @@
       }
     },
     {
-      "word": "调",
-      "text": "如果我想拍夜景，手机需要调什么设置？",
-      "pinyin": "rú guǒ wǒ xiǎng pāi yè jǐng， shǒu jī xū yào diào shén me shè zhì？",
-      "ko": "야경을 찍으려면 휴대폰 설정을 어떻게 해야 합니까?",
-      "provenance": {
-        "taskId": "chinspeak:调:example",
-        "candidateRef": "reports/wordbook/review/ChinSpeak.json#调#0",
-        "sourceRef": "ChinSpeak/app/public/data/lessons-vol3.json#v3-05",
-        "candidateSource": {
-          "lessonId": "v3-05",
-          "field": "text",
-          "index": 6
-        },
-        "match": "exact",
-        "approvalType": "product_owner",
-        "status": "approved",
-        "reviewer": "user",
-        "taskUpdatedAt": "2026-11-29T08:33:58.768200+00:00",
-        "note": " | user approved; not language-expert verified"
-      }
-    },
-    {
       "word": "打开",
       "text": "把夜景模式打开，手尽量保持稳定。",
       "pinyin": "bǎ yè jǐng mó shì dǎ kāi， shǒu jǐn liàng bǎo chí wěn dìng。",
@@ -12254,28 +12122,6 @@
       "provenance": {
         "taskId": "chinspeak:两百:example",
         "candidateRef": "reports/wordbook/review/ChinSpeak.json#两百#0",
-        "sourceRef": "ChinSpeak/app/public/data/lessons-vol3.json#v3-06",
-        "candidateSource": {
-          "lessonId": "v3-06",
-          "field": "text",
-          "index": 13
-        },
-        "match": "exact",
-        "approvalType": "product_owner",
-        "status": "approved",
-        "reviewer": "user",
-        "taskUpdatedAt": "2026-11-29T08:33:58.768200+00:00",
-        "note": " | user approved; not language-expert verified"
-      }
-    },
-    {
-      "word": "包",
-      "text": "三盒两百二，给您包好。",
-      "pinyin": "sān hé liǎng bǎi èr， gěi nín bāo hǎo。",
-      "ko": "세 상자에 220위안, 포장해 드리겠습니다.",
-      "provenance": {
-        "taskId": "chinspeak:包:example",
-        "candidateRef": "reports/wordbook/review/ChinSpeak.json#包#0",
         "sourceRef": "ChinSpeak/app/public/data/lessons-vol3.json#v3-06",
         "candidateSource": {
           "lessonId": "v3-06",
@@ -13017,28 +12863,6 @@
       }
     },
     {
-      "word": "险要",
-      "text": "是基本险，全险要另外加钱。",
-      "pinyin": "shì jī běn xiǎn， quán xiǎn yào lìng wài jiā qián。",
-      "ko": "기본 보험이고, 전액 보장은 추가 요금이 있습니다.",
-      "provenance": {
-        "taskId": "chinspeak:险要:example",
-        "candidateRef": "reports/wordbook/review/ChinSpeak.json#险要#0",
-        "sourceRef": "ChinSpeak/app/public/data/lessons-vol3.json#v3-09",
-        "candidateSource": {
-          "lessonId": "v3-09",
-          "field": "text",
-          "index": 13
-        },
-        "match": "exact",
-        "approvalType": "product_owner",
-        "status": "approved",
-        "reviewer": "user",
-        "taskUpdatedAt": "2026-11-29T08:33:58.768200+00:00",
-        "note": " | user approved; not language-expert verified"
-      }
-    },
-    {
       "word": "七块",
       "text": "一美元换七块二。",
       "pinyin": "yī měi yuán huàn qī kuài èr。",
@@ -13134,28 +12958,6 @@
       "provenance": {
         "taskId": "chinspeak:钱:example",
         "candidateRef": "reports/wordbook/review/ChinSpeak.json#钱#0",
-        "sourceRef": "ChinSpeak/app/public/data/lessons-vol3.json#v3-10",
-        "candidateSource": {
-          "lessonId": "v3-10",
-          "field": "text",
-          "index": 6
-        },
-        "match": "exact",
-        "approvalType": "product_owner",
-        "status": "approved",
-        "reviewer": "user",
-        "taskUpdatedAt": "2026-11-29T08:33:58.768200+00:00",
-        "note": " | user approved; not language-expert verified"
-      }
-    },
-    {
-      "word": "没用",
-      "text": "如果我换的钱没用完，可以换回美元吗？",
-      "pinyin": "rú guǒ wǒ huàn de qián méi yòng wán， kě yǐ huàn huí měi yuán ma？",
-      "ko": "환전한 돈을 다 쓰지 않으면 달러로 다시 바꿀 수 있습니까?",
-      "provenance": {
-        "taskId": "chinspeak:没用:example",
-        "candidateRef": "reports/wordbook/review/ChinSpeak.json#没用#0",
         "sourceRef": "ChinSpeak/app/public/data/lessons-vol3.json#v3-10",
         "candidateSource": {
           "lessonId": "v3-10",
@@ -16845,28 +16647,6 @@
       }
     },
     {
-      "word": "交给",
-      "text": "那我留个电话，麻烦您转交给他。",
-      "pinyin": "nà wǒ liú gè diàn huà， má fán nín zhuǎn jiāo gěi tā。",
-      "ko": "그럼 제 전화번호를 남길 테니 그분께 전해 주세요.",
-      "provenance": {
-        "taskId": "chinspeak:交给:example",
-        "candidateRef": "reports/wordbook/review/ChinSpeak.json#交给#0",
-        "sourceRef": "ChinSpeak/app/public/data/lessons-vol4.json#v4-04",
-        "candidateSource": {
-          "lessonId": "v4-04",
-          "field": "text",
-          "index": 4
-        },
-        "match": "exact",
-        "approvalType": "product_owner",
-        "status": "approved",
-        "reviewer": "user",
-        "taskUpdatedAt": "2026-11-29T08:33:58.768200+00:00",
-        "note": " | user approved; not language-expert verified"
-      }
-    },
-    {
       "word": "记",
       "text": "好的，您请说，我记一下。",
       "pinyin": "hǎo de， nín qǐng shuō， wǒ jì yī xià。",
@@ -18341,50 +18121,6 @@
       }
     },
     {
-      "word": "麦克风",
-      "text": "麦克风的声音可以调大一点吗？",
-      "pinyin": "mài kè fēng de shēng yīn kě yǐ diào dà yī diǎn ma？",
-      "ko": "마이크 소리를 조금 키울 수 있습니까?",
-      "provenance": {
-        "taskId": "chinspeak:麦克风:example",
-        "candidateRef": "reports/wordbook/review/ChinSpeak.json#麦克风#0",
-        "sourceRef": "ChinSpeak/app/public/data/lessons-vol4.json#v4-08",
-        "candidateSource": {
-          "lessonId": "v4-08",
-          "field": "text",
-          "index": 12
-        },
-        "match": "exact",
-        "approvalType": "product_owner",
-        "status": "approved",
-        "reviewer": "user",
-        "taskUpdatedAt": "2026-11-29T08:33:58.768200+00:00",
-        "note": " | user approved; not language-expert verified"
-      }
-    },
-    {
-      "word": "声音",
-      "text": "麦克风的声音可以调大一点吗？",
-      "pinyin": "mài kè fēng de shēng yīn kě yǐ diào dà yī diǎn ma？",
-      "ko": "마이크 소리를 조금 키울 수 있습니까?",
-      "provenance": {
-        "taskId": "chinspeak:声音:example",
-        "candidateRef": "reports/wordbook/review/ChinSpeak.json#声音#0",
-        "sourceRef": "ChinSpeak/app/public/data/lessons-vol4.json#v4-08",
-        "candidateSource": {
-          "lessonId": "v4-08",
-          "field": "text",
-          "index": 12
-        },
-        "match": "exact",
-        "approvalType": "product_owner",
-        "status": "approved",
-        "reviewer": "user",
-        "taskUpdatedAt": "2026-11-29T08:33:58.768200+00:00",
-        "note": " | user approved; not language-expert verified"
-      }
-    },
-    {
       "word": "想法",
       "text": "这个想法不错。",
       "pinyin": "zhè ge xiǎng fǎ bù cuò。",
@@ -19243,28 +18979,6 @@
       }
     },
     {
-      "word": "当",
-      "text": "那我们下周当面谈一次？",
-      "pinyin": "nà wǒ men xià zhōu dāng miàn tán yī cì？",
-      "ko": "그럼 다음 주에 직접 만나 한 번 논의할까요?",
-      "provenance": {
-        "taskId": "chinspeak:当:example",
-        "candidateRef": "reports/wordbook/review/ChinSpeak.json#当#0",
-        "sourceRef": "ChinSpeak/app/public/data/lessons-vol4.json#v4-11",
-        "candidateSource": {
-          "lessonId": "v4-11",
-          "field": "text",
-          "index": 12
-        },
-        "match": "exact",
-        "approvalType": "product_owner",
-        "status": "approved",
-        "reviewer": "user",
-        "taskUpdatedAt": "2026-11-29T08:33:58.768200+00:00",
-        "note": " | user approved; not language-expert verified"
-      }
-    },
-    {
       "word": "面谈",
       "text": "那我们下周当面谈一次？",
       "pinyin": "nà wǒ men xià zhōu dāng miàn tán yī cì？",
@@ -20047,28 +19761,6 @@
           "lessonId": "v4-15",
           "field": "text",
           "index": 12
-        },
-        "match": "exact",
-        "approvalType": "product_owner",
-        "status": "approved",
-        "reviewer": "user",
-        "taskUpdatedAt": "2026-11-29T08:33:58.768200+00:00",
-        "note": " | user approved; not language-expert verified"
-      }
-    },
-    {
-      "word": "价格比",
-      "text": "我们的价格比同类产品低一成左右。",
-      "pinyin": "wǒ men de jià gé bǐ tóng lèi chǎn pǐn dī yì chéng zuǒ yòu。",
-      "ko": "저희 가격은 동종 제품보다 10% 정도 낮습니다.",
-      "provenance": {
-        "taskId": "chinspeak:价格比:example",
-        "candidateRef": "reports/wordbook/review/ChinSpeak.json#价格比#0",
-        "sourceRef": "ChinSpeak/app/public/data/lessons-vol4.json#v4-15",
-        "candidateSource": {
-          "lessonId": "v4-15",
-          "field": "text",
-          "index": 13
         },
         "match": "exact",
         "approvalType": "product_owner",
@@ -24105,50 +23797,6 @@
       }
     },
     {
-      "word": "词",
-      "text": "你说“一点儿”这个词时儿化音很自然。",
-      "pinyin": "nǐ shuō “ yìdiǎnr ” zhè ge cí shí， ér huà yīn hěn zì rán。",
-      "ko": "\"이디알\"이라고 할 때 얼화음이 자연스럽습니다.",
-      "provenance": {
-        "taskId": "chinspeak:词:example",
-        "candidateRef": "reports/wordbook/review/ChinSpeak.json#词#0",
-        "sourceRef": "ChinSpeak/app/public/data/lessons-vol6.json#v6-06",
-        "candidateSource": {
-          "lessonId": "v6-06",
-          "field": "text",
-          "index": 0
-        },
-        "match": "exact",
-        "approvalType": "product_owner",
-        "status": "approved",
-        "reviewer": "user",
-        "taskUpdatedAt": "2026-11-29T08:33:58.768200+00:00",
-        "note": " | user approved; not language-expert verified"
-      }
-    },
-    {
-      "word": "自然",
-      "text": "你说“一点儿”这个词时儿化音很自然。",
-      "pinyin": "nǐ shuō “ yìdiǎnr ” zhè ge cí shí， ér huà yīn hěn zì rán。",
-      "ko": "\"이디알\"이라고 할 때 얼화음이 자연스럽습니다.",
-      "provenance": {
-        "taskId": "chinspeak:自然:example",
-        "candidateRef": "reports/wordbook/review/ChinSpeak.json#自然#0",
-        "sourceRef": "ChinSpeak/app/public/data/lessons-vol6.json#v6-06",
-        "candidateSource": {
-          "lessonId": "v6-06",
-          "field": "text",
-          "index": 0
-        },
-        "match": "exact",
-        "approvalType": "product_owner",
-        "status": "approved",
-        "reviewer": "user",
-        "taskUpdatedAt": "2026-11-29T08:33:58.768200+00:00",
-        "note": " | user approved; not language-expert verified"
-      }
-    },
-    {
       "word": "练",
       "text": "谢谢，我练了很久。",
       "pinyin": "xiè xiè， wǒ liàn le hěn jiǔ。",
@@ -24953,28 +24601,6 @@
           "lessonId": "v6-14",
           "field": "text",
           "index": 4
-        },
-        "match": "exact",
-        "approvalType": "product_owner",
-        "status": "approved",
-        "reviewer": "user",
-        "taskUpdatedAt": "2026-11-29T08:33:58.768200+00:00",
-        "note": " | user approved; not language-expert verified"
-      }
-    },
-    {
-      "word": "才能",
-      "text": "合作才能共赢。",
-      "pinyin": "hé zuò cái néng gòng yíng。",
-      "ko": "협력해야 상생할 수 있습니다.",
-      "provenance": {
-        "taskId": "chinspeak:才能:example",
-        "candidateRef": "reports/wordbook/review/ChinSpeak.json#才能#0",
-        "sourceRef": "ChinSpeak/app/public/data/lessons-vol6.json#v6-14",
-        "candidateSource": {
-          "lessonId": "v6-14",
-          "field": "text",
-          "index": 5
         },
         "match": "exact",
         "approvalType": "product_owner",
@@ -26405,28 +26031,6 @@
           "lessonId": "v8-01",
           "field": "text",
           "index": 6
-        },
-        "match": "exact",
-        "approvalType": "product_owner",
-        "status": "approved",
-        "reviewer": "user",
-        "taskUpdatedAt": "2026-11-29T08:33:58.768200+00:00",
-        "note": " | user approved; not language-expert verified"
-      }
-    },
-    {
-      "word": "买车",
-      "text": "买车和就业都会有变化。",
-      "pinyin": "mǎi chē hé jiù yè dū huì yǒu biàn huà。",
-      "ko": "자동차 구매와 고용에 변화가 있을 것입니다.",
-      "provenance": {
-        "taskId": "chinspeak:买车:example",
-        "candidateRef": "reports/wordbook/review/ChinSpeak.json#买车#0",
-        "sourceRef": "ChinSpeak/app/public/data/lessons-vol8.json#v8-01",
-        "candidateSource": {
-          "lessonId": "v8-01",
-          "field": "text",
-          "index": 7
         },
         "match": "exact",
         "approvalType": "product_owner",
