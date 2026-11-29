@@ -5769,6 +5769,608 @@
       "languageExpertVerified": false,
       "status": "approved-ai",
       "category": "single-char-ambiguity"
+    },
+    {
+      "term": "独",
+      "glosses": [
+        "홀로",
+        "혼자",
+        "따로"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "环",
+      "glosses": [
+        "고리",
+        "둘레",
+        "단계"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "瓶",
+      "glosses": [
+        "병"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "盐",
+      "glosses": [
+        "소금"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "础",
+      "glosses": [
+        "기초",
+        "주춧돌"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "积",
+      "glosses": [
+        "쌓다",
+        "모으다"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "稳",
+      "glosses": [
+        "안정되다",
+        "온당하다"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "笔",
+      "glosses": [
+        "붓",
+        "필기",
+        "기록"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "筷",
+      "glosses": [
+        "젓가락"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "纪",
+      "glosses": [
+        "기록",
+        "세기"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "纸",
+      "glosses": [
+        "종이"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "细",
+      "glosses": [
+        "가늘다",
+        "세밀하다",
+        "자세하다"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "络",
+      "glosses": [
+        "연결",
+        "그물",
+        "연락"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "统",
+      "glosses": [
+        "통일하다",
+        "체계",
+        "전통"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "绩",
+      "glosses": [
+        "성적",
+        "업적",
+        "공적"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "绿",
+      "glosses": [
+        "초록",
+        "녹색"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "罚",
+      "glosses": [
+        "벌하다",
+        "벌금"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "联",
+      "glosses": [
+        "연결하다",
+        "연합",
+        "연락"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "脏",
+      "glosses": [
+        "더럽다",
+        "지저분하다"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "节",
+      "glosses": [
+        "마디",
+        "단계",
+        "절약"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "衬",
+      "glosses": [
+        "셔츠",
+        "받치다"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "训",
+      "glosses": [
+        "훈련",
+        "교육",
+        "가르치다"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "议",
+      "glosses": [
+        "논의",
+        "의논",
+        "분쟁"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "许",
+      "glosses": [
+        "허락하다",
+        "아마",
+        "많다"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "function-word"
+    },
+    {
+      "term": "评",
+      "glosses": [
+        "평가",
+        "논평",
+        "비평"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "识",
+      "glosses": [
+        "알다",
+        "인식",
+        "식견"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "诺",
+      "glosses": [
+        "약속",
+        "승낙"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "课",
+      "glosses": [
+        "수업",
+        "과목",
+        "과정"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "账",
+      "glosses": [
+        "장부",
+        "계산",
+        "계좌"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "赢",
+      "glosses": [
+        "이기다",
+        "획득하다"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "踩",
+      "glosses": [
+        "밟다",
+        "걷다"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "轻",
+      "glosses": [
+        "가볍다",
+        "젊다",
+        "쉽다"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "酱",
+      "glosses": [
+        "간장",
+        "장",
+        "소스"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "链",
+      "glosses": [
+        "사슬",
+        "연결",
+        "링크"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "门",
+      "glosses": [
+        "문",
+        "입구"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "际",
+      "glosses": [
+        "실제",
+        "국제",
+        "사이"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "静",
+      "glosses": [
+        "조용하다",
+        "고요하다"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "题",
+      "glosses": [
+        "주제",
+        "문제",
+        "제목"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "颜",
+      "glosses": [
+        "색",
+        "얼굴",
+        "안색"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "风",
+      "glosses": [
+        "바람",
+        "풍습"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "饮",
+      "glosses": [
+        "마시다",
+        "음료",
+        "음식"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "马",
+      "glosses": [
+        "말"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "骑",
+      "glosses": [
+        "타다",
+        "말 타다"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "鸽",
+      "glosses": [
+        "비둘기"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
+    },
+    {
+      "term": "麦",
+      "glosses": [
+        "밀",
+        "보리"
+      ],
+      "aiGenerated": true,
+      "source": "ai-context",
+      "approvedBy": "user-product-owner",
+      "languageExpertVerified": false,
+      "status": "approved-ai",
+      "category": "single-char-ambiguity"
     }
   ]
 }
