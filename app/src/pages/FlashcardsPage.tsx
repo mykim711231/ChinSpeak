@@ -3,12 +3,14 @@ import { onPlaybackExit } from '../lib/playbackLifecycle';
 import { Link, useSearchParams } from 'react-router-dom';
 import { lessonDialogues } from '../lib/lessonDialogues';
 import { LESSON_TABS, type LessonTab } from '../lib/studyContent';
+import LessonRange from '../components/LessonRange';
+import { useLessonRange } from '../hooks/useLessonRange';
 import Icon from '../components/Icon';
-import { loadMeta, loadVol, loadVocabularyGroups } from '../lib/contentLoader';
+import { loadVol, loadVocabularyGroups } from '../lib/contentLoader';
 import { speakAsync, stopSpeak } from '../lib/tts';
 import { flashcardIsDue, useFlashcardStore } from '../stores/useFlashcardStore';
 import { useSettingsStore } from '../stores/useSettingsStore';
-import type { Lesson, LessonMeta, VocabularyGroup } from '../types/lesson';
+import type { Lesson, VocabularyGroup } from '../types/lesson';
 
 type LegacyKind = 'word' | 'example' | 'phrase' | 'dialog';
 type Card = { id: string; sources: Set<LessonTab>; term: string; reading: string; meaning: string; lesson: string; theme: string; speaker?: string };
@@ -66,17 +68,17 @@ function buildCards(lessons: Lesson[], groups: Record<string, VocabularyGroup[]>
 
 export default function FlashcardsPage() {
   const [params] = useSearchParams();
-  const requestedId = params.get('id') ?? '';
-  const [meta, setMeta] = useState<LessonMeta[]>([]);
-  const [scope, setScope] = useState<number | 'all'>(1);
-  const [lessonId, setLessonId] = useState('');
+  const requestedId = params.get('id');
+  const range = useLessonRange(requestedId, 'volume');
+  const [loaded, setLoaded] = useState<{ scope: typeof range.scope; cards: Card[] } | null>(null);
+  const [failedScope, setFailedScope] = useState<typeof range.scope | null>(null);
+  const cards = loaded?.scope === range.scope ? loaded.cards : null;
+  const failed = range.failed || failedScope === range.scope;
   const [sources, setSources] = useState<LessonTab[]>(() => sourceOptions.map(({ value }) => value));
   const [deck, setDeck] = useState<'due' | 'all'>('due');
   const [direction, setDirection] = useState<'native' | 'ko' | 'mixed'>('native');
   const autoPlay = useSettingsStore((state) => state.flashcardAutoPlay);
   const setAutoPlay = useSettingsStore((state) => state.setFlashcardAutoPlay);
-  const [cards, setCards] = useState<Card[] | null>(null);
-  const [failed, setFailed] = useState(false);
   const [session, setSession] = useState<Card[]>([]);
   const [cursor, setCursor] = useState(0);
   const [revealed, setRevealed] = useState(false);
@@ -85,37 +87,25 @@ export default function FlashcardsPage() {
   const grade = useFlashcardStore((state) => state.grade);
 
   useEffect(() => {
+    const scope = range.scope;
+    setFailedScope(null);
+    if (!scope.length) return;
     let active = true;
-    void loadMeta().then((rows) => {
-      if (!active) return;
-      const selected = rows.find((lesson) => lesson.id === requestedId);
-      setScope(selected?.vol ?? rows[0]?.vol ?? 1);
-      setLessonId(selected?.id ?? '');
-      setMeta(rows);
-      setFailed(rows.length === 0);
-    }, () => { if (active) setFailed(true); });
-    return () => { active = false; };
-  }, [requestedId]);
-
-  const volumes = useMemo(() => [...new Set(meta.map((lesson) => lesson.vol))], [meta]);
-  useEffect(() => {
-    if (!volumes.length) return;
-    let active = true;
-    setCards(null);
-    setFailed(false);
+    const volumes = [...new Set(scope.map(({ vol }) => vol))];
     void (async () => {
-      const books = await Promise.all((scope === 'all' ? volumes : [scope]).map(loadVol));
-      if (books.some((book) => !book.length)) throw new Error('교재를 불러오지 못했어요.');
-      const lessons = books.flat().filter((lesson) => !lessonId || lesson.id === lessonId);
+      const books = await Promise.all(volumes.map(loadVol));
+      if (books.some((volume) => !volume.length)) throw new Error('교재를 불러오지 못했어요.');
+      const lessons = books.flat().filter((lesson) => range.selected.has(lesson.id));
       const groups = Object.fromEntries(await Promise.all(lessons.map(async (lesson) =>
         [lesson.id, await loadVocabularyGroups(lesson.id).catch(() => [])] as const)));
-      if (active) setCards(buildCards(lessons, groups));
-    })().catch(() => { if (active) setFailed(true); });
+      if (active) setLoaded({ scope, cards: buildCards(lessons, groups) });
+    })().catch(() => { if (active) setFailedScope(scope); });
     return () => { active = false; };
-  }, [volumes, scope, lessonId]);
+  }, [range.scope, range.selected]);
 
   const filtered = useMemo(() => (cards ?? []).filter((card) => sources.some((source) => card.sources.has(source))), [cards, sources]);
   const due = useMemo(() => filtered.filter((card) => flashcardIsDue(progress[card.id])), [filtered, progress]);
+  const mainDeck = deck === 'all' ? filtered : due;
   const restart = (next: Card[]) => {
     setSession(next);
     setCursor(0);
@@ -123,10 +113,7 @@ export default function FlashcardsPage() {
     setStats({ known: 0, again: 0 });
   };
 
-  useEffect(() => {
-    const saved = useFlashcardStore.getState().cards;
-    restart(deck === 'all' ? filtered : filtered.filter((card) => flashcardIsDue(saved[card.id])));
-  }, [filtered, deck]);
+  useEffect(() => { restart([]); }, [filtered, deck]);
 
   const current = cards ? session[cursor] : undefined;
   const showNativeFirst = direction === 'native' || (direction === 'mixed' && cursor % 2 === 0);
@@ -161,25 +148,15 @@ export default function FlashcardsPage() {
     <main className="mx-auto max-w-xl space-y-4 p-4 pb-28">
       <div className="flex items-center justify-between gap-2">
         <h1 className="text-xl font-bold">플래시카드</h1>
-        <Link to={lessonId ? `/study?id=${lessonId}` : '/study'} className="text-sm text-slate-500">학습</Link>
+        <Link to={requestedId ? `/study?id=${requestedId}` : '/study'} className="text-sm text-slate-500">학습</Link>
       </div>
-      <div className="flex flex-wrap gap-1.5" role="group" aria-label="권 선택">
-        {([ ...volumes, 'all' ] as const).map((book) => (
-          <button key={book} type="button" aria-pressed={scope === book} className={buttonClass(scope === book)} onClick={() => {
-            if (book === scope) return;
-            setScope(book); setLessonId('');
-          }}>{book === 'all' ? '전체' : `${book}권`}</button>
-        ))}
-      </div>
-      <label className="block text-sm font-semibold">
-        과 선택
-        <select value={lessonId} onChange={(event) => setLessonId(event.target.value)} className="mt-1 block w-full rounded-xl border border-slate-200 bg-white p-2 font-normal">
-          <option value="">선택한 권의 전체 과</option>
-          {meta.filter((lesson) => scope === 'all' || lesson.vol === scope).map((lesson) => (
-            <option key={lesson.id} value={lesson.id}>{lesson.vol}권 · {lesson.no}과 · {lesson.titleKo}</option>
-          ))}
-        </select>
-      </label>
+      {range.lessons.length > 0 && (
+        <LessonRange lessons={range.lessons} selected={range.selected} onChange={(next) => {
+          stopSpeak();
+          restart([]);
+          range.setSelected(next);
+        }} />
+      )}
       <div className="flex flex-wrap gap-1.5" role="group" aria-label="카드 종류">
         {sourceOptions.map(({ value, label }) => {
           const selected = sources.includes(value);
@@ -203,7 +180,12 @@ export default function FlashcardsPage() {
       </div>
       <p className="text-xs text-slate-500" role="status">진행 {Math.min(cursor, session.length)}/{session.length} · 알았어요 {stats.known} · 다시 {stats.again}</p>
       {failed && <p className="text-sm text-slate-600">교재를 불러오지 못했어요. 연결 상태를 확인하고 다시 열어 주세요.</p>}
-      {!failed && !cards && <p className="text-sm text-slate-500">카드를 불러오는 중…</p>}
+      {!failed && (range.loading || (range.scope.length > 0 && !cards)) && <p className="text-sm text-slate-500">카드를 불러오는 중…</p>}
+      {range.lessons.length > 0 && (!range.scope.length || cards) && !session.length && (
+        <button type="button" disabled={!mainDeck.length} onClick={() => restart(mainDeck)} className="rounded-full bg-brand px-4 py-2 font-semibold text-white disabled:opacity-40">복습 시작</button>
+      )}
+      {range.lessons.length > 0 && !range.scope.length && <p role="status" className="text-sm text-slate-500">복습할 과를 선택해 주세요.</p>}
+      {cards && !mainDeck.length && !session.length && <p role="status" className="text-sm text-slate-500">{deck === 'due' && filtered.length ? '복습 대상 카드가 없어요.' : '선택한 범위에 카드가 없어요.'}</p>}
       {current && (
         <section className="space-y-3" aria-label="현재 카드">
           <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm">
@@ -221,10 +203,11 @@ export default function FlashcardsPage() {
           )}
         </section>
       )}
-      {cards && !current && (
+      {cards && session.length > 0 && !current && (
         <section className="rounded-2xl border border-slate-200 bg-white p-5 text-center">
-          <h2 className="font-semibold">{session.length ? '세션 완료' : deck === 'due' && filtered.length ? '복습 대상 카드가 없어요.' : '선택한 범위에 카드가 없어요.'}</h2>
-          {session.length > 0 && <button type="button" onClick={() => restart(deck === 'due' ? due : filtered)} className="mt-3 rounded-full bg-brand px-4 py-2 font-semibold text-white">다시 시작</button>}
+          <h2 className="font-semibold">세션 완료</h2>
+          <button type="button" disabled={!mainDeck.length} onClick={() => restart(mainDeck)} className="mt-3 rounded-full bg-brand px-4 py-2 font-semibold text-white disabled:opacity-40">다시 시작</button>
+          {!mainDeck.length && <p className="mt-2 text-sm text-slate-500">복습 대상 카드가 없어요.</p>}
         </section>
       )}
     </main>

@@ -18,7 +18,7 @@ function order(n: number, shuffle: boolean): number[] {
 /** 표시 전환은 학습 화면 안에서만 적용하고 저장된 표시 설정은 바꾸지 않는다. */
 export function useLessonPlayback(verses: Verse[], scope: string, passes: ListeningPass[] = LISTENING_PASSES) {
   const [current, setCurrent] = useState<{ index: number; pass: number | null; step: number } | null>(null);
-  const [completed, setCompleted] = useState(false);
+  const [finished, setFinished] = useState<'learning' | 'once' | null>(null);
   const session = useRef<AbortController | null>(null);
   const checkpoint = useRef<{ mode: 'once' | 'learning'; withKo: boolean; orders: number[][]; pass: number; step: number } | null>(null);
   const cancel = useCallback(() => { session.current?.abort(); session.current = null; stopSpeak(); }, []);
@@ -32,12 +32,12 @@ export function useLessonPlayback(verses: Verse[], scope: string, passes: Listen
     checkpoint.current = null;
     cancel();
     setCurrent(null);
-    setCompleted(false);
+    setFinished(null);
   }, [cancel]);
 
   useEffect(() => {
     setCurrent(null);
-    setCompleted(false);
+    setFinished(null);
     return () => { checkpoint.current = null; cancel(); };
   }, [scope, cancel]);
 
@@ -47,7 +47,7 @@ export function useLessonPlayback(verses: Verse[], scope: string, passes: Listen
     const controller = new AbortController();
     session.current = controller;
     const { signal } = controller;
-    setCompleted(false);
+    setFinished(null);
     const withKo = !!opts.withKo;
     const rounds = mode === 'learning' ? passes.length : 1;
     const previous = checkpoint.current;
@@ -84,7 +84,7 @@ export function useLessonPlayback(verses: Verse[], scope: string, passes: Listen
           }
         }
       }
-      if (!signal.aborted && mode === 'learning') setCompleted(true);
+      if (!signal.aborted) setFinished(mode);
     } catch {
       if (!signal.aborted) useOfflineStore.setState({ playbackError: '음성을 재생하지 못했어요. 음성 설정을 확인한 후 다시 들어 주세요.' });
     } finally {
@@ -99,7 +99,8 @@ export function useLessonPlayback(verses: Verse[], scope: string, passes: Listen
     pass,
     display: pass === null ? undefined : passes[pass].display,
     passLabel: pass === null ? null : passes[pass].label,
-    completed,
+    completed: finished === 'learning',
+    finished: finished !== null,
     play,
     stop,
   };

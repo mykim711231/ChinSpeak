@@ -63,9 +63,10 @@ export default function LessonPage() {
   const passList = vocabularyTab ? VOCAB_PASSES : DIALOG_PASSES;
   const scope = `${id}:${tab}`;
   const playback = useLessonPlayback(playableVerses, scope, passList);
-  const { playing, step, pass, display, passLabel, completed, play, stop: stopAll } = playback;
+  const { playing, step, pass, display, passLabel, completed, finished, play, stop: stopAll } = playback;
   const learning = pass !== null;
   const follow = usePlaybackFollow(playing, scope, !!lesson);
+  useEffect(() => { if (finished) window.scrollTo({ top: 0, behavior: 'instant' }); }, [finished]);
   const caption = display ?? { showZh, showPinyin, showKo };
   const passCount = passList.length;
   const tabLabel = lessonTabLabel(tab);
