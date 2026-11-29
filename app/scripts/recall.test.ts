@@ -5,7 +5,7 @@ import { recallOrder, BATCH, currentCard, gradeCard, masteryScore, recallAccurac
 import { buildQuiz } from '../src/lib/quiz';
 import type { StudyLine } from '../src/lib/studyContent';
 
-const line = (n: number): StudyLine => ({ source: 'text', verse: { zh: `句${n}`, pinyin: `p${n}`, ko: `뜻${n}`, chunks: [] } });
+const line = (n: number): StudyLine => ({ source: 'dialog', verse: { zh: `句${n}`, pinyin: `p${n}`, ko: `뜻${n}`, chunks: [] } });
 
 test('복습: 듣고 이해·떠올리기 x 한글·간체 4가지를 모두 통과해야 졸업한다', () => {
   let card: ReviewCard | null = { lessonId: 'v1-01', zh: '句' };

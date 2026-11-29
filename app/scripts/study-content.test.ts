@@ -1,44 +1,51 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { lessonDialogues } from '../src/lib/lessonDialogues';
 import { studyLines, parseStudySource } from '../src/lib/studyContent';
 import type { Lesson, Verse } from '../src/types/lesson';
 
 const verse = (zh: string): Verse => ({ zh, pinyin: 'nǐ hǎo', ko: '안녕하세요', chunks: [] });
-const dialog = [{ title: '대화1', turns: [{ speaker: 'A', verse: verse('会话一') }, { speaker: 'B', verse: verse('会话二') }] },
-  { title: '대화2', turns: [{ speaker: 'C', verse: verse('会话三') }] }];
-const patterns = [
-  { title: '패턴1', meaning: '…', examples: [verse('句型一'), verse('句型二')] },
-  { title: '패턴2', meaning: '…', examples: [verse('句型三')] },
-];
-const lesson: Lesson = { id: 'v1-01', vol: 1, no: 1, level: 1, titleZh: '测试', titleKo: '검사', titlePinyin: 'cèshì',
-  text: [], dialogs: dialog, vocab: [], patterns, situation: [], tasks: [], notes: [], related: [], grammar: [], traps: [] };
+const lesson: Lesson = {
+  id: 'v1-01', vol: 1, no: 1, level: 1, titleZh: '测试', titleKo: '검사', titlePinyin: 'cèshì',
+  text: [], situation: [], tasks: [], related: [], grammar: [], traps: [],
+  dialogs: [
+    { title: '첫 대화', turns: [{ speaker: 'A', verse: verse('你好！最近忙吗？') }] },
+    { title: '응용', turns: [{ speaker: 'B', verse: verse('我很好。') }] },
+  ],
+  patterns: [{ title: '기존 예문', meaning: '', examples: [
+    verse('最近忙吗？'), verse('我很好!'), verse('我刚到。'), verse('我刚到！'),
+  ] }],
+  vocab: [{ ...verse('你好'), pos: '인사' }],
+};
 
-test('dialog and pattern targets contain exactly their own sentences', () => {
-  assert.deepEqual(studyLines(lesson, 'dialog').map((l) => l.verse.zh), ['会话一', '会话二', '会话三']);
-  assert.deepEqual(studyLines(lesson, 'pattern').map((l) => l.verse.zh), ['句型一', '句型二', '句型三']);
+test('basic adds expressions absent from both dialogues in authored order', () => {
+  const lines = studyLines(lesson, 'basic');
+  assert.deepEqual(lines.map(({ verse }) => verse.zh), ['你好！最近忙吗？', '我刚到。']);
+  assert.equal(lines[0].speaker, 'A');
+  assert.equal(lines[1].speaker, undefined);
+  assert.deepEqual(studyLines(lesson, 'applied').map(({ verse }) => verse.zh), ['我很好。']);
+  assert.deepEqual(studyLines({ ...lesson, dialogs: [] }, 'applied'), []);
 });
 
-test('combined target preserves dialogue order and sections before pattern examples', () => {
-  const lines = studyLines(lesson, 'all');
-  assert.deepEqual(lines.map((l) => l.verse.zh), ['会话一', '会话二', '会话三', '句型一', '句型二', '句型三']);
-  assert.deepEqual(lines.map((l) => l.source), ['dialog', 'dialog', 'dialog', 'pattern', 'pattern', 'pattern']);
-  assert.equal(lines[0].section, '대화 · 대화1');
-  assert.equal(lines[2].section, '대화 · 대화2');
-  assert.equal(lines[1].speaker, 'B');
-  assert.equal(lines[3].section, '패턴 · 패턴1');
-  assert.equal(lines[5].section, '패턴 · 패턴2');
+test('old expression links resolve to the original turn or the appended expression', () => {
+  const { placements } = lessonDialogues(lesson);
+  assert.equal(placements.get('pattern-0')?.key, 'dialog-0');
+  assert.equal(placements.get('pattern-1')?.tab, 'applied');
+  assert.equal(placements.get('pattern-1')?.key, 'dialog-1');
+  assert.equal(placements.get('pattern-2')?.key, 'pattern-2');
+  assert.equal(placements.get('pattern-3')?.key, 'pattern-2');
 });
 
-test('missing content is safe', () => {
-  assert.deepEqual(studyLines({ ...lesson, dialogs: [] }, 'dialog'), []);
-  assert.deepEqual(studyLines({ ...lesson, patterns: [] }, 'pattern'), []);
-  assert.equal(studyLines({ ...lesson, dialogs: [] }, 'all').length, 3);
+test('vocabulary uses the lesson or supplied group vocabulary in order', () => {
+  assert.deepEqual(studyLines(lesson, 'vocab').map(({ verse }) => verse.zh), ['你好']);
+  assert.deepEqual(studyLines(lesson, 'memory', [verse('下午好'), verse('早上好')]).map(({ verse }) => verse.zh), ['下午好', '早上好']);
+  assert.deepEqual(studyLines(lesson, 'memory'), []);
 });
 
-test('target links support dialog, pattern and combined, map legacy values', () => {
-  for (const source of ['dialog', 'pattern', 'all'] as const) assert.equal(parseStudySource(source), source);
-  assert.equal(parseStudySource('text'), 'dialog');
-  assert.equal(parseStudySource('vocab'), 'pattern');
-  assert.equal(parseStudySource(null, 'all'), 'all');
-  assert.equal(parseStudySource('invalid', 'pattern'), 'pattern');
+test('old URLs and saved choices retain a valid target', () => {
+  for (const source of ['basic', 'applied', 'vocab', 'memory'] as const) assert.equal(parseStudySource(source), source);
+  for (const source of ['dialog', 'text', 'phrases', 'pattern', 'all']) assert.equal(parseStudySource(source), 'basic');
+  assert.equal(parseStudySource('topic'), 'memory');
+  assert.equal(parseStudySource(null, 'vocab'), 'vocab');
+  assert.equal(parseStudySource('invalid', 'applied'), 'applied');
 });

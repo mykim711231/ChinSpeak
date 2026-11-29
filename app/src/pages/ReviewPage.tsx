@@ -4,9 +4,9 @@ import { loadLesson } from '../lib/contentLoader';
 import { dueCards, useReviewStore } from '../stores/useReviewStore';
 import RecallDeck from '../components/RecallDeck';
 import { QuizRun } from './MasteryPage';
-import type { StudyLine } from '../lib/studyContent';
+import { studyLines, type StudyLine } from '../lib/studyContent';
+import { loadStudyMemory } from '../lib/studyMemory';
 import type { ReviewKind } from '../lib/srs';
-import type { Verse } from '../types/lesson';
 
 type RLine = StudyLine & { lessonId: string };
 const TABS: { kind: ReviewKind; label: string; quiz: boolean; face: 'ko' | 'zh' }[] = [
@@ -33,24 +33,17 @@ export default function ReviewPage() {
       for (const c of all) {
         const lesson = await loadLesson(c.lessonId);
         if (!lesson) continue;
-        for (const v of lesson.text) others.push({ verse: v, source: 'text' });
-        for (const d of lesson.dialogs) for (const t of d.turns) others.push({ verse: t.verse as Verse, source: 'dialog', speaker: t.speaker });
-        for (const p of lesson.patterns) for (const v of p.examples) others.push({ verse: v, source: 'pattern' });
-        for (const v of lesson.vocab) others.push({
-          verse: { zh: v.zh, pinyin: v.pinyin, ko: v.ko, chunks: [{ id: `${lesson.id}:vocab:${v.zh}`, zh: v.zh, pinyin: v.pinyin, ko: v.ko }] },
-          source: 'vocab',
-        });
-        const text = lesson.text.find((v) => v.zh === c.zh);
-        if (text) { out.push({ verse: text, source: 'text', lessonId: c.lessonId }); continue; }
-        const turn = lesson.dialogs.flatMap((d) => d.turns).find((t) => t.verse.zh === c.zh);
-        if (turn) { out.push({ verse: turn.verse as Verse, source: 'dialog', speaker: turn.speaker, lessonId: c.lessonId }); continue; }
-        const pattern = lesson.patterns.flatMap((p) => p.examples).find((v) => v.zh === c.zh);
-        if (pattern) { out.push({ verse: pattern, source: 'pattern', lessonId: c.lessonId }); continue; }
-        const vocab = lesson.vocab.find((v) => v.zh === c.zh);
-        if (vocab) out.push({
-          verse: { zh: vocab.zh, pinyin: vocab.pinyin, ko: vocab.ko, chunks: [{ id: `${lesson.id}:vocab:${vocab.zh}`, zh: vocab.zh, pinyin: vocab.pinyin, ko: vocab.ko }] },
-          source: 'vocab', lessonId: c.lessonId,
-        });
+        const candidates = [
+          ...studyLines(lesson, 'basic'),
+          ...studyLines(lesson, 'applied'),
+          ...studyLines(lesson, 'vocab'),
+        ];
+        others.push(...candidates);
+        const current = candidates.find(({ verse }) => verse.zh === c.zh);
+        const historical = lesson.patterns.flatMap((group) => group.examples).find((verse) => verse.zh === c.zh);
+        const line = current ?? (historical ? { verse: historical, source: 'dialog' as const } :
+          studyLines(lesson, 'memory', await loadStudyMemory(lesson.id)).find(({ verse }) => verse.zh === c.zh));
+        if (line) out.push({ ...line, lessonId: c.lessonId });
       }
       if (active) { setExtra(others); setLines(out); }
     })();

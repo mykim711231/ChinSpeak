@@ -10,7 +10,8 @@ import { useOfflineStore } from '../stores/useOfflineStore';
 import Icon from '../components/Icon';
 import LessonSelect from '../components/LessonSelect';
 import type { Lesson, LessonMeta, MasterySource, Verse } from '../types/lesson';
-import { studyLines, studySourceLabel, studyTargetText, type StudyLine } from '../lib/studyContent';
+import { useStudyLines } from '../hooks/useStudyLines';
+import { studySourceLabel, studyTargetText, type StudyLine } from '../lib/studyContent';
 import HanText from '../components/HanText';
 import { alignChars } from '../lib/pinyin';
 import { Toggle } from '../components/ui';
@@ -89,7 +90,7 @@ function MasteryContent({ id, source, onSourceChange }: { id: string; source: Ma
   const { markMastered, setLast } = prog;
   const level = useSettingsStore((s) => s.level);
   const { showMeaningUnits, toggle } = useSettingsStore();
-  const lines = useMemo(() => lesson ? studyLines(lesson, source) : [], [lesson, source]);
+  const lines = useStudyLines(lesson, source);
   const all = usePlayAll(lines);
   const shadow = useShadowing(lines, all.stop);
   const follow = usePlaybackFollow(stage === 2 ? all.playing : -1, `${lesson?.id ?? ''}:${source}:${stage}`);
@@ -139,7 +140,7 @@ function MasteryContent({ id, source, onSourceChange }: { id: string; source: Ma
         onSourceChange(next);
       }} />
 
-      <p className="text-xs text-slate-500">{studyTargetText(source, lines.length)} · 3단계(듣고 이해 → 보고 떠올리기(한글/간체) → 따라 말하기)로 진행해요. 대화는 순서대로, 패턴은 무작위로 나와요.</p>
+      <p className="text-xs text-slate-500">{studyTargetText(source, lines.length)} · 3단계(듣고 이해 → 보고 떠올리기(한글/간체) → 따라 말하기)로 진행해요.</p>
       {!lines.length && <p role="status" className="text-sm text-slate-500">등록된 {sourceLabel} 내용이 없어요. 다른 학습 내용을 선택해 주세요.</p>}
 
       <ol className="grid grid-cols-3 gap-1" aria-label="진행 단계">
@@ -212,7 +213,7 @@ function MasteryContent({ id, source, onSourceChange }: { id: string; source: Ma
             <section className="space-y-3" aria-label={`${faceLabel} 결과`}>
               <div role="status" className="rounded-xl border border-green-300 bg-green-50 p-4 text-sm space-y-2">
                 <p className="text-lg font-bold">{faceLabel} 완료 · 첫 시도 {res.correct}/{res.total}</p>
-                {score !== null && <p>심화 학습 점수 <b>{score}점</b>{score >= 80 ? ' · 마스터' : ''} (듣고 이해 {quiz ? `${quiz.correct}/${quiz.total}` : '건너뜀'} + 떠올리기 첫 시도). 이 과의 음원이 <b>편하게 듣기</b>에 해금되었어요.</p>}
+                {score !== null && <p>심화 학습 점수 <b>{score}점</b>{score >= 80 ? ' · 마스터' : ''} (듣고 이해 {quiz ? `${quiz.correct}/${quiz.total}` : '건너뜀'} + 떠올리기 첫 시도).</p>}
                 <p>틀린 문장은 빨강 북마크에 담고, 언제든 <Link to="/review" className="underline font-semibold">심화 학습 복습</Link>에서 다시 확인할 수 있어요.</p>
                 <div className="flex flex-wrap gap-2">
                   

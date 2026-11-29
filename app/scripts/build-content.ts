@@ -226,7 +226,7 @@ function parseLesson(vol: number, file: string, text: string): Lesson {
   const id = `v${vol}-${String(no).padStart(2, '0')}`;
   const lesson: Lesson = {
     id, vol, no, level: levelOf(vol), titleZh: m[2], titlePinyin: m[3].trim(), titleKo: m[4],
-    situation: [], text: [], vocab: [], related: [], patterns: [], tasks: [], notes: [],
+    situation: [], text: [], vocab: [], related: [], patterns: [], tasks: [],
     traps: [], grammar: [], dialogs: [],
   };
   for (const s of splitSections(lines.slice(1).join('\n'))) {
@@ -274,8 +274,6 @@ function parseLesson(vol: number, file: string, text: string): Lesson {
       lesson.patterns.push(...parsePatterns(s.body, id));
     } else if (s.head.startsWith('角色扮演')) {
       lesson.tasks.push(...parseTasks(s.body));
-    } else if (s.head.startsWith('真实口语')) {
-      lesson.notes = bulletLines(s.body).map((text) => ({ text }));
     }
   }
   if (!lesson.text.length && lesson.dialogs.length) {
@@ -312,7 +310,6 @@ for (const [index, lessons] of volumes.entries()) {
     for (const task of lesson.tasks) {
       for (const line of task.lines) line.readings = annotateGrammar(line.text, task.title);
     }
-    for (const note of lesson.notes) note.readings = annotateGrammar(note.text, '');
   }
   writeFileSync(join(OUT, `lessons-vol${vol}.json`), JSON.stringify(lessons));
   for (const l of lessons) {

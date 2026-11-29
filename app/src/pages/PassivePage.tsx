@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { onPlaybackExit, playbackDelay } from '../lib/playbackLifecycle';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { loadLesson, loadMeta } from '../lib/contentLoader';
 import { playPassive, stopPassive } from '../lib/tts';
-import { isUnlocked, useProgressStore } from '../stores/useProgressStore';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import { useOfflineStore } from '../stores/useOfflineStore';
 import Icon from '../components/Icon';
 import type { LessonMeta } from '../types/lesson';
+import { loadStudyMemory } from '../lib/studyMemory';
 import { studyLines, studySourceLabel, studyTargetText } from '../lib/studyContent';
 import { useStudySource } from '../hooks/useStudySource';
 import StudySourceSelector from '../components/StudySourceSelector';
@@ -22,15 +22,15 @@ const MODES: { v: Mode; l: string; icon: string }[] = [
 const btn = 'inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white text-sm font-semibold px-3 py-2 disabled:opacity-40';
 const btnBrand = 'inline-flex items-center gap-1.5 rounded-full bg-brand text-white text-sm font-semibold px-4 py-2 disabled:opacity-40';
 
-/** 해금한 과의 대화·패턴을 선택한 음성 방식으로 반복 재생한다. */
 export default function PassivePage() {
   const basic = isBasicMode();
   const { source, setSource } = useStudySource();
   const [meta, setMeta] = useState<LessonMeta[]>([]);
-  const prog = useProgressStore();
+  const [params] = useSearchParams();
+  const requestedId = params.get('id');
   const rate = useSettingsStore((s) => s.ttsRate);
   const [mode, setMode] = useState<Mode>('all');
-  const [cur, setCur] = useState<string | null>(null);
+  const [cur, setCur] = useState<string | null>(requestedId);
   const [playing, setPlaying] = useState(false);
   const [note, setNote] = useState<string | null>(null);
   const [vol, setVol] = useState<number | null>(null);
@@ -41,13 +41,11 @@ export default function PassivePage() {
   modeRef.current = mode;
 
   useEffect(() => { void loadMeta().then(setMeta); }, []);
-  // 기본 모드는 고급 학습을 완료할 수 없으므로 전체 교재를 바로 들을 수 있게 한다.
-  const unlocked = basic ? meta : meta.filter((m) => isUnlocked(prog, m.id));
-  const listRef = useRef(unlocked);
-  listRef.current = unlocked;
+  const listRef = useRef(meta);
+  listRef.current = meta;
 
   const vols = [...new Set(meta.map((m) => m.vol))].sort((a, b) => a - b);
-  const shownVol = vol ?? (unlocked[0]?.vol ?? 1);
+  const shownVol = vol ?? (meta[0]?.vol ?? 1);
   // 재생이 다른 vol 로 넘어가면 그 vol 을 펼치고 현재 카드로 스크롤
   useEffect(() => {
     const m = meta.find((x) => x.id === cur);
@@ -92,7 +90,9 @@ export default function PassivePage() {
         navigator.mediaSession.metadata = new MediaMetadata({ title: `${lesson.no}. ${lesson.titleZh} · ${studySourceLabel(source)}`, artist: 'ChinSpeak', album: `Vol.${lesson.vol}` });
         navigator.mediaSession.playbackState = 'playing';
       }
-      const lines = studyLines(lesson, source);
+      const memory = source === 'memory' ? await loadStudyMemory(id) : undefined;
+      if (signal.aborted) return;
+      const lines = studyLines(lesson, source, memory);
       const position = checkpoint.current;
       const offset = position?.id === id && position.selection === source ? position.index : 0;
       let played = offset;
@@ -117,7 +117,7 @@ export default function PassivePage() {
       const list = listRef.current;
       checkpoint.current = null;
       const mo = modeRef.current;
-      if (mo === 'one' && played) id = id;
+      if (mo === 'one') { if (!played) id = null; }
       else if (!list.length) id = null;
       else if (mo === 'shuffle') id = list[Math.floor(Math.random() * list.length)].id;
       else id = list[(list.findIndex((x) => x.id === id) + 1) % list.length].id;
@@ -149,21 +149,17 @@ export default function PassivePage() {
 
   useEffect(() => () => { session.current?.abort(); session.current = null; stopPassive(); }, []);
 
-  const total = meta.length;
   return (
     <main className="p-4 pb-28 space-y-4">
       <h1 className="text-xl font-bold inline-flex items-center gap-2"><Icon name="headphones" size={22} className="text-brand" /> 편하게 듣기</h1>
       <StudySourceSelector value={source} onChange={(value) => { stop(); setNote(null); setSource(value); }} />
       <p className="text-sm text-brand">재생 대상: {studyTargetText(source)}</p>
-      <p className="text-sm text-slate-600">{basic ? '모든 과의 대화·패턴을 바로 듣고 반복할 수 있어요. 화면을 켜 둔 상태에서 사용해 주세요.' : <>심화 학습이나 데일리로 <b>익숙해진 과</b>를 반복해서 들어요. 화면을 켜 둔 상태에서 사용해 주세요.</>}</p>
-      {!basic && <p className="text-xs text-slate-500">해금 방법: <b>학습</b> 메뉴에서 한 과의 <b>심화 학습</b>을 마치거나 <b>10분 데일리</b> 6단계를 끝내면 그 과가 자동으로 추가돼요.</p>}
+      <p className="text-sm text-slate-600">모든 과에서 선택한 학습 대상을 들을 수 있어요. 화면을 켜 둔 상태에서 사용해 주세요.</p>
 
-      {unlocked.length === 0 ? (
+      {meta.length === 0 ? (
         <div className="rounded-2xl border border-slate-200 bg-white p-5 text-center space-y-3">
-          <Icon name="lock" size={32} className="mx-auto text-slate-400" />
-          <p className="text-sm">{basic ? '교재 목록을 불러오는 중이에요.' : <>아직 해금된 음원이 없어요. 한 과의 <b>심화 학습</b>이나 <b>10분 데일리</b>를 마치면 여기에 나타나요.</>}</p>
+          <p className="text-sm" role="status">교재 목록을 불러오는 중이에요.</p>
           <div className="flex justify-center gap-2">
-            {!basic && <Link to={`/daily?source=${source}`} className={btnBrand}><Icon name="timer" size={14} /> 10분 데일리</Link>}
             <Link to="/study" className={btn}>학습 메뉴</Link>
           </div>
         </div>
@@ -181,16 +177,16 @@ export default function PassivePage() {
             {playing ? (
               <button type="button" className={btnBrand} onClick={stop}><Icon name="pause" size={16} /> 멈춤</button>
             ) : (
-              <button type="button" className={btnBrand} onClick={() => void playFrom(cur && unlocked.some((u) => u.id === cur) ? cur : unlocked[0].id, true)}>
+              <button type="button" className={btnBrand} onClick={() => void playFrom(cur && meta.some((u) => u.id === cur) ? cur : meta[0].id, true)}>
                 <Icon name="play" size={16} /> {paused ? '이어서 듣기' : '재생'}
               </button>
             )}
-            <span className="text-xs text-slate-500">{basic ? '바로 듣기' : '해금'} {unlocked.length}/{total}과</span>
+            <span className="text-xs text-slate-500">전체 {meta.length}과</span>
           </div>
           {note && <p role="status" className="text-xs text-amber-800">{note}</p>}
           <div className="flex flex-wrap gap-2" role="tablist" aria-label="권 선택">
             {vols.map((v) => {
-              const n = unlocked.filter((u) => u.vol === v).length;
+              const n = meta.filter((u) => u.vol === v).length;
               return (
                 <button
                   key={v} type="button" role="tab" aria-selected={shownVol === v} disabled={!n} onClick={() => setVol(v)}
@@ -200,7 +196,7 @@ export default function PassivePage() {
             })}
           </div>
           <ul className="space-y-2">
-            {unlocked.filter((m) => m.vol === shownVol).map((m) => (
+            {meta.filter((m) => m.vol === shownVol).map((m) => (
               <li key={m.id} id={'passive-' + m.id}>
                 <button
                   type="button" onClick={() => void playFrom(m.id)} aria-current={cur === m.id && playing}

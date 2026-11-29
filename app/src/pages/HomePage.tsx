@@ -4,7 +4,7 @@ import { loadMeta, LEVEL_NAMES } from '../lib/contentLoader';
 import { recommendLesson } from '../lib/recommend';
 import { useHighlightStore } from '../stores/useHighlightStore';
 import { isInAppBrowser, isIOS, isStandalone } from '../lib/inapp';
-import { calcStreak, isUnlocked, useProgressStore } from '../stores/useProgressStore';
+import { calcStreak, useProgressStore } from '../stores/useProgressStore';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import type { LessonMeta } from '../types/lesson';
 import Icon from '../components/Icon';
@@ -31,7 +31,6 @@ export default function HomePage() {
   }, []);
   const streak = calcStreak(prog.days);
   const rec = recommendLesson(meta, prog, level);
-  const unlockedCount = basic ? meta.length : meta.filter((m) => isUnlocked(prog, m.id)).length;
   const mv = Object.values(marks);
   const cnt = { green: mv.filter((c) => c === 'green').length, yellow: mv.filter((c) => c === 'yellow').length, red: mv.filter((c) => c === 'red').length };
   const sum = cnt.green + cnt.yellow + cnt.red;
@@ -186,7 +185,7 @@ export default function HomePage() {
       </div>
       <Link to="/passive" className={`${card} flex items-center gap-3 p-4`}>
         <Icon name="headphones" size={24} className="text-brand flex-none" />
-        <span className="flex-1"><b className="block">편하게 듣기</b><span className="text-sm text-slate-500">{basic ? '바로 듣기' : '해금된 음원'} {unlockedCount}과</span></span>
+        <span className="flex-1"><b className="block">편하게 듣기</b><span className="text-sm text-slate-500">전체 {meta.length}과 바로 듣기</span></span>
         <Icon name="chevronRight" size={16} className="text-slate-400" />
       </Link>
       {qr && <InviteQrModal url={appUrl} onClose={() => setQr(false)} />}

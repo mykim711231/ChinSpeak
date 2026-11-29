@@ -10,7 +10,8 @@ import { useSettingsStore } from '../stores/useSettingsStore';
 import { useOfflineStore } from '../stores/useOfflineStore';
 import Icon from '../components/Icon';
 import type { Lesson, LessonMeta, StudySource, Verse } from '../types/lesson';
-import { studyLines, studyTargetText } from '../lib/studyContent';
+import { useStudyLines } from '../hooks/useStudyLines';
+import { studyTargetText } from '../lib/studyContent';
 import { useStudySource } from '../hooks/useStudySource';
 import StudySourceSelector from '../components/StudySourceSelector';
 import HanText from '../components/HanText';
@@ -47,7 +48,7 @@ export default function DailyPage() {
   const stepRef = useRef(0);
   const cursor = useRef(0);
   stepRef.current = step;
-  const lines = useMemo(() => lesson ? studyLines(lesson, source) : [], [lesson, source]);
+  const lines = useStudyLines(lesson, source);
 
   useEffect(() => { void loadMeta().then(setMeta); }, []);
   const rec = useMemo(() => recommendLesson(meta, prog, level), [meta, prog.last, prog.mastered, prog.dailyDone, level]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -201,7 +202,7 @@ export default function DailyPage() {
           <div className="rounded-2xl border border-slate-200 bg-white p-4 min-h-40 space-y-2">
             {v && (
               <div className={cur.blur ? 'blur-md select-none' : ''} aria-hidden={cur.blur}>
-                <p className="text-xs text-slate-500 mb-2">{line.source === 'pattern' ? '패턴' : line.source === 'vocab' ? '표현' : line.source === 'dialog' ? '대화' : '본문'}{line.speaker ? ` · ${line.speaker}` : ''}</p>
+                <p className="text-xs text-slate-500 mb-2">{line.source === 'vocab' ? '단어' : '대화'}{line.speaker ? ` · ${line.speaker}` : ''}</p>
                 {step === 2 || step === 3 ? (
                   <div className="flex flex-wrap gap-2">
                     {v.chunks.map((c) => {
@@ -241,7 +242,7 @@ export default function DailyPage() {
         <section role="status" className="rounded-2xl border border-green-300 bg-green-50 p-5 text-center space-y-3">
           <Icon name="award" size={40} className="mx-auto text-brand" />
           <h2 className="text-xl font-bold">오늘의 10분 완료!</h2>
-          <p className="text-sm">연속 학습 <b>{streak}일</b> · <b>{lesson.no}. {lesson.titleZh}</b> 음원이 편하게 듣기에 해금되었어요.</p>
+          <p className="text-sm">연속 학습 <b>{streak}일</b> · <b>{lesson.no}. {lesson.titleZh}</b> 학습을 마쳤어요.</p>
           <div className="flex flex-wrap justify-center gap-2">
             <button type="button" className={btn} onClick={start}><Icon name="repeat" size={14} /> 다시 시작</button>
             <Link to={`/passive?source=${source}`} className={btn}><Icon name="headphones" size={14} /> 편하게 듣기</Link>

@@ -82,7 +82,7 @@ export default function PathPage() {
           <div>
             <p className="text-xs text-slate-600">{LEVEL_NAMES[level]}</p>
             <p className="text-sm font-semibold">{vol}권 · {count}/{rows.length}과 완료</p>
-            <p className="text-xs text-slate-500">과를 골라 대화·핵심 문장·단어·회화 노트를 학습하세요.</p>
+            <p className="text-xs text-slate-500">과를 골라 대화와 단어를 학습하세요.</p>
           </div>
           <span className="text-brand"><Icon name="map" size={26} /></span>
         </section>

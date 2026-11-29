@@ -1,5 +1,5 @@
 export type Chunk = { id: string; zh: string; pinyin: string; ko: string };
-export type StudySource = 'dialog' | 'pattern' | 'all';
+export type StudySource = 'basic' | 'applied' | 'vocab' | 'memory';
 export type MasterySource = StudySource;
 export type Verse = { zh: string; pinyin: string; ko: string; chunks: Chunk[]; words?: number[]; phrases?: number[] };
 export type Vocab = {
@@ -22,7 +22,7 @@ export type Lesson = {
   titleZh: string; titlePinyin: string; titleKo: string;
   situation: string[];
   text: Verse[]; vocab: Vocab[]; related: RelatedGroup[];
-  patterns: Pattern[]; tasks: Task[]; notes: RichLine[];
+  patterns: Pattern[]; tasks: Task[];
   traps: Trap[]; grammar: GrammarPoint[]; dialogs: DialogSection[];
 };
 export type LessonMeta = Pick<Lesson, 'id' | 'vol' | 'no' | 'level' | 'titleZh' | 'titlePinyin' | 'titleKo'>;

@@ -3,6 +3,7 @@ import { persist } from 'zustand/middleware';
 import { toLocalDateKey } from '../lib/date';
 import type { MasterySource } from '../types/lesson';
 
+type RecordedSource = MasterySource | 'all' | 'dialog' | 'text' | 'phrases' | 'pattern';
 type MasteryResult = { score: number; at: string };
 
 type P = {
@@ -11,11 +12,11 @@ type P = {
   last?: string;
   /** 마스터리 완료(Final Check 5점 자기평가) */
   mastered: Record<string, MasteryResult>;
-  /** 대화·패턴별 마스터리 평가. 기존 mastered 기록은 대화 평가로 유지한다. */
-  masteryBySource: Record<string, Partial<Record<MasterySource, MasteryResult>>>;
+  /** 학습 대상별 마스터리 평가. 기존 대상 ID도 기록에 보존한다. */
+  masteryBySource: Record<string, Partial<Record<RecordedSource, MasteryResult>>>;
   /** 데일리 6단계 종료한 과 */
   dailyDone: Record<string, string>;
-  dailyBySource: Record<string, Partial<Record<MasterySource, string>>>;
+  dailyBySource: Record<string, Partial<Record<RecordedSource, string>>>;
   /** 학습한 날짜(로컬 YYYY-MM-DD) → 스트릭 계산 */
   days: Record<string, true>;
   markDone: (id: string) => void;
@@ -29,9 +30,9 @@ export const isUnlocked = (s: Pick<P, 'mastered' | 'dailyDone'>, id: string) => 
 
 export const getMasteryResult = (s: Pick<P, 'mastered' | 'masteryBySource'>, id: string, source: MasterySource) => {
   const bySource = s.masteryBySource[id];
-  const legacy = bySource as Partial<Record<string, MasteryResult>> | undefined;
-  return bySource?.[source] ?? (source !== 'all' ? bySource?.all : undefined)
-    ?? (source === 'dialog' ? legacy?.text ?? (!bySource ? s.mastered[id] : undefined) : undefined);
+  if (bySource?.[source]) return bySource[source];
+  if (source === 'basic' || source === 'applied') return bySource?.all ?? bySource?.dialog ?? bySource?.text
+    ?? (source === 'basic' && !bySource ? s.mastered[id] : undefined);
 };
 
 /** 오늘(없으면 어제)부터 거꾸로 이어진 연속 일수 */
@@ -57,18 +58,17 @@ export const useProgressStore = create<P>()(persist((set) => ({
     return { done };
   }),
   setLast: (last) => set({ last }),
-  markMastered: (id, score, source = 'dialog') => set((s) => {
+  markMastered: (id, score, source = 'basic') => set((s) => {
     const at = toLocalDateKey();
     const result = { score, at };
     const previous = s.masteryBySource[id] ?? (s.mastered[id] ? { dialog: s.mastered[id] } : {});
     return {
       mastered: { ...s.mastered, [id]: result },
       masteryBySource: { ...s.masteryBySource, [id]: { ...previous, [source]: result } },
-      done: { ...s.done, [id]: true },
       days: { ...s.days, [at]: true },
     };
   }),
-  markDaily: (id, source = 'dialog') => set((s) => {
+  markDaily: (id, source = 'basic') => set((s) => {
     const at = toLocalDateKey();
     const previous = s.dailyBySource[id] ?? (s.dailyDone[id] ? { dialog: s.dailyDone[id] } : {});
     return {

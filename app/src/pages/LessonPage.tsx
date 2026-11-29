@@ -1,24 +1,20 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { loadLesson, loadMeta, loadVocabularyGroups } from '../lib/contentLoader';
 import { speak } from '../lib/tts';
 import ChunkCard from '../components/ChunkCard';
-import GrammarText from '../components/GrammarText';
+import { lessonDialogues } from '../lib/lessonDialogues';
+import { parseStudySource, STUDY_SOURCES, studySourceLabel, vocabularyVerse } from '../lib/studyContent';
 import Icon from '../components/Icon';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import { useProgressStore } from '../stores/useProgressStore';
 import { useLessonPlayback } from '../hooks/useLessonPlayback';
 import { usePlaybackFollow } from '../hooks/usePlaybackFollow';
-import { DIALOG_PASSES, LISTENING_GUIDE, LISTENING_PASSES, VOCAB_GUIDE, VOCAB_PASSES } from '../lib/learningListening';
+import { DIALOG_PASSES, LISTENING_GUIDE, VOCAB_GUIDE, VOCAB_PASSES } from '../lib/learningListening';
 import { isBasicMode } from '../lib/compatibility';
-import type { Lesson, LessonMeta, Vocab, VocabularyGroup } from '../types/lesson';
+import type { Lesson, LessonMeta, StudySource, Vocab, VocabularyGroup } from '../types/lesson';
 
-type Tab = 'basic' | 'applied' | 'pattern' | 'vocab' | 'memory' | 'notes';
-const TABS: [Tab, string][] = [
-  ['basic', '기본 대화'], ['applied', '응용 대화'], ['pattern', '핵심 문장'],
-  ['vocab', '주요 단어'], ['memory', '묶음 단어'], ['notes', '회화 노트'],
-];
-const TAB_LABELS = Object.fromEntries(TABS) as Record<Tab, string>;
+type Tab = StudySource;
 
 const chip = (on: boolean) =>
   `px-3 py-1 rounded-full text-sm border ${
@@ -31,12 +27,13 @@ export default function LessonPage() {
   const { id = '' } = useParams();
   const [params] = useSearchParams();
   const target = /^(dialog|pattern|vocab)-\d+$/.exec(params.get('focus') ?? '');
-  const focus = target?.[0];
   const [lesson, setLesson] = useState<Lesson | null | undefined>(undefined);
-  const basicTurns = lesson?.dialogs[0]?.turns.length ?? 0;
-  const dialogueTab = lesson?.id === id && lesson.dialogs.length > 1 && Number(focus?.split('-')[1]) >= basicTurns ? 'applied' : 'basic';
-  const requestedTab = params.get('tab') === 'task' ? 'notes' : params.get('tab');
-  const focusTab = target?.[1] === 'dialog' ? dialogueTab : TABS.find(([key]) => key === (target?.[1] ?? requestedTab))?.[0] ?? 'basic';
+  const dialogue = useMemo(() => lesson?.id === id ? lessonDialogues(lesson) : undefined, [id, lesson]);
+  const basicTurns = dialogue?.basic[0]?.turns.length ?? 0;
+  const placement = target && dialogue?.placements.get(target[0]);
+  const focus = placement?.key ?? target?.[0];
+  const dialogueTab = dialogue && Number(focus?.split('-')[1]) >= basicTurns ? 'applied' : 'basic';
+  const focusTab = placement?.tab ?? (target?.[1] === 'dialog' ? dialogueTab : parseStudySource(target?.[1] ?? params.get('tab')));
   const [meta, setMeta] = useState<LessonMeta[]>([]);
   const [tab, setTab] = useState<Tab>(focusTab);
   const [loadedGroups, setLoadedGroups] = useState<{ id: string; groups: VocabularyGroup[] } | null>(null);
@@ -59,12 +56,11 @@ export default function LessonPage() {
   const vocabularyTab = tab === 'vocab' || tab === 'memory';
   const vocabulary = tab === 'memory' ? memoryGroups.flatMap((group) => group.words) : lesson?.vocab ?? [];
   const isDialogue = tab === 'basic' || tab === 'applied';
-  const dialogues = tab === 'basic' ? lesson?.dialogs.slice(0, 1) ?? [] : tab === 'applied' ? lesson?.dialogs.slice(1) ?? [] : [];
-  const dialogVerses = dialogues.flatMap((dialogue) => dialogue.turns.map((turn) => turn.verse));
-  const vocabVerses = vocabulary.map((v) => ({ zh: v.zh, pinyin: v.pinyin, ko: v.ko, chunks: [] }));
-  const patternVerses = (lesson?.patterns ?? []).flatMap((p) => p.examples);
-  const playableVerses = isDialogue ? dialogVerses : vocabularyTab ? vocabVerses : tab === 'pattern' ? patternVerses : [];
-  const passList = vocabularyTab ? VOCAB_PASSES : isDialogue ? DIALOG_PASSES : LISTENING_PASSES;
+  const dialogues = tab === 'basic' || tab === 'applied' ? dialogue?.[tab] ?? [] : [];
+  const extras = tab === 'basic' ? dialogue?.extra ?? [] : [];
+  const dialogVerses = [...dialogues.flatMap((section) => section.turns.map(({ verse }) => verse)), ...extras.map(({ verse }) => verse)];
+  const playableVerses = isDialogue ? dialogVerses : vocabulary.map(vocabularyVerse);
+  const passList = vocabularyTab ? VOCAB_PASSES : DIALOG_PASSES;
   const scope = `${id}:${tab}`;
   const playback = useLessonPlayback(playableVerses, scope, passList);
   const { playing, step, pass, display, passLabel, completed, play, stop: stopAll } = playback;
@@ -72,14 +68,13 @@ export default function LessonPage() {
   const follow = usePlaybackFollow(playing, scope, !!lesson);
   const caption = display ?? { showZh, showPinyin, showKo };
   const passCount = passList.length;
-  const tabLabel = TAB_LABELS[tab];
+  const tabLabel = studySourceLabel(tab);
   const selectTab = (next: Tab): void => {
     if (next === tab) return;
     stopAll();
     setTab(next);
   };
-  const location = (kind: 'dialog' | 'pattern' | 'vocab' | 'memory', index: number) => {
-    const key = `${kind}-${index}`;
+  const location = (key: string) => {
     return { id: `lesson-entry-${key}`, tabIndex: key === focus ? -1 : undefined };
   };
 
@@ -134,7 +129,7 @@ export default function LessonPage() {
         return (
           <li
             key={i}
-            {...location(tab === 'memory' ? 'memory' : 'vocab', i)}
+            {...location(tab + '-' + i)}
             data-playback-line={i}
             aria-current={i === playing ? 'true' : undefined}
             className={`${card} !p-3 ${i === playing ? 'ring-2 ring-brand' : ''}`}
@@ -199,16 +194,16 @@ export default function LessonPage() {
 
       <div ref={follow.controlsRef} role="group" aria-label="학습 도구" className="sticky z-20 flex flex-wrap items-center gap-2 bg-paper py-1">
         {!basic && (
-          <Link to={`/daily?id=${lesson.id}`} className="inline-flex items-center gap-1.5 rounded-full bg-brand text-white text-sm font-semibold px-3 py-1">
+          <Link to={`/daily?id=${lesson.id}&source=${tab}`} className="inline-flex items-center gap-1.5 rounded-full bg-brand text-white text-sm font-semibold px-3 py-1">
             <Icon name="timer" size={14} /> 10분 데일리
           </Link>
         )}
         {!basic && (
-          <Link to={`/lesson/${lesson.id}/mastery?source=all`} className="inline-flex items-center gap-1.5 rounded-full bg-brand text-white text-sm font-semibold px-3 py-1">
+          <Link to={`/lesson/${lesson.id}/mastery?source=${tab}`} className="inline-flex items-center gap-1.5 rounded-full bg-brand text-white text-sm font-semibold px-3 py-1">
             <Icon name="target" size={14} /> 심화 학습
           </Link>
         )}
-        {tab !== 'notes' && playableVerses.length > 0 && (
+        {playableVerses.length > 0 && (
           <button
             type="button"
             disabled={!playableVerses.length}
@@ -219,7 +214,7 @@ export default function LessonPage() {
             <Icon name={learning ? 'stop' : 'repeat'} size={14} /> {learning ? '학습 듣기 멈추기' : `${tabLabel} ${passCount}회 학습 듣기`}
           </button>
         )}
-        {tab !== 'notes' && playableVerses.length > 0 && (
+        {playableVerses.length > 0 && (
           <button
             type="button"
             disabled={!playableVerses.length}
@@ -238,13 +233,11 @@ export default function LessonPage() {
       </div>
       {completed && <p role="status" className="text-sm text-brand">{passCount}회 학습 듣기를 마쳤어요. 기존 표시 설정으로 돌아왔어요.</p>}
       <p className="text-xs text-slate-500">
-        {tab === 'notes'
-          ? '회화 노트에서 상황에 맞는 말투를 확인하세요.'
-          : `${vocabularyTab ? VOCAB_GUIDE : LISTENING_GUIDE} 매회 선택한 ${tabLabel} 전체를 듣고, 종료하면 기존 표시 설정으로 돌아와요.`}
+        {`${vocabularyTab ? VOCAB_GUIDE : LISTENING_GUIDE} 매회 선택한 ${tabLabel} 전체를 듣고, 종료하면 기존 표시 설정으로 돌아와요.`}
       </p>
 
       <div role="tablist" aria-label="레슨 영역" className="flex gap-1 overflow-x-auto overflow-y-hidden border-b border-slate-200">
-        {TABS.map(([key, label]) => (
+        {STUDY_SOURCES.map(({ value: key, label }) => (
           <button
             key={key}
             type="button"
@@ -287,7 +280,7 @@ export default function LessonPage() {
                   return (
                     <div
                       key={j}
-                      {...location('dialog', idx + (tab === 'applied' ? basicTurns : 0))}
+                      {...location('dialog-' + (idx + (tab === 'applied' ? basicTurns : 0)))}
                       data-playback-line={idx}
                       aria-current={idx === playing ? 'true' : undefined}
                       className={idx === playing ? 'ring-2 ring-brand rounded-xl' : ''}
@@ -300,6 +293,21 @@ export default function LessonPage() {
             ));
           })()}
         </>
+      )}
+
+      {extras.length > 0 && (
+        <section>
+          <h2 className="font-bold text-sm text-brand mb-2">기본 대화 추가 표현</h2>
+          {extras.map(({ key, verse }, index) => {
+            const line = basicTurns + index;
+            return (
+              <div key={key} {...location(key)} data-playback-line={line} aria-current={line === playing ? 'true' : undefined}
+                className={line === playing ? 'ring-2 ring-brand rounded-xl' : ''}>
+                <ChunkCard verse={verse} display={display} onBeforeSpeak={stopAll} />
+              </div>
+            );
+          })}
+        </section>
       )}
 
       {tab === 'vocab' && vocabulary.length > 0 && (
@@ -323,58 +331,6 @@ export default function LessonPage() {
             </section>
           ))}
         </section>
-      )}
-
-      {tab === 'pattern' && lesson.patterns.length > 0 && (
-        <section>
-          <h2 className="font-bold text-sm text-brand mb-2">句型练习 · 패턴 연습</h2>
-          <div className="space-y-2">
-            {(() => {
-              let line = 0;
-              return lesson.patterns.map((p, i) => (
-                <article key={i} className={card}>
-                  <h3 className="font-semibold">
-                    <span lang="zh-Hans" className="font-hanzi">{p.title}</span>
-                    {p.meaning && <span className="text-sm text-slate-500 font-normal"> · {p.meaning}</span>}
-                  </h3>
-                  <div className="mt-2">
-                    {p.examples.map((v, j) => {
-                      const idx = line++;
-                      return (
-                        <div
-                          key={j}
-                          {...location('pattern', idx)}
-                          data-playback-line={idx}
-                          aria-current={idx === playing ? 'true' : undefined}
-                          className={idx === playing ? 'ring-2 ring-brand rounded-xl' : ''}
-                        >
-                          <ChunkCard verse={v} display={display} onBeforeSpeak={stopAll} />
-                        </div>
-                      );
-                    })}
-                  </div>
-                </article>
-              ));
-            })()}
-          </div>
-        </section>
-      )}
-
-      {tab === 'notes' && (
-        <>
-          <Link to={`/lesson/${lesson.id}/practice`} className="text-sm font-semibold text-brand underline">학습에서 롤플레이 연습하기</Link>
-
-          {lesson.notes.length > 0 && (
-            <section className={card}>
-              <h2 className="font-bold text-sm text-brand mb-2">真实口语 · 실제 회화 노트</h2>
-              <ul className="space-y-1 text-sm text-slate-700">
-                {lesson.notes.map((n, i) => (
-                  <li key={i}>· <GrammarText text={n.text} readings={n.readings} showPinyin={caption.showPinyin} /></li>
-                ))}
-              </ul>
-            </section>
-          )}
-        </>
       )}
 
       <nav className="flex items-center justify-between gap-3 pt-4 border-t border-slate-200">
