@@ -26,8 +26,8 @@ export const loadAiGlosses = (): Promise<Record<string, AiGlossEntry>> =>
     .then((d) => Object.fromEntries((d.entries ?? []).filter((e) => e.aiGenerated && e.glosses?.length).map((e) => [e.term, e])))
     .catch(() => ({} as Record<string, AiGlossEntry>)));
 
-/** 사전 항목이 한국어 뜻을 갖고 있는지 */
-const hasKorean = (e: DictEntry) => !!e.senses?.length || !!e.ko?.trim();
+/** 공개 가능한 한국어 뜻을 갖고 있는지 (빈 문자열 뜻은 없는 것으로 본다) */
+const hasKorean = (e: DictEntry) => !!e.senses?.some((s) => !!s?.trim()) || !!e.ko?.trim();
 
 /** AI 뜻으로 채운 항목. 병음·품사·예문·음성은 만들지 않는다. */
 const fromAi = (gloss: AiGlossEntry, base?: DictEntry): DictEntry => ({
@@ -60,5 +60,6 @@ export async function lookup(sentence: string, idx: number): Promise<Hit[]> {
     if (hit) hit.entry = fromAi(ai[ch], hit.entry);
     else hits.push({ word: ch, entry: fromAi(ai[ch]) });
   }
-  return hits;
+  // 한국어 뜻이 없는 항목은 공개하지 않는다(draft). 뜻을 추정해 채우지 않는다.
+  return hits.filter((h) => hasKorean(h.entry));
 }

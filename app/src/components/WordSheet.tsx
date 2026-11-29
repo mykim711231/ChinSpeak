@@ -34,17 +34,19 @@ export default function WordSheet() {
           <button type="button" aria-label="글자 듣기" onClick={() => speak(ch)} className="w-10 h-10 rounded-full bg-brand text-white flex items-center justify-center">
             <Icon name="speaker" size={18} />
           </button>
-          <div className="flex-1 min-w-0"><span lang="zh-Hans" className="font-hanzi text-3xl">{ch}</span> <span lang="zh-Latn-pinyin" className="reading-pinyin">{target.py}</span></div>
+          <div className="flex-1 min-w-0"><span lang="zh-Hans" className="font-hanzi text-3xl">{ch}</span> {target.py && <span lang="zh-Latn-pinyin" className="reading-pinyin">{target.py}</span>}</div>
           <button type="button" aria-label="닫기" onClick={close} className="w-9 h-9 text-slate-500 text-xl leading-none">×</button>
         </div>
         {hits === null && <p className="text-sm text-slate-500">찾는 중…</p>}
-        {hits?.length === 0 && <p className="text-sm text-slate-500">이 글자가 들어간 단어가 단어장에 아직 없어요.</p>}
+        {hits?.length === 0 && <p className="text-sm text-slate-500">이 글자의 뜻이 아직 단어장에 없어요.</p>}
         {hits?.map(({ word, entry }) => {
-          const meanings = entry.senses?.length ? entry.senses : (entry.ko ? [entry.ko] : []);
-          const primary = meanings[0];
-          const others = meanings.slice(1);
-          const example = entry.ex;
-          const related = entry.related;
+          const meanings = (entry.senses?.length ? entry.senses : [entry.ko]).filter((m) => !!m?.trim());
+          const [primary, ...others] = meanings;
+          if (!primary) return null;
+          // AI 뜻 항목은 병음·품사·예문을 만들지 않는다. 병음은 같은 글자의 교재 병음이 있을 때만 쓴다.
+          const pinyin = entry.ai ? (word === ch ? target.py : undefined) : entry.p?.trim();
+          const example = entry.ex && entry.ex[0]?.trim() && entry.ex[2]?.trim() ? entry.ex : null;
+          const related = entry.related?.filter((r) => !!r.zh?.trim() && !!r.ko?.trim()) ?? [];
           return (
           <div key={word} className="rounded-xl border border-slate-200 p-3">
             <div className="flex flex-wrap items-center gap-2">
@@ -52,7 +54,7 @@ export default function WordSheet() {
                 <Icon name="speaker" size={14} />
               </button>
               <span lang="zh-Hans" className="reading-zh">{word}</span>
-              {entry.p && <span lang="zh-Latn-pinyin" className="reading-pinyin">{entry.p}</span>}
+              {pinyin && <span lang="zh-Latn-pinyin" className="reading-pinyin">{pinyin}</span>}
               {entry.pos && !entry.ai && <span className="text-xs text-slate-500">· {entry.pos}</span>}
             </div>
             {entry.ai && (
@@ -60,11 +62,11 @@ export default function WordSheet() {
                 AI 생성 뜻 · 틀릴 수 있음
               </p>
             )}
-            {primary && <p className="mt-1 text-sm text-slate-800 font-medium">{primary}</p>}
-            {entry.h && <p className="mt-1 text-xs text-slate-500">{entry.h}</p>}
+            <p className="mt-1 text-sm text-slate-800 font-medium">{primary}</p>
+            {entry.h && <p className="mt-1 text-xs text-slate-500">어원 · {entry.h}</p>}
             {others.length > 0 && (
               <details className="mt-1">
-                <summary className="text-xs text-slate-500 cursor-pointer select-none">+ 다른 뜻 {others.length}개</summary>
+                <summary className="text-xs text-slate-500 cursor-pointer select-none">다른 뜻 {others.length}개</summary>
                 <ol className="mt-1 space-y-0.5 text-sm text-slate-700 list-decimal list-inside">
                   {others.map((m, i) => <li key={i}>{m}</li>)}
                 </ol>
@@ -77,11 +79,11 @@ export default function WordSheet() {
                 </button>
                 <span lang="zh-Hans" className="font-hanzi text-xl leading-relaxed">{example[0]}</span>
                 {example[1] && <span lang="zh-Latn-pinyin" className="reading-pinyin">{example[1]}</span>}
-                {example[2] && <span>— {example[2]}</span>}
+                <span>— {example[2]}</span>
               </div>
             )}
-            {entry.l && <Link to={`/lesson/${entry.l}`} onClick={close} className="mt-1 inline-block text-xs text-brand underline">{entry.l} 과에서 보기</Link>}
-            {related && related.length > 0 && (
+            {entry.l && <Link to={`/lesson/${entry.l}`} onClick={close} className="mt-1 inline-block text-xs text-brand underline">출처 · {entry.l} 과에서 보기</Link>}
+            {related.length > 0 && (
               <div className="mt-2">
                 <p className="text-xs font-semibold text-slate-500">관련 어휘</p>
                 <ul className="mt-1 space-y-0.5 text-sm text-slate-700">
