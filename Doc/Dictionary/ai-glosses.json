@@ -7,6 +7,15 @@
   "aiGenerated": true,
   "approvedBy": "user-product-owner",
   "languageExpertVerified": false,
+  "status": "approved-ai",
+  "metadata": {
+    "status": "approved-ai",
+    "totalEntries": 480,
+    "approvedAi": 480,
+    "languageExpertVerified": 0,
+    "generatedAt": "2026-11-29",
+    "source": "ai-context"
+  },
   "purpose": "Accepted AI Korean gloss fallback for single characters that have no Korean meaning in the word dictionary. Shown with an AI warning because they are not language-expert verified.",
   "policy": {
     "use": "fallback-only",
@@ -21,6 +30,12 @@
     ],
     "acceptedFrom": "accepted entries only; still-needs-context and rejected entries are excluded"
   },
+  "counts": {
+    "entries": 480,
+    "approvedAi": 480,
+    "aiGenerated": 480,
+    "languageExpertVerified": 0
+  },
   "entries": [
     {
       "term": "十",
@@ -31,7 +46,8 @@
       "aiGenerated": true,
       "source": "ai-context",
       "approvedBy": "user-product-owner",
-      "languageExpertVerified": false
+      "languageExpertVerified": false,
+      "status": "approved-ai"
     },
     {
       "term": "天",
@@ -42,7 +58,8 @@
       "aiGenerated": true,
       "source": "ai-context",
       "approvedBy": "user-product-owner",
-      "languageExpertVerified": false
+      "languageExpertVerified": false,
+      "status": "approved-ai"
     },
     {
       "term": "五",
@@ -53,7 +70,8 @@
       "aiGenerated": true,
       "source": "ai-context",
       "approvedBy": "user-product-owner",
-      "languageExpertVerified": false
+      "languageExpertVerified": false,
+      "status": "approved-ai"
     },
     {
       "term": "几",
@@ -64,7 +82,8 @@
       "aiGenerated": true,
       "source": "ai-context",
       "approvedBy": "user-product-owner",
-      "languageExpertVerified": false
+      "languageExpertVerified": false,
+      "status": "approved-ai"
     },
     {
       "term": "经",
@@ -76,7 +95,8 @@
       "aiGenerated": true,
       "source": "ai-context",
       "approvedBy": "user-product-owner",
-      "languageExpertVerified": false
+      "languageExpertVerified": false,
+      "status": "approved-ai"
     },
     {
       "term": "下",
@@ -88,7 +108,8 @@
       "aiGenerated": true,
       "source": "ai-context",
       "approvedBy": "user-product-owner",
-      "languageExpertVerified": false
+      "languageExpertVerified": false,
+      "status": "approved-ai"
     },
     {
       "term": "回",
@@ -100,7 +121,8 @@
       "aiGenerated": true,
       "source": "ai-context",
       "approvedBy": "user-product-owner",
-      "languageExpertVerified": false
+      "languageExpertVerified": false,
+      "status": "approved-ai"
     },
     {
       "term": "六",
@@ -111,7 +133,8 @@
       "aiGenerated": true,
       "source": "ai-context",
       "approvedBy": "user-product-owner",
-      "languageExpertVerified": false
+      "languageExpertVerified": false,
+      "status": "approved-ai"
     },
     {
       "term": "地",
@@ -123,7 +146,8 @@
       "aiGenerated": true,
       "source": "ai-context",
       "approvedBy": "user-product-owner",
-      "languageExpertVerified": false
+      "languageExpertVerified": false,
+      "status": "approved-ai"
     },
     {
       "term": "七",
@@ -134,7 +158,8 @@
       "aiGenerated": true,
       "source": "ai-context",
       "approvedBy": "user-product-owner",
-      "languageExpertVerified": false
+      "languageExpertVerified": false,
+      "status": "approved-ai"
     },
     {
       "term": "国",
@@ -145,7 +170,8 @@
       "aiGenerated": true,
       "source": "ai-context",
       "approvedBy": "user-product-owner",
-      "languageExpertVerified": false
+      "languageExpertVerified": false,
+      "status": "approved-ai"
     },
     {
       "term": "房",
@@ -156,7 +182,8 @@
       "aiGenerated": true,
       "source": "ai-context",
       "approvedBy": "user-product-owner",
-      "languageExpertVerified": false
+      "languageExpertVerified": false,
+      "status": "approved-ai"
     },
     {
       "term": "位",
@@ -168,7 +195,8 @@
       "aiGenerated": true,
       "source": "ai-context",
       "approvedBy": "user-product-owner",
-      "languageExpertVerified": false
+      "languageExpertVerified": false,
+      "status": "approved-ai"
     },
     {
       "term": "办",
@@ -179,7 +207,8 @@
       "aiGenerated": true,
       "source": "ai-context",
       "approvedBy": "user-product-owner",
-      "languageExpertVerified": false
+      "languageExpertVerified": false,
+      "status": "approved-ai"
     },
     {
       "term": "韩",
@@ -190,7 +219,8 @@
       "aiGenerated": true,
       "source": "ai-context",
       "approvedBy": "user-product-owner",
-      "languageExpertVerified": false
+      "languageExpertVerified": false,
+      "status": "approved-ai"
     },
     {
       "term": "周",
@@ -201,7 +231,8 @@
       "aiGenerated": true,
       "source": "ai-context",
       "approvedBy": "user-product-owner",
-      "languageExpertVerified": false
+      "languageExpertVerified": false,
+      "status": "approved-ai"
     },
     {
       "term": "分",
@@ -213,7 +244,8 @@
       "aiGenerated": true,
       "source": "ai-context",
       "approvedBy": "user-product-owner",
-      "languageExpertVerified": false
+      "languageExpertVerified": false,
+      "status": "approved-ai"
     },
     {
       "term": "王",
@@ -224,7 +256,8 @@
       "aiGenerated": true,
       "source": "ai-context",
       "approvedBy": "user-product-owner",
-      "languageExpertVerified": false
+      "languageExpertVerified": false,
+      "status": "approved-ai"
     },
     {
       "term": "次",
@@ -235,7 +268,8 @@
       "aiGenerated": true,
       "source": "ai-context",
       "approvedBy": "user-product-owner",
-      "languageExpertVerified": false
+      "languageExpertVerified": false,
+      "status": "approved-ai"
     },
     {
       "term": "寄",
@@ -246,7 +280,8 @@
       "aiGenerated": true,
       "source": "ai-context",
       "approvedBy": "user-product-owner",
-      "languageExpertVerified": false
+      "languageExpertVerified": false,
+      "status": "approved-ai"
     },
     {
       "term": "邮",
@@ -257,7 +292,8 @@
       "aiGenerated": true,
       "source": "ai-context",
       "approvedBy": "user-product-owner",
-      "languageExpertVerified": false
+      "languageExpertVerified": false,
+      "status": "approved-ai"
     },
     {
       "term": "项",
@@ -268,7 +304,8 @@
       "aiGenerated": true,
       "source": "ai-context",
       "approvedBy": "user-product-owner",
-      "languageExpertVerified": false
+      "languageExpertVerified": false,
+      "status": "approved-ai"
     },
     {
       "term": "儿",
@@ -279,7 +316,8 @@
       "aiGenerated": true,
       "source": "ai-context",
       "approvedBy": "user-product-owner",
-      "languageExpertVerified": false
+      "languageExpertVerified": false,
+      "status": "approved-ai"
     },
     {
       "term": "午",
@@ -290,7 +328,8 @@
       "aiGenerated": true,
       "source": "ai-context",
       "approvedBy": "user-product-owner",
-      "languageExpertVerified": false
+      "languageExpertVerified": false,
+      "status": "approved-ai"
     },
     {
       "term": "从",
@@ -302,7 +341,8 @@
       "aiGenerated": true,
       "source": "ai-context",
       "approvedBy": "user-product-owner",
-      "languageExpertVerified": false
+      "languageExpertVerified": false,
+      "status": "approved-ai"
     },
     {
       "term": "色",
@@ -313,7 +353,8 @@
       "aiGenerated": true,
       "source": "ai-context",
       "approvedBy": "user-product-owner",
-      "languageExpertVerified": false
+      "languageExpertVerified": false,
+      "status": "approved-ai"
     },
     {
       "term": "之",
@@ -324,7 +365,8 @@
       "aiGenerated": true,
       "source": "ai-context",
       "approvedBy": "user-product-owner",
-      "languageExpertVerified": false
+      "languageExpertVerified": false,
+      "status": "approved-ai"
     },
     {
       "term": "间",
@@ -336,7 +378,8 @@
       "aiGenerated": true,
       "source": "ai-context",
       "approvedBy": "user-product-owner",
-      "languageExpertVerified": false
+      "languageExpertVerified": false,
+      "status": "approved-ai"
     },
     {
       "term": "半",
@@ -347,7 +390,8 @@
       "aiGenerated": true,
       "source": "ai-context",
       "approvedBy": "user-product-owner",
-      "languageExpertVerified": false
+      "languageExpertVerified": false,
+      "status": "approved-ai"
     },
     {
       "term": "药",
@@ -357,7 +401,8 @@
       "aiGenerated": true,
       "source": "ai-context",
       "approvedBy": "user-product-owner",
-      "languageExpertVerified": false
+      "languageExpertVerified": false,
+      "status": "approved-ai"
     },
     {
       "term": "报",
@@ -369,7 +414,8 @@
       "aiGenerated": true,
       "source": "ai-context",
       "approvedBy": "user-product-owner",
-      "languageExpertVerified": false
+      "languageExpertVerified": false,
+      "status": "approved-ai"
     },
     {
       "term": "期",
@@ -381,7 +427,8 @@
       "aiGenerated": true,
       "source": "ai-context",
       "approvedBy": "user-product-owner",
-      "languageExpertVerified": false
+      "languageExpertVerified": false,
+      "status": "approved-ai"
     },
     {
       "term": "复",
@@ -393,7 +440,8 @@
       "aiGenerated": true,
       "source": "ai-context",
       "approvedBy": "user-product-owner",
-      "languageExpertVerified": false
+      "languageExpertVerified": false,
+      "status": "approved-ai"
     },
     {
       "term": "计",
@@ -404,7 +452,8 @@
       "aiGenerated": true,
       "source": "ai-context",
       "approvedBy": "user-product-owner",
-      "languageExpertVerified": false
+      "languageExpertVerified": false,
+      "status": "approved-ai"
     },
     {
       "term": "机",
@@ -416,7 +465,8 @@
       "aiGenerated": true,
       "source": "ai-context",
       "approvedBy": "user-product-owner",
-      "languageExpertVerified": false
+      "languageExpertVerified": false,
+      "status": "approved-ai"
     },
     {
       "term": "理",
