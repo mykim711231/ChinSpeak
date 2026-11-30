@@ -19,7 +19,8 @@ import Icon from '../components/Icon';
 import { isBasicMode } from '../lib/compatibility';
 import { openInChromeUrl } from '../lib/inapp';
 import { isIOS } from '../lib/inapp';
-import { cleanVoices, watchVoices } from '../lib/voiceList';
+import { cleanVoices, recommendVoices, voiceLabel, watchVoices } from '../lib/voiceList';
+import VoiceSetupCard from '../components/VoiceSetupCard';
 
 const pill = 'inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white text-sm font-semibold px-3 py-2';
 
@@ -73,8 +74,15 @@ export default function SettingsPage() {
   const timer = useRef<number | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const [deviceVoices, setDeviceVoices] = useState<SpeechSynthesisVoice[]>([]);
-  const voices = cleanVoices(deviceVoices, 'zh-CN');
-  const koreanVoices = cleanVoices(deviceVoices, 'ko-KR');
+  const [showAllVoices, setShowAllVoices] = useState(false);
+  const [showAllKo, setShowAllKo] = useState(false);
+  const voices = recommendVoices(deviceVoices, 'zh-CN');
+  const allVoices = cleanVoices(deviceVoices, 'zh-CN');
+  const koreanVoices = recommendVoices(deviceVoices, 'ko-KR');
+  const allKoreanVoices = cleanVoices(deviceVoices, 'ko-KR');
+  const savedZhMissing = !!s.ttsVoiceUri && !voices.some((v) => v.voiceURI === s.ttsVoiceUri);
+  const savedKoMissing = !!s.koreanVoiceUri && !koreanVoices.some((v) => v.voiceURI === s.koreanVoiceUri);
+  const refreshVoices = () => setDeviceVoices(window.speechSynthesis.getVoices());
   useEffect(() => {
     if (!ttsSupported()) return;
     const update = () => setDeviceVoices(window.speechSynthesis.getVoices());
@@ -241,13 +249,24 @@ export default function SettingsPage() {
             <select aria-label="중국어 음성 선택" value={s.ttsVoiceUri ?? ''} disabled={s.voiceMode !== 'device'}
               onChange={(e) => { stopSpeak(); s.setTtsVoiceUri(e.target.value || null); }}
               className="w-full max-w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm disabled:opacity-40 sm:max-w-64">
-              <option value="">자동</option>
-              {voices.map((v) => <option key={v.voiceURI} value={v.voiceURI}>{v.name} · {v.lang}{v.localService === false ? ' · 온라인' : ''}</option>)}
+              <option value="">자동 (추천 음성)</option>
+              {savedZhMissing && <option value={s.ttsVoiceUri ?? ''}>선택한 음성(현재 감지 안 됨)</option>}
+              <optgroup label="추천 음성">
+                {voices.map((v) => <option key={`rec-${v.voiceURI}`} value={v.voiceURI}>{voiceLabel(v)}</option>)}
+              </optgroup>
+              {showAllVoices && (
+                <optgroup label="전체 음성">
+                  {allVoices.map((v) => <option key={`all-${v.voiceURI}`} value={v.voiceURI}>{voiceLabel(v)}</option>)}
+                </optgroup>
+              )}
             </select>
+            <button type="button" onClick={() => setShowAllVoices((v) => !v)} className="text-xs font-semibold text-brand underline">
+              {showAllVoices ? '추천 음성만 보기' : '전체 음성 보기'}
+            </button>
           </Row>
         </Card>
+        <div className="mt-2"><VoiceSetupCard voices={allVoices} locale="zh-CN" languageLabel="중국어" onRefresh={refreshVoices} /></div>
       </section>
-
 
       <VoiceHelp />
 
@@ -269,9 +288,20 @@ export default function SettingsPage() {
             <select aria-label="한국어 음성 선택" value={s.koreanVoiceUri ?? ''}
               onChange={(event) => { stopSpeak(); s.setKoreanVoiceUri(event.target.value || null); }}
               className="w-full max-w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm sm:max-w-64">
-              <option value="">자동</option>
-              {koreanVoices.map((voice) => <option key={voice.voiceURI} value={voice.voiceURI}>{voice.name} · {voice.lang}{voice.localService === false ? ' · 온라인' : ''}</option>)}
+              <option value="">자동 (추천 음성)</option>
+              {savedKoMissing && <option value={s.koreanVoiceUri ?? ''}>선택한 음성(현재 감지 안 됨)</option>}
+              <optgroup label="추천 음성">
+                {koreanVoices.map((voice) => <option key={`rec-${voice.voiceURI}`} value={voice.voiceURI}>{voiceLabel(voice)}</option>)}
+              </optgroup>
+              {showAllKo && (
+                <optgroup label="전체 음성">
+                  {allKoreanVoices.map((voice) => <option key={`all-${voice.voiceURI}`} value={voice.voiceURI}>{voiceLabel(voice)}</option>)}
+                </optgroup>
+              )}
             </select>
+            <button type="button" onClick={() => setShowAllKo((v) => !v)} className="text-xs font-semibold text-brand underline">
+              {showAllKo ? '추천 음성만 보기' : '전체 음성 보기'}
+            </button>
           </Row>
           <Row label="음성 미리 듣기">
             <button type="button" className={pill} onClick={() => void previewKoreanVoice()}>
@@ -279,6 +309,7 @@ export default function SettingsPage() {
             </button>
           </Row>
         </Card>
+        <div className="mt-2"><VoiceSetupCard voices={allKoreanVoices} locale="ko-KR" languageLabel="한국어" onRefresh={refreshVoices} /></div>
       </section>
 
       <section>
