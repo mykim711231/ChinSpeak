@@ -83,6 +83,7 @@ export default function SettingsPage() {
   const savedZhMissing = !!s.ttsVoiceUri && !voices.some((v) => v.voiceURI === s.ttsVoiceUri);
   const savedKoMissing = !!s.koreanVoiceUri && !koreanVoices.some((v) => v.voiceURI === s.koreanVoiceUri);
   const refreshVoices = () => setDeviceVoices(window.speechSynthesis.getVoices());
+  const externalUrl = openInChromeUrl(window.location.href);
   useEffect(() => {
     if (!ttsSupported()) return;
     const update = () => setDeviceVoices(window.speechSynthesis.getVoices());
@@ -265,10 +266,10 @@ export default function SettingsPage() {
             </button>
           </Row>
         </Card>
-        <div className="mt-2"><VoiceSetupCard voices={allVoices} locale="zh-CN" languageLabel="중국어" onRefresh={refreshVoices} /></div>
+        <div className="mt-2"><VoiceSetupCard voices={allVoices} locale="zh-CN" languageLabel="중국어" externalUrl={externalUrl} onRefresh={refreshVoices} /></div>
       </section>
 
-      <VoiceHelp />
+      <VoiceHelp externalUrl={externalUrl} />
 
       <section>
         <SectionHeader title="한국어 뜻 읽기" />
@@ -309,7 +310,7 @@ export default function SettingsPage() {
             </button>
           </Row>
         </Card>
-        <div className="mt-2"><VoiceSetupCard voices={allKoreanVoices} locale="ko-KR" languageLabel="한국어" onRefresh={refreshVoices} /></div>
+        <div className="mt-2"><VoiceSetupCard voices={allKoreanVoices} locale="ko-KR" languageLabel="한국어" externalUrl={externalUrl} onRefresh={refreshVoices} /></div>
       </section>
 
       <section>
