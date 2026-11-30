@@ -1,7 +1,7 @@
 // 1차: 사전 합성 mp3 (manifest 조회) / 2차: Web Speech 폴백 (§9.1)
 import { useSettingsStore } from '../stores/useSettingsStore';
 import { useOfflineStore } from '../stores/useOfflineStore';
-import { cleanVoices } from './voiceList';
+import { pickVoice } from './voiceList';
 const B = import.meta.env.BASE_URL;
 // scripts/tts-texts.ts 의 normalizeTts 와 동일해야 한다
 const normalize = (s: string) => s.replace(/\s+/g, ' ').trim();
@@ -51,14 +51,9 @@ function speakFallback(text: string, rate: number, done?: () => void, lang = 'zh
     useOfflineStore.setState({ playbackError: '이 브라우저는 기기 음성을 지원하지 않아요. 녹음 음성을 선택해 주세요.' });
     return done?.();
   }
-  const voices = cleanVoices(window.speechSynthesis.getVoices(), lang);
   const { koreanVoiceUri, ttsVoiceUri, ttsVolume } = useSettingsStore.getState();
   const selectedUri = lang.startsWith('ko') ? koreanVoiceUri : ttsVoiceUri;
-  const selected = voices.find((v) => v.voiceURI === selectedUri);
-  const available = navigator.onLine ? voices : voices.filter((v) => v.localService !== false);
-  const voice = selected && (navigator.onLine || selected.localService !== false) ? selected
-    : available.find((v) => v.lang.toLowerCase().replace('_', '-') === lang.toLowerCase() && v.localService !== false)
-      ?? available.find((v) => v.localService !== false) ?? available[0];
+  const voice = pickVoice(window.speechSynthesis.getVoices(), lang, selectedUri) ?? undefined;
   if (!voice) {
     useOfflineStore.setState({ playbackError: lang.startsWith('ko') ? '한국어 기기 음성이 없어요. 기기 설정에서 한국어 음성팩을 설치하거나 녹음 음성을 선택해 주세요.' : '이 브라우저는 기기 음성을 지원하지 않아요. 녹음 음성을 선택해 주세요.' });
     return done?.();
