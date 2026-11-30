@@ -68,12 +68,21 @@ export function useLessonPlayback(verses: Verse[], scope: string, passes: Listen
           setCurrent({ index, pass: cfg ? pass : null, step });
           const lead = cfg ? (cfg.leadMs ?? 0) + (cfg.leadPerChar ?? 0) * (verses[index].zh.match(/[一-鿿]/g)?.length ?? 0) : 0;
           if (lead) { await playbackDelay(lead, signal); if (signal.aborted) return; }
+          const settings = useSettingsStore.getState();
+          const doKo = !!opts.withKo && mode === 'once' && settings.lessonKoVoice && !!verses[index].ko;
+          const koFirst = doKo && settings.koOrder === 'before';
           const startedAt = Date.now();
+          if (koFirst) {
+            await speakAsync(verses[index].ko, undefined, 'ko');
+            if (signal.aborted || useOfflineStore.getState().playbackError) return;
+            await playbackDelay(300, signal);
+            if (signal.aborted) return;
+          }
           await speakAsync(verses[index].zh);
           const spent = Date.now() - startedAt;
           if (signal.aborted || useOfflineStore.getState().playbackError) return;
           // 한글 해설: 음원이 없으면 한국어 기기 음성으로 읽는다. 괄호 보충설명은 읽지 않는다.
-          if (opts.withKo && mode === 'once' && useSettingsStore.getState().lessonKoVoice && verses[index].ko) {
+          if (doKo && !koFirst) {
             await playbackDelay(300, signal);
             if (signal.aborted) return;
             await speakAsync(verses[index].ko, undefined, 'ko');

@@ -99,12 +99,22 @@ export default function DailyPage() {
         const i = cursor.current % lines.length;
         setVIdx(i);
         const verse = lines[i].verse;
+        const settings = useSettingsStore.getState();
+        const doKo = stepRef.current !== 4 && settings.koVoice && !!verse.ko;
+        const koFirst = doKo && settings.koOrder === 'before';
         const startedAt = Date.now();
+        if (koFirst) {
+          await speakKoIfOn(verse.ko);
+          if (signal.aborted) break;
+          if (useOfflineStore.getState().playbackError) { setState('paused'); break; }
+          await playbackDelay(250, signal);
+          if (signal.aborted) break;
+        }
         await speakAsync(verse.zh);
         const spent = Date.now() - startedAt; // 재생에 걸린 시간 = 문장 길이·재생 속도 반영
         if (signal.aborted) break;
         if (useOfflineStore.getState().playbackError) { setState('paused'); break; }
-        if (stepRef.current !== 4) { await playbackDelay(250, signal); if (!signal.aborted) await speakKoIfOn(verse.ko); }
+        if (doKo && !koFirst) { await playbackDelay(250, signal); if (!signal.aborted) await speakKoIfOn(verse.ko); }
         if (signal.aborted) break;
         await playbackDelay(stepRef.current === 4 ? Math.min(8000, Math.max(1500, spent + 500)) / Math.min(speed, 4) : 600, signal); // 쉐도잉: 방금 들은 만큼 쉬며 따라 말하기
         if (signal.aborted) break;

@@ -38,14 +38,29 @@ function usePlayAll(lines: StudyLine[]) {
   const play = useCallback(async () => {
     if (!lines.length) return;
     const my = ++token.current;
+    const { koVoice, koOrder } = useSettingsStore.getState();
     for (let i = 0; i < lines.length; i++) {
       if (token.current !== my) return;
       setPlaying(i);
+      const ko = lines[i].verse.ko;
+      const doKo = koVoice && !!ko;
+      const koFirst = doKo && koOrder === 'before';
+      if (koFirst) {
+        await speakKoIfOn(ko);
+        if (token.current !== my) return;
+        if (useOfflineStore.getState().playbackError) { setPlaying(-1); return; }
+        await new Promise((r) => setTimeout(r, 300));
+        if (token.current !== my) return;
+      }
       await speakAsync(lines[i].verse.zh);
       if (token.current !== my) return;
       if (useOfflineStore.getState().playbackError) { setPlaying(-1); return; }
-      await speakKoIfOn(lines[i].verse.ko);
-      if (token.current !== my) return;
+      if (doKo && !koFirst) {
+        await new Promise((r) => setTimeout(r, 300));
+        if (token.current !== my) return;
+        await speakKoIfOn(ko);
+        if (token.current !== my) return;
+      }
       await new Promise((r) => setTimeout(r, 400));
     }
     if (token.current === my) setPlaying(-1);

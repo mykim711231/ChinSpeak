@@ -66,6 +66,12 @@ export function importBackup(b: Backup): number {
       if (typeof value !== 'string') throw new Error();
       const store = JSON.parse(value);
       if (!store?.state || typeof store.state !== 'object' || Array.isArray(store.state)) throw new Error();
+      if (key === 'chinspeak-settings') {
+        // 이전 백업에 없거나 잘못된 읽기 순서는 기본값(원문 → 한국어)으로 복원한다.
+        const state = store.state as Record<string, unknown>;
+        state.koOrder = state.koOrder === 'before' ? 'before' : 'after';
+        return [{ key, value: JSON.stringify(store), previous: localStorage.getItem(key) }];
+      }
     } catch {
       throw new Error('백업 파일에 읽을 수 없는 학습 기록이 있어요.');
     }

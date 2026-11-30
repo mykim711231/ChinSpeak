@@ -41,9 +41,12 @@ type S = {
   lessonKoVoice: boolean;
   koreanRate: number;
   koreanVoiceUri: string | null;
+  /** 원문과 한국어 뜻을 읽는 순서: after = 원문 뒤, before = 한국어 먼저 */
+  koOrder: 'after' | 'before';
   setLessonKoVoice: (v: boolean) => void;
   setKoreanRate: (v: number) => void;
   setKoreanVoiceUri: (v: string | null) => void;
+  setKoOrder: (v: 'after' | 'before') => void;
   flashcardAutoPlay: boolean;
   setFlashcardAutoPlay: (v: boolean) => void;
   /** 설치 안내 "다시 보지 않기"/닫은 시각(ms), 7일 후 재표시 */
@@ -90,9 +93,11 @@ export const useSettingsStore = create<S>()(
       lessonKoVoice: true,
       koreanRate: 1,
       koreanVoiceUri: null,
+      koOrder: 'after',
       setLessonKoVoice: (lessonKoVoice) => set({ lessonKoVoice }),
       setKoreanRate: (koreanRate) => set({ koreanRate }),
       setKoreanVoiceUri: (koreanVoiceUri) => set({ koreanVoiceUri }),
+      setKoOrder: (koOrder) => set({ koOrder }),
       flashcardAutoPlay: true,
       setFlashcardAutoPlay: (flashcardAutoPlay) => set({ flashcardAutoPlay }),
       installDismissedAt: 0,
@@ -110,7 +115,7 @@ export const useSettingsStore = create<S>()(
     }),
     {
       name: 'chinspeak-settings',
-      version: 6,
+      version: 7,
       // 이전 단어/구/절 선택은 표시 여부만 유지한다. 나머지 사용자 설정은 보존한다.
       migrate: (old) => {
         const o = (old ?? {}) as Record<string, unknown>;
@@ -122,6 +127,7 @@ export const useSettingsStore = create<S>()(
           fontSize: rest.fontSize ?? (large ? 'lg' : 'md'),
           showMeaningUnits: typeof rest.showMeaningUnits === 'boolean' ? rest.showMeaningUnits
             : typeof breakLevel === 'number' ? breakLevel > 0 : typeof showBreaks === 'boolean' ? showBreaks : false,
+          koOrder: rest.koOrder === 'before' ? 'before' : 'after',
         } as unknown as S;
       },
     },
