@@ -21,7 +21,7 @@
     "test:follow": "npm run build && tsx scripts/playback-follow.browser.cts",
     "test:basic": "npm run build && tsx scripts/basic-mode.browser.cts",
     "test:learning-listening": "npm run build && tsx scripts/learning-listening.browser.cts",
-    "build": "npm run build:content && tsc --noEmit && vite build",
+    "verify:dict": "node scripts/verify-dict.mjs", "build": "node scripts/verify-dict.mjs --strict && npm run build:content && tsc --noEmit && vite build",
     "preview": "vite preview"
   },
   "dependencies": {

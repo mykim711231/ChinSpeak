@@ -5,7 +5,6 @@ import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Lesson, Verse, Chunk, DialogSection, LessonMeta, Pattern, Task } from '../src/types/lesson';
-import { splitSyllables } from '../src/lib/pinyin';
 import { Jieba } from '@node-rs/jieba';
 import { dict as jiebaDict } from '@node-rs/jieba/dict';
 import { meaningUnitEnds } from './meaning-units';
@@ -89,21 +88,7 @@ function makeVerse(lessonId: string, zh: string, pinyin: string, ko: string): Ve
   return { zh: zh.replace(/／/g, ''), pinyin: pinyin.replace(/／/g, ''), ko: ko.replace(/／/g, ''), chunks, words: seg.words, phrases: seg.phrases };
 }
 
-/** 한자 문장을 jieba 단어 단위로 나누고, 병음 음절을 한자 수에 맞춰 붙인다. */
-function extractWords(zh: string, pinyin: string): { zh: string; py: string }[] {
-  const out: { zh: string; py: string }[] = [];
-  const cleanZh = zh.replace(/／/g, '');
-  const syl = splitSyllables(pinyin.replace(/／/g, ' '));
-  let pi = 0;
-  for (const t of jieba.tag(cleanZh) as { word: string }[]) {
-    const han = [...t.word].filter((c) => /[\u4e00-\u9fff]/.test(c)).length;
-    if (!han) continue;
-    const py = syl.slice(pi, pi + han).join('');
-    pi += han;
-    if (!out.some((w) => w.zh === t.word)) out.push({ zh: t.word, py });
-  }
-  return out;
-}
+
 
 // ── 형태소 분절 + 구(phrase) 묶음 ──
 const isHanChar = (c: string) => /[\u4e00-\u9fff]/.test(c);
@@ -286,8 +271,6 @@ const meta: LessonMeta[] = [];
 // 단어장: 각 과 '단어' 섹션 + 관련 어휘 행 + 공통 사전 md(Doc/Dictionary/dict-*.md)에서 만든다 (외부 사전 미사용).
 type DictEntry = { p: string; pos?: string; ko: string; h?: string; ex?: [string, string, string]; l: string; senses?: string[] };
 const dict: Record<string, DictEntry> = {};
-// 문장 단어의 한국어 뜻 보강 (Doc/Dictionary/ko-meanings.json)
-const koMeanings: Record<string, string> = JSON.parse(readFileSync(join(ROOT, 'Doc', 'Dictionary', 'ko-meanings.json'), 'utf8'));
 // 흔한 다의어의 다중 뜻 (Doc/Dictionary/senses.json)
 const sensesData: Record<string, string[]> = JSON.parse(readFileSync(join(ROOT, 'Doc', 'Dictionary', 'senses.json'), 'utf8'));
 
@@ -297,7 +280,7 @@ function parseDictMd(): Record<string, MdDictEntry> {
   const dir = join(ROOT, 'Doc', 'Dictionary');
   const out: Record<string, MdDictEntry> = {};
   if (!existsSync(dir)) return out;
-  for (const f of readdirSync(dir).filter((x) => /^dict-[a-z]\.md$/.test(x)).sort()) {
+  for (const f of readdirSync(dir).filter((x) => /^dict-[a-z0-9]\.md$/.test(x)).sort()) {
     let cur: MdDictEntry | null = null;
     for (const line of readFileSync(join(dir, f), 'utf8').replace(/\r\n/g, '\n').split('\n')) {
       const head = line.match(/^###\s+(.+?)\s*$/);
@@ -344,22 +327,6 @@ for (const [index, lessons] of volumes.entries()) {
     }
   }
   writeFileSync(join(OUT, `lessons-vol${vol}.json`), JSON.stringify(lessons));
-  for (const l of lessons) {
-    for (const w of l.vocab) {
-      if (!w.zh || dict[w.zh]) continue;
-      dict[w.zh] = { p: w.pinyin, pos: w.pos, ko: w.ko, h: w.hanjaNote, ex: w.exZh ? [w.exZh, w.exPinyin ?? '', w.exKo ?? ''] : undefined, l: l.id };
-    }
-  }
-  for (const l of lessons) for (const g of l.related) for (const r of g.rows) {
-    if (r.zh && r.zh.length <= 8 && !dict[r.zh]) dict[r.zh] = { p: r.pinyin, ko: r.ko, l: l.id };
-  }
-  // 문장(본문·회화)에 등장하는 단어도 사전에 추가 (ko-meanings.json의 뜻 보강)
-  for (const l of lessons) {
-    const verses = [...l.text, ...l.dialogs.flatMap(d => d.turns.map(t => t.verse))];
-    for (const v of verses) for (const w of extractWords(v.zh, v.pinyin)) {
-      if (!dict[w.zh]) dict[w.zh] = { p: w.py, ko: koMeanings[w.zh] ?? '', l: l.id };
-    }
-  }
   for (const l of lessons) meta.push({ id: l.id, vol: l.vol, no: l.no, level: l.level, titleZh: l.titleZh, titlePinyin: l.titlePinyin, titleKo: l.titleKo });
   console.log(`vol${vol}: ${lessons.length} lessons`);
 }
