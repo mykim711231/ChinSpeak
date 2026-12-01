@@ -28,9 +28,15 @@ type S = {
   ttsVoiceUri: string | null;
   /** 기기 음성 모드에서 대화 B 화자에게 배정할 음성. null이면 A와 다른 음성을 자동 선택한다. */
   voiceUriB: string | null;
+  /**
+   * 기기 음성 모드에서 대화 A/B 화자를 서로 다른 음성으로 분리할지 여부.
+   * false면 B도 A 음성으로 재생한다(단일 음성). 녹음 음성 모드에는 적용하지 않는다.
+   */
+  deviceAB: boolean;
   setVoiceMode: (mode: 'device' | 'recorded') => void;
   setTtsVoiceUri: (uri: string | null) => void;
   setVoiceUriB: (uri: string | null) => void;
+  setDeviceAB: (v: boolean) => void;
   level: Level;
   onboarded: boolean;
   studySource: StudySource;
@@ -85,9 +91,11 @@ export const useSettingsStore = create<S>()(
       voiceMode: 'device',
       ttsVoiceUri: null,
       voiceUriB: null,
+      deviceAB: true,
       setVoiceMode: (voiceMode) => set({ voiceMode }),
       setTtsVoiceUri: (ttsVoiceUri) => set({ ttsVoiceUri }),
       setVoiceUriB: (voiceUriB) => set({ voiceUriB }),
+      setDeviceAB: (deviceAB) => set({ deviceAB }),
       level: 1,
       onboarded: false,
       studySource: 'combined',
@@ -133,6 +141,7 @@ export const useSettingsStore = create<S>()(
         voiceMode: 'device',
         ttsVoiceUri: null,
         voiceUriB: null,
+        deviceAB: true,
         level: 1,
         koVoice: true,
         lessonKoVoice: true,
@@ -148,7 +157,7 @@ export const useSettingsStore = create<S>()(
     }),
     {
       name: 'chinspeak-settings',
-      version: 8,
+      version: 9,
       // 이전 단어/구/절 선택은 표시 여부만 유지한다. 나머지 사용자 설정은 보존한다.
       migrate: (old) => {
         const o = (old ?? {}) as Record<string, unknown>;
@@ -162,6 +171,7 @@ export const useSettingsStore = create<S>()(
             : typeof breakLevel === 'number' ? breakLevel > 0 : typeof showBreaks === 'boolean' ? showBreaks : false,
           koOrder: rest.koOrder === 'before' ? 'before' : 'after',
           voiceUriB: typeof rest.voiceUriB === 'string' ? rest.voiceUriB : null,
+          deviceAB: typeof rest.deviceAB === 'boolean' ? rest.deviceAB : true,
         } as unknown as S;
       },
     },

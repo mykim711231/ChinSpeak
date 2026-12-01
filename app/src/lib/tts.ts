@@ -145,10 +145,12 @@ export async function speakAsync(text: string, rate?: number, lang: 'zh' | 'ko' 
 
 /**
  * 기기 음성 모드에서 B 화자에게 쓸 음성 URI를 고른다.
- * 저장한 B 음성 → A와 다른 zh-CN 음성 → A 순으로 폴백한다.
+ * 단일 음성(deviceAB=false)이면 B도 A 음성을 쓴다.
+ * 화자 분리(deviceAB=true)이면 저장한 B 음성 → A와 다른 zh-CN 음성 → A 순으로 폴백한다.
  */
 function dialogueBVoiceUri(): string | null | undefined {
-  const { ttsVoiceUri, voiceUriB } = useSettingsStore.getState();
+  const { ttsVoiceUri, voiceUriB, deviceAB } = useSettingsStore.getState();
+  if (!deviceAB) return ttsVoiceUri;
   if (!ttsSupported()) return voiceUriB ?? ttsVoiceUri;
   const pool = cleanVoices(window.speechSynthesis.getVoices(), 'zh-CN');
   const online = typeof navigator === 'undefined' ? true : navigator.onLine;
