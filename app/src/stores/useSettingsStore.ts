@@ -26,8 +26,11 @@ type S = {
   ttsRate: number;
   voiceMode: 'device' | 'recorded';
   ttsVoiceUri: string | null;
+  /** 기기 음성 모드에서 대화 B 화자에게 배정할 음성. null이면 A와 다른 음성을 자동 선택한다. */
+  voiceUriB: string | null;
   setVoiceMode: (mode: 'device' | 'recorded') => void;
   setTtsVoiceUri: (uri: string | null) => void;
+  setVoiceUriB: (uri: string | null) => void;
   level: Level;
   onboarded: boolean;
   studySource: StudySource;
@@ -62,6 +65,7 @@ type S = {
   setWifiOnlyDownloads: (v: boolean) => void;
   setBlueLight: (b: BlueLight) => void;
   setTtsRate: (r: number) => void;
+  resetSettings: () => void;
 };
 
 export const useSettingsStore = create<S>()(
@@ -80,8 +84,10 @@ export const useSettingsStore = create<S>()(
       ttsRate: 1,
       voiceMode: 'device',
       ttsVoiceUri: null,
+      voiceUriB: null,
       setVoiceMode: (voiceMode) => set({ voiceMode }),
       setTtsVoiceUri: (ttsVoiceUri) => set({ ttsVoiceUri }),
+      setVoiceUriB: (voiceUriB) => set({ voiceUriB }),
       level: 1,
       onboarded: false,
       studySource: 'combined',
@@ -112,10 +118,37 @@ export const useSettingsStore = create<S>()(
       setWifiOnlyDownloads: (wifiOnlyDownloads) => set({ wifiOnlyDownloads }),
       setBlueLight: (blueLight) => set({ blueLight }),
       setTtsRate: (ttsRate) => set({ ttsRate }),
+      resetSettings: () => set((state) => ({
+        showZh: true,
+        showPinyin: true,
+        showKo: true,
+        showMeaningUnits: false,
+        fontSize: 'md',
+        theme: 'light',
+        keepAwake: false,
+        ttsVolume: 1,
+        wifiOnlyDownloads: false,
+        blueLight: 0,
+        ttsRate: 1,
+        voiceMode: 'device',
+        ttsVoiceUri: null,
+        voiceUriB: null,
+        level: 1,
+        koVoice: true,
+        lessonKoVoice: true,
+        koreanRate: 1,
+        koreanVoiceUri: null,
+        koOrder: 'after',
+        flashcardAutoPlay: true,
+        onboarded: state.onboarded,
+        installDismissedAt: state.installDismissedAt,
+        autoDownload: state.autoDownload,
+        studySource: state.studySource,
+      })),
     }),
     {
       name: 'chinspeak-settings',
-      version: 7,
+      version: 8,
       // 이전 단어/구/절 선택은 표시 여부만 유지한다. 나머지 사용자 설정은 보존한다.
       migrate: (old) => {
         const o = (old ?? {}) as Record<string, unknown>;
@@ -128,6 +161,7 @@ export const useSettingsStore = create<S>()(
           showMeaningUnits: typeof rest.showMeaningUnits === 'boolean' ? rest.showMeaningUnits
             : typeof breakLevel === 'number' ? breakLevel > 0 : typeof showBreaks === 'boolean' ? showBreaks : false,
           koOrder: rest.koOrder === 'before' ? 'before' : 'after',
+          voiceUriB: typeof rest.voiceUriB === 'string' ? rest.voiceUriB : null,
         } as unknown as S;
       },
     },

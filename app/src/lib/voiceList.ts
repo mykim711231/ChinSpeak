@@ -93,6 +93,22 @@ export function pickVoice(
   return usable[0] ?? null;
 }
 
+/**
+ * A 화자 음성과 다른 음성을 고른다. B 화자 자동 배정에 쓰며,
+ * 다른 음성이 없으면 null을 돌려 호출한 쪽이 A로 폴백하게 한다.
+ */
+export function pickAlternateVoice(
+  voices: SpeechSynthesisVoice[],
+  locale: string,
+  primaryUri?: string | null,
+): SpeechSynthesisVoice | null {
+  const pool = cleanVoices(voices, locale);
+  const online = typeof navigator === 'undefined' ? true : navigator.onLine;
+  const usable = online ? pool : pool.filter((voice) => voice.localService !== false);
+  const primary = pickVoice(voices, locale, primaryUri);
+  return usable.find((voice) => voice.voiceURI !== primary?.voiceURI) ?? null;
+}
+
 /** Android Chrome first getVoices() can be empty. Poll briefly and listen for changes. */
 export function watchVoices(update: () => void): () => void {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return () => undefined;

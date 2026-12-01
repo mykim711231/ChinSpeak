@@ -1,7 +1,7 @@
 // 1차: 사전 합성 mp3 (manifest 조회) / 2차: Web Speech 폴백 (§9.1)
 import { useSettingsStore } from '../stores/useSettingsStore';
 import { useOfflineStore } from '../stores/useOfflineStore';
-import { pickVoice } from './voiceList';
+import { cleanVoices, findVoice, pickAlternateVoice, pickVoice } from './voiceList';
 const B = import.meta.env.BASE_URL;
 // scripts/tts-texts.ts 의 normalizeTts 와 동일해야 한다
 const normalize = (s: string) => s.replace(/\s+/g, ' ').trim();
@@ -67,13 +67,15 @@ export function stopSpeak() {
   const s = settle; settle = null; s?.();
 }
 
-function speakFallback(text: string, rate: number, done?: () => void, lang = 'zh-CN') {
+function speakFallback(text: string, rate: number, done?: () => void, lang = 'zh-CN', voiceUriOverride?: string | null) {
   if (!ttsSupported()) {
     useOfflineStore.setState({ playbackError: '이 브라우저는 기기 음성을 지원하지 않아요. 녹음 음성을 선택해 주세요.' });
     return done?.();
   }
   const { koreanVoiceUri, ttsVoiceUri, ttsVolume } = useSettingsStore.getState();
-  const selectedUri = lang.startsWith('ko') ? koreanVoiceUri : ttsVoiceUri;
+  const selectedUri = voiceUriOverride !== undefined
+    ? voiceUriOverride
+    : lang.startsWith('ko') ? koreanVoiceUri : ttsVoiceUri;
   const voice = pickVoice(window.speechSynthesis.getVoices(), lang, selectedUri) ?? undefined;
   const u = new SpeechSynthesisUtterance(lang.startsWith('zh') ? zhSpeech(text) : text);
   u.lang = voice ? voice.lang.replace('_', '-') : lang;
@@ -96,7 +98,7 @@ function speakFallback(text: string, rate: number, done?: () => void, lang = 'zh
   window.speechSynthesis.speak(u);
 }
 
-function playRecorded(url: string | null, fallbackText: string, fallbackLang: 'zh-CN' | 'ko-KR', speed: number, device: boolean): Promise<void> {
+function playRecorded(url: string | null, fallbackText: string, fallbackLang: 'zh-CN' | 'ko-KR', speed: number, device: boolean, voiceUriOverride?: string | null): Promise<void> {
   const settings = useSettingsStore.getState();
   const request = speechRequest;
   return new Promise<void>((resolve) => {
@@ -107,7 +109,7 @@ function playRecorded(url: string | null, fallbackText: string, fallbackLang: 'z
       if (!device && !navigator.onLine) {
         useOfflineStore.setState({ playbackError: '저장된 녹음 음원을 재생하지 못했어요. 연결 후 음원 저장 상태를 확인해 주세요.' });
         finish();
-      } else speakFallback(fallbackText, speed, finish, fallbackLang);
+      } else speakFallback(fallbackText, speed, finish, fallbackLang, voiceUriOverride);
     };
     if (!url) return fallback();
     const a = new Audio(url);
@@ -126,7 +128,7 @@ function playRecorded(url: string | null, fallbackText: string, fallbackLang: 'z
 }
 
 /** 재생이 끝나거나(또는 stopSpeak 로 중단되면) resolve 된다. */
-export async function speakAsync(text: string, rate?: number, lang: 'zh' | 'ko' = 'zh', forceDevice = false): Promise<void> {
+export async function speakAsync(text: string, rate?: number, lang: 'zh' | 'ko' = 'zh', forceDevice = false, voiceUriOverride?: string | null): Promise<void> {
   const settings = useSettingsStore.getState();
   const speed = rate ?? (lang === 'ko' ? settings.koreanRate : settings.ttsRate);
   stopSpeak();
@@ -138,13 +140,29 @@ export async function speakAsync(text: string, rate?: number, lang: 'zh' | 'ko' 
   if (request !== speechRequest) return;
   const fb = lang === 'ko' ? koSpeech(text) : text;
   const fl = lang === 'ko' ? 'ko-KR' : 'zh-CN';
-  return playRecorded(url, fb, fl, speed, device);
+  return playRecorded(url, fb, fl, speed, device, voiceUriOverride);
+}
+
+/**
+ * 기기 음성 모드에서 B 화자에게 쓸 음성 URI를 고른다.
+ * 저장한 B 음성 → A와 다른 zh-CN 음성 → A 순으로 폴백한다.
+ */
+function dialogueBVoiceUri(): string | null | undefined {
+  const { ttsVoiceUri, voiceUriB } = useSettingsStore.getState();
+  if (!ttsSupported()) return voiceUriB ?? ttsVoiceUri;
+  const pool = cleanVoices(window.speechSynthesis.getVoices(), 'zh-CN');
+  const online = typeof navigator === 'undefined' ? true : navigator.onLine;
+  const usable = online ? pool : pool.filter((voice) => voice.localService !== false);
+  const saved = findVoice(usable, voiceUriB);
+  if (saved) return saved.voiceURI;
+  const alternate = pickAlternateVoice(window.speechSynthesis.getVoices(), 'zh-CN', ttsVoiceUri);
+  return alternate?.voiceURI ?? ttsVoiceUri;
 }
 
 export async function speakDialogueB(text: string, rate?: number): Promise<void> {
   const settings = useSettingsStore.getState();
   const speed = rate ?? settings.ttsRate;
-  if (settings.voiceMode === 'device') return speakAsync(text, speed);
+  if (settings.voiceMode === 'device') return speakAsync(text, speed, 'zh', true, dialogueBVoiceUri());
   stopSpeak();
   useOfflineStore.setState({ playbackError: null });
   const request = speechRequest;
@@ -178,7 +196,8 @@ export async function playPassive(text: string, rate: number | undefined, lang: 
   const request = ++passiveRequest;
   const settings = useSettingsStore.getState();
   if (settings.voiceMode === 'device') {
-    await speakAsync(text, rate, lang);
+    const voiceUriOverride = b && lang === 'zh' ? dialogueBVoiceUri() : undefined;
+    await speakAsync(text, rate, lang, false, voiceUriOverride);
     return !useOfflineStore.getState().playbackError;
   }
   let url = await (lang === 'ko' ? koMp3Url(text) : b ? bMp3Url(text) : mp3Url(text));
