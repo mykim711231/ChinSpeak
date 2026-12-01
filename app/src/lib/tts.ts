@@ -10,11 +10,24 @@ const normalize = (s: string) => s.replace(/\s+/g, ' ').trim();
 export const zhSpeech = (s: string) => s.replace(/[一二三四五六七八九零〇]{7,}/g, (m) => m.replace(/一/g, '幺'));
 
 type Manifest = Record<string, string>;
+const MANIFEST_VERSION = '2026-12-02-1';
+async function fetchManifest(file: string): Promise<Manifest> {
+  try {
+    const r = await fetch(`${B}data/${file}?v=${MANIFEST_VERSION}`, { cache: 'no-store' });
+    if (!r.ok) throw new Error('manifest');
+    return (await r.json()) as Manifest;
+  } catch {
+    try {
+      const r = await fetch(`${B}data/${file}`);
+      return r.ok ? ((await r.json()) as Manifest) : {};
+    } catch {
+      return {};
+    }
+  }
+}
 let manifestP: Promise<Manifest> | null = null;
 const loadManifest = (): Promise<Manifest> =>
-  (manifestP ??= fetch(`${B}data/zh-tts-manifest.json`)
-    .then((r) => (r.ok ? (r.json() as Promise<Manifest>) : ({} as Manifest)))
-    .catch(() => ({} as Manifest)));
+  (manifestP ??= fetchManifest('zh-tts-manifest.json'));
 
 export const mp3Url = async (text: string): Promise<string | null> => {
   const f = (await loadManifest())[normalize(text)];
@@ -23,9 +36,7 @@ export const mp3Url = async (text: string): Promise<string | null> => {
 
 let bManifestP: Promise<Manifest> | null = null;
 const loadBManifest = (): Promise<Manifest> =>
-  (bManifestP ??= fetch(`${B}data/zh-b-tts-manifest.json`)
-    .then((r) => (r.ok ? (r.json() as Promise<Manifest>) : ({} as Manifest)))
-    .catch(() => ({} as Manifest)));
+  (bManifestP ??= fetchManifest('zh-b-tts-manifest.json'));
 export const bMp3Url = async (text: string): Promise<string | null> => {
   const f = (await loadBManifest())[normalize(text)];
   return f ? `${B}tts/${f}` : null;
