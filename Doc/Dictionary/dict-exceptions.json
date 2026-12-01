@@ -138,6 +138,22 @@
     "先列": "fragment: 先+동사 列",
     "项": "fragment: 양사 项/项目 오분절",
     "再补": "fragment: 再+동사 补",
-    "再有": "fragment: 再+동사 有"
+    "再有": "fragment: 再+동사 有",
+    "由谁来": "fragment: 由+谁+来 구성",
+    "一节课": "numeral: 수량 표현 (一+양사+명사)",
+    "昨天早上": "fragment: 昨天+早上 시간구",
+    "营": "fragment: 营收/经营/营销 오분절",
+    "卧": "fragment: 主卧 오분절",
+    "再降": "fragment: 再+동사 降",
+    "转给": "fragment: 동사 转+개사 给",
+    "书面通知": "phrase: 书面+通知 구성",
+    "平均分": "fragment: 平均+分 자유 결합 (평균으로 나누다)",
+    "轻敲": "fragment: 轻+동사 敲",
+    "要说": "fragment: 조동사 要+동사 说",
+    "安": "fragment: 安卓 오분절",
+    "假": "fragment: 年假 오분절",
+    "端": "fragment: 手机端 오분절",
+    "复": "fragment: 复盘(复个盘) 오분절",
+    "非人": "fragment: 非人为 오분절"
   }
 }
