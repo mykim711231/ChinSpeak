@@ -18,11 +18,10 @@ const lesson: Lesson = {
   vocab: [{ ...verse('你好'), pos: '인사' }],
 };
 
-test('basic adds expressions absent from both dialogues in authored order', () => {
+test('basic plays only the basic dialogue (extras removed)', () => {
   const lines = studyLines(lesson, 'basic');
-  assert.deepEqual(lines.map(({ verse }) => verse.zh), ['你好！最近忙吗？', '我刚到。']);
+  assert.deepEqual(lines.map(({ verse }) => verse.zh), ['你好！最近忙吗？']);
   assert.equal(lines[0].speaker, 'A');
-  assert.equal(lines[1].speaker, undefined);
   assert.deepEqual(studyLines(lesson, 'applied').map(({ verse }) => verse.zh), ['我很好。']);
   assert.deepEqual(studyLines({ ...lesson, dialogs: [] }, 'applied'), []);
 });
@@ -36,9 +35,9 @@ test('old expression links resolve to the original turn or the appended expressi
   assert.equal(placements.get('pattern-3')?.key, 'pattern-2');
 });
 
-test('combined target plays basic dialogue, extras, then applied dialogue', () => {
+test('combined target plays basic dialogue then applied dialogue (no extras)', () => {
   const lines = studyLines(lesson, 'combined');
-  assert.deepEqual(lines.map(({ verse }) => verse.zh), ['你好！最近忙吗？', '我刚到。', '我很好。']);
+  assert.deepEqual(lines.map(({ verse }) => verse.zh), ['你好！最近忙吗？', '我很好。']);
   assert.equal(lines.at(-1)?.speaker, 'B');
   const withoutApplied = { ...lesson, dialogs: lesson.dialogs.slice(0, 1) };
   assert.deepEqual(studyLines(withoutApplied, 'combined'), studyLines(withoutApplied, 'basic'));

@@ -54,7 +54,7 @@ export const vocabularyVerse = (word: Pick<Verse, 'zh' | 'pinyin' | 'ko'>): Vers
 });
 
 export function studyLines(lesson: Lesson, source: StudySource): StudyLine[] {
-  const { basic, applied, extra } = lessonDialogues(lesson);
+  const { basic, applied } = lessonDialogues(lesson);
   const linesOf = (sections: DialogSection[]): StudyLine[] => sections.flatMap((dialogue) =>
     dialogue.turns.map((turn, index) => ({
       ...turn, source: 'dialog' as const, section: index === 0 ? dialogue.title : undefined,
@@ -62,9 +62,6 @@ export function studyLines(lesson: Lesson, source: StudySource): StudyLine[] {
   if (source === 'applied') return linesOf(applied);
 
   const lines = linesOf(basic);
-  lines.push(...extra.map(({ verse }, index) => ({
-    verse, source: 'dialog' as const, section: index === 0 ? '기본 대화 추가 표현' : undefined,
-  })));
   if (source === 'combined') lines.push(...linesOf(applied));
   return lines;
 }
