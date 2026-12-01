@@ -156,7 +156,9 @@ function bulletLines(body: string): string[] {
 function parseDialogSections(head: string, body: string, id: string): DialogSection[] {
   const fallback = head.match(/\((.*)\)/)?.[1] ?? '회화';
   return headingBlocks(body).map((blk) => {
-    const d: DialogSection = { title: blk.title || fallback, turns: [] };
+    const title = blk.title || fallback;
+    const group = /^(기본|基本)\b/.test(title) ? 'basic' as const : /^(응용|應用|应用)\b/.test(title) ? 'applied' as const : undefined;
+    const d: DialogSection = { title, group, turns: [] };
     const lines = blk.body.split('\n');
     for (let i = 0; i < lines.length; i++) {
       const sp = lines[i].match(/^([A-Z]):\s*(.+)$/);

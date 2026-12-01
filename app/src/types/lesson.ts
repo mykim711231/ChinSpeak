@@ -13,7 +13,7 @@ export type GrammarPoint = {
   title: string; lines: string[];
   readings?: { title: GrammarReading[]; lines: GrammarReading[][] };
 };
-export type DialogSection = { title: string; turns: { speaker: string; verse: Verse }[] };
+export type DialogSection = { title: string; group?: 'basic' | 'applied'; turns: { speaker: string; verse: Verse }[] };
 export type Pattern = { title: string; meaning: string; examples: Verse[] };
 export type RichLine = { text: string; readings?: GrammarReading[] };
 export type Task = { title: string; lines: RichLine[] };

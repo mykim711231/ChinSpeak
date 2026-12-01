@@ -53,6 +53,23 @@
     "论据支撑": "label: 과 제목",
     "第一阶段": "numeral: 서수 표현",
     "台前": "fragment: 위치 표현",
-    "新款手机": "fragment: 조어적 명사구"
+    "新款手机": "fragment: 조어적 명사구",
+    "看着": "fragment: 看+着 상 조합",
+    "出去玩": "phrase: 出去+玩",
+    "买点儿": "fragment: 买+点儿 (买点 변형)",
+    "祝您": "fragment: 祝+您",
+    "顺便去": "phrase: 顺便+去",
+    "喝杯": "fragment: 喝+양사",
+    "得来": "fragment: 가능보어 得+来",
+    "刮": "fragment: 刮风의 일부",
+    "咖啡吧": "fragment: 咖啡+吧(어기사)",
+    "不太好": "phrase: 不+太+好",
+    "是我太": "fragment: 是我太着急了 오분절",
+    "那本书": "phrase: 那+本+书 자유 결합",
+    "室": "fragment: 室内/办公室/会议室의 접미",
+    "给我发": "fragment: 给我发消息 오분절",
+    "不怕": "phrase: 不+怕",
+    "是因为": "fragment: 是+因为",
+    "先量": "fragment: 先+量"
   }
 }
