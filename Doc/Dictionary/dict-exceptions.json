@@ -119,6 +119,25 @@
     "展": "fragment: 展览/展出 오분절",
     "有无": "fragment: 有+无障碍 오분절",
     "七天": "numeral: 기간 수량 표현",
-    "排": "fragment: 排队 오분절"
+    "排": "fragment: 排队 오분절",
+    "道工序": "fragment: 양사 道+명사 工序",
+    "忙不过来": "fragment: 동사+가능보어",
+    "讲完": "fragment: 동사+결과보어 完",
+    "放不下": "fragment: 동사+가능보어 부정형",
+    "别忘了": "fragment: 문장 파편",
+    "丰": "fragment: 顺丰(고유명사) 오분절",
+    "那款": "fragment: 지시어 那+양사 款",
+    "批发": "fragment: 分批+发 오분절 (分两批发)",
+    "屏": "fragment: 屏幕/投屏 오분절",
+    "齐": "fragment: 到齐/补齐 오분절",
+    "签好": "fragment: 동사 签+결과보어 好",
+    "权": "fragment: 代理权/知识产权/股权 오분절",
+    "太紧": "fragment: 정도부사 太+형용사 紧",
+    "推": "fragment: 推广/推迟/推进 오분절",
+    "尾": "fragment: 收尾/尾款 오분절",
+    "先列": "fragment: 先+동사 列",
+    "项": "fragment: 양사 项/项目 오분절",
+    "再补": "fragment: 再+동사 补",
+    "再有": "fragment: 再+동사 有"
   }
 }
