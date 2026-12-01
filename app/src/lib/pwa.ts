@@ -5,7 +5,7 @@ import { useSettingsStore } from '../stores/useSettingsStore';
 const B = import.meta.env.BASE_URL;
 const CORE_CACHE = 'chinspeak-core-v1';
 const CORE = ['index.html', 'data/lessons-meta.json', 'data/word-dict.json',
-  'data/zh-tts-manifest.json', 'data/ko-tts-manifest.json',
+  'data/zh-tts-manifest.json', 'data/zh-b-tts-manifest.json', 'data/ko-tts-manifest.json',
   ...Array.from({ length: 8 }, (_, i) => `data/lessons-vol${i + 1}.json`)];
 let registration: ServiceWorkerRegistration | undefined;
 let running: Promise<void> | undefined;

@@ -114,6 +114,7 @@ const GUIDES: Item[] = [
       <>
         <Box>
           <p>기본값은 <b>기기 음성</b>입니다. <L to="/settings">설정 → 음성 재생 방식</L>에서 <b>녹음 음성</b>으로 바꾸면 미리 합성된 mp3를 재생합니다.</p>
+          <p><b>녹음 음성</b>에서만 대화의 A/B 화자가 서로 다른 목소리로 들려요. <b>기기 음성</b>은 A/B 구분 없이 한 목소리이고, iPhone은 언어당 음성 1개만 제공합니다.</p>
         </Box>
         <AudioTest />
         <p className="font-bold pt-1">확인 순서</p>

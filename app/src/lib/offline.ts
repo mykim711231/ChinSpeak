@@ -1,5 +1,5 @@
 import { loadVol } from './contentLoader';
-import { koMp3Url, mp3Url } from './tts';
+import { bMp3Url, koMp3Url, mp3Url } from './tts';
 import type { Lesson } from '../types/lesson';
 
 export const TTS_CACHE = 'chinspeak-tts-audio';
@@ -19,17 +19,28 @@ function texts(lessons: Lesson[]): string[] {
   return [...set];
 }
 
+function bTexts(lessons: Lesson[]): string[] {
+  const set = new Set<string>();
+  for (const l of lessons) {
+    for (const d of l.dialogs) {
+      for (const t of d.turns) if (t.speaker === 'B') set.add(t.verse.zh);
+    }
+  }
+  return [...set];
+}
+
 export async function volUrls(vol: number): Promise<string[]> {
   const lessons = await loadVol(vol);
   const urls = await Promise.all([
     ...texts(lessons).map((t) => mp3Url(t)),
+    ...bTexts(lessons).map((t) => bMp3Url(t)),
     ...lessons.flatMap((l) => l.text.map((v) => koMp3Url(v.ko))),
   ]);
   return [...new Set(urls.filter((u): u is string => !!u))];
 }
 
 export async function allAudioUrls(signal?: AbortSignal): Promise<string[]> {
-  const manifests = await Promise.all(['zh', 'ko'].map(async (lang) => {
+  const manifests = await Promise.all(['zh', 'zh-b', 'ko'].map(async (lang) => {
     const response = await fetch(`${B}data/${lang}-tts-manifest.json`, { signal });
     if (!response.ok) throw new Error('음원 목록을 가져올 수 없어요.');
     const manifest: Record<string, string> = await response.json();

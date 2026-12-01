@@ -1,4 +1,4 @@
-import { speak } from '../lib/tts';
+import { speak, speakDialogueB } from '../lib/tts';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import { useHighlightStore, type Color } from '../stores/useHighlightStore';
 import type { Verse } from '../types/lesson';
@@ -11,7 +11,7 @@ const BG: Record<Color, string> = { green: 'bg-green-50', yellow: 'bg-yellow-50'
 const DOT: Record<Color, string> = { green: 'bg-green-600', yellow: 'bg-yellow-500', red: 'bg-red-600' };
 const LABEL: Record<Color, string> = { green: '바로 이해', yellow: '헷갈림', red: '완전 생소' };
 
-export default function ChunkCard({ verse, speaker, onBeforeSpeak, display }: { verse: Verse; speaker?: string; onBeforeSpeak?: () => void; display?: CaptionDisplay }) {
+export default function ChunkCard({ verse, speaker, speakerVoice, onBeforeSpeak, display }: { verse: Verse; speaker?: string; speakerVoice?: string; onBeforeSpeak?: () => void; display?: CaptionDisplay }) {
   const settings = useSettingsStore();
   const { showZh, showPinyin, showKo } = display ?? settings;
   const { showMeaningUnits } = settings;
@@ -24,7 +24,7 @@ export default function ChunkCard({ verse, speaker, onBeforeSpeak, display }: { 
       <div className="grid grid-cols-[2.25rem_minmax(0,1fr)] grid-rows-[auto_1fr] items-start gap-x-2 gap-y-1">
         <button
           aria-label="듣기"
-          onClick={() => { onBeforeSpeak?.(); void speak(verse.zh); }}
+          onClick={() => { onBeforeSpeak?.(); void (speakerVoice === 'B' ? speakDialogueB(verse.zh) : speak(verse.zh)); }}
           className="shrink-0 w-9 h-9 rounded-full bg-brand text-white flex items-center justify-center"
         >
           <Icon name="speaker" size={18} />

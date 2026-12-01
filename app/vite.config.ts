@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import tailwindcss from 'tailwindcss';
 import autoprefixer from 'autoprefixer';
 
-const audioFiles = new Set(['zh', 'ko'].flatMap((lang) => Object.values(
+const audioFiles = new Set(['zh', 'zh-b', 'ko'].flatMap((lang) => Object.values(
   JSON.parse(readFileSync(new URL(`./public/data/${lang}-tts-manifest.json`, import.meta.url), 'utf8')) as Record<string, string>,
 )));
 

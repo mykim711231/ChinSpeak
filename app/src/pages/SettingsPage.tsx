@@ -245,6 +245,9 @@ export default function SettingsPage() {
               options={[{ v: 'device', l: '기기 음성' }, { v: 'recorded', l: '녹음 음성' }]}
               onChange={(mode) => { stopSpeak(); s.setVoiceMode(mode); showToast(mode === 'device' ? '기기 음성으로 재생해요.' : '녹음 음성으로 재생해요.'); }} />
           </Row>
+          <p className="px-1 pt-2 text-xs leading-relaxed text-slate-500">
+            녹음 음성에서는 대화의 A/B 화자를 서로 다른 목소리로 재생해요. 기기 음성은 A/B 구분 없이 한 목소리로 재생되며, iPhone은 특히 언어당 한 음성만 제공해요.
+          </p>
         </Card>
       </section>
 

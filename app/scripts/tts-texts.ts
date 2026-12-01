@@ -10,15 +10,30 @@ export const APP = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const DATA = join(APP, 'public', 'data');
 export const TTS_DIR = join(APP, 'public', 'tts');
 export const MANIFEST = join(DATA, 'zh-tts-manifest.json');
+export const B_MANIFEST = join(DATA, 'zh-b-tts-manifest.json');
+export const B_VOICE = 'zh-CN-YunxiNeural';
 
 /** 정규화: 재생 시 lib/tts.ts의 normalizeTts와 반드시 동일해야 한다 */
 export const normalizeTts = (s: string) => s.replace(/\s+/g, ' ').trim();
 /** 전화번호처럼 숫자 한자가 7개 이상 이어지면 1 은 yāo(幺)로 읽는다. 합성·기기 음성 모두 동일해야 한다 */
 export const zhSpeech = (s: string) => s.replace(/[一二三四五六七八九零〇]{7,}/g, (m) => m.replace(/一/g, '幺'));
 export const hashOf = (s: string) => createHash('sha1').update(normalizeTts(s)).digest('hex').slice(0, 12);
+export const bHashOf = (s: string) => createHash('sha1').update('b:zh-b-1:' + zhSpeech(normalizeTts(s))).digest('hex').slice(0, 12);
 
 export function loadLessons(vol: number): Lesson[] {
   return JSON.parse(readFileSync(join(DATA, `lessons-vol${vol}.json`), 'utf8'));
+}
+
+export function collectBTexts(lessons: Lesson[]): string[] {
+  const set = new Set<string>();
+  for (const l of lessons) {
+    for (const d of l.dialogs) {
+      for (const t of d.turns) {
+        if (t.speaker === 'B') set.add(normalizeTts(t.verse.zh));
+      }
+    }
+  }
+  return [...set];
 }
 
 export function collectTexts(lessons: Lesson[]): string[] {
@@ -59,4 +74,8 @@ export function readKoManifest(): Record<string, string> {
 
 export function readManifest(): Record<string, string> {
   return existsSync(MANIFEST) ? JSON.parse(readFileSync(MANIFEST, 'utf8')) : {};
+}
+
+export function readBManifest(): Record<string, string> {
+  return existsSync(B_MANIFEST) ? JSON.parse(readFileSync(B_MANIFEST, 'utf8')) : {};
 }

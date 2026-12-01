@@ -102,7 +102,7 @@ export default function PassivePage() {
       const offset = position?.id === id && position.selection === source ? position.index : 0;
       let played = offset;
       for (let index = offset; index < lines.length; index++) {
-        const { verse: v } = lines[index];
+        const { verse: v, speaker } = lines[index];
         checkpoint.current = { id, selection: source, index };
         if (signal.aborted) return;
         const settings = useSettingsStore.getState();
@@ -115,7 +115,7 @@ export default function PassivePage() {
           if (signal.aborted) return;
           if (useOfflineStore.getState().playbackError) { stop(); return; }
         }
-        if (await playPassive(v.zh, rate)) played++;
+        if (await playPassive(v.zh, rate, 'zh', speaker === 'B')) played++;
         if (signal.aborted) return;
         if (useOfflineStore.getState().playbackError) { stop(); return; }
         if (doKo && !koFirst) {

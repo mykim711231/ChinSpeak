@@ -60,10 +60,11 @@ export default function LessonPage() {
   const isDialogue = tab === 'basic' || tab === 'applied';
   const dialogues = tab === 'basic' || tab === 'applied' ? dialogue?.[tab] ?? [] : [];
   const dialogVerses = dialogues.flatMap((section) => section.turns.map(({ verse }) => verse));
+  const dialogSpeakers = dialogues.flatMap((section) => section.turns.map(({ speaker }) => speaker));
   const playableVerses = isDialogue ? dialogVerses : vocabulary.map(vocabularyVerse);
   const passList = vocabularyTab ? VOCAB_PASSES : DIALOG_PASSES;
   const scope = `${id}:${tab}`;
-  const playback = useLessonPlayback(playableVerses, scope, passList);
+  const playback = useLessonPlayback(playableVerses, scope, passList, isDialogue ? dialogSpeakers : undefined);
   const { playing, step, pass, display, passLabel, completed, finished, play, stop: stopAll } = playback;
   const learning = pass !== null;
   const follow = usePlaybackFollow(playing, scope, !!lesson);
@@ -299,7 +300,7 @@ export default function LessonPage() {
                       aria-current={idx === playing ? 'true' : undefined}
                       className={idx === playing ? 'ring-2 ring-brand rounded-xl' : ''}
                     >
-                      <ChunkCard verse={t.verse} speaker={`${t.speaker}:`} display={display} onBeforeSpeak={stopAll} />
+                      <ChunkCard verse={t.verse} speaker={`${t.speaker}:`} speakerVoice={t.speaker} display={display} onBeforeSpeak={stopAll} />
                     </div>
                   );
                 })}

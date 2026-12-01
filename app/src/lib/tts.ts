@@ -21,6 +21,16 @@ export const mp3Url = async (text: string): Promise<string | null> => {
   return f ? `${B}tts/${f}` : null;
 };
 
+let bManifestP: Promise<Manifest> | null = null;
+const loadBManifest = (): Promise<Manifest> =>
+  (bManifestP ??= fetch(`${B}data/zh-b-tts-manifest.json`)
+    .then((r) => (r.ok ? (r.json() as Promise<Manifest>) : ({} as Manifest)))
+    .catch(() => ({} as Manifest)));
+export const bMp3Url = async (text: string): Promise<string | null> => {
+  const f = (await loadBManifest())[normalize(text)];
+  return f ? `${B}tts/${f}` : null;
+};
+
 // ── 한글 음성 (옵션): 본문 한글 번역을 사전 합성 mp3 로 재생 ──
 /** scripts/tts-texts.ts 의 koSpeech 와 동일해야 한다 (괄호 보충설명은 읽지 않음) */
 export const koSpeech = (s: string) => normalize(s.replace(/\([^)]*\)/g, ''));
@@ -75,19 +85,9 @@ function speakFallback(text: string, rate: number, done?: () => void, lang = 'zh
   window.speechSynthesis.speak(u);
 }
 
-/** 재생이 끝나거나(또는 stopSpeak 로 중단되면) resolve 된다. */
-export async function speakAsync(text: string, rate?: number, lang: 'zh' | 'ko' = 'zh', forceDevice = false): Promise<void> {
+function playRecorded(url: string | null, fallbackText: string, fallbackLang: 'zh-CN' | 'ko-KR', speed: number, device: boolean): Promise<void> {
   const settings = useSettingsStore.getState();
-  const speed = rate ?? (lang === 'ko' ? settings.koreanRate : settings.ttsRate);
-  stopSpeak();
-  useOfflineStore.setState({ playbackError: null });
   const request = speechRequest;
-  const device = forceDevice || settings.voiceMode === 'device';
-  const url = device ? null : await (lang === 'ko' ? koMp3Url(text) : mp3Url(text));
-  // 음원을 조회하는 동안 중단하거나 다른 재생을 시작했으면 이전 요청은 재생하지 않는다.
-  if (request !== speechRequest) return;
-  const fb = lang === 'ko' ? koSpeech(text) : text;
-  const fl = lang === 'ko' ? 'ko-KR' : 'zh-CN';
   return new Promise<void>((resolve) => {
     let finished = false;
     const finish = () => { if (!finished) { finished = true; if (settle === finish) settle = null; resolve(); } };
@@ -96,7 +96,7 @@ export async function speakAsync(text: string, rate?: number, lang: 'zh' | 'ko' 
       if (!device && !navigator.onLine) {
         useOfflineStore.setState({ playbackError: '저장된 녹음 음원을 재생하지 못했어요. 연결 후 음원 저장 상태를 확인해 주세요.' });
         finish();
-      } else speakFallback(fb, speed, finish, fl);
+      } else speakFallback(fallbackText, speed, finish, fallbackLang);
     };
     if (!url) return fallback();
     const a = new Audio(url);
@@ -112,6 +112,35 @@ export async function speakAsync(text: string, rate?: number, lang: 'zh' | 'ko' 
       }
     });
   });
+}
+
+/** 재생이 끝나거나(또는 stopSpeak 로 중단되면) resolve 된다. */
+export async function speakAsync(text: string, rate?: number, lang: 'zh' | 'ko' = 'zh', forceDevice = false): Promise<void> {
+  const settings = useSettingsStore.getState();
+  const speed = rate ?? (lang === 'ko' ? settings.koreanRate : settings.ttsRate);
+  stopSpeak();
+  useOfflineStore.setState({ playbackError: null });
+  const request = speechRequest;
+  const device = forceDevice || settings.voiceMode === 'device';
+  const url = device ? null : await (lang === 'ko' ? koMp3Url(text) : mp3Url(text));
+  // 음원을 조회하는 동안 중단하거나 다른 재생을 시작했으면 이전 요청은 재생하지 않는다.
+  if (request !== speechRequest) return;
+  const fb = lang === 'ko' ? koSpeech(text) : text;
+  const fl = lang === 'ko' ? 'ko-KR' : 'zh-CN';
+  return playRecorded(url, fb, fl, speed, device);
+}
+
+export async function speakDialogueB(text: string, rate?: number): Promise<void> {
+  const settings = useSettingsStore.getState();
+  const speed = rate ?? settings.ttsRate;
+  if (settings.voiceMode === 'device') return speakAsync(text, speed);
+  stopSpeak();
+  useOfflineStore.setState({ playbackError: null });
+  const request = speechRequest;
+  const url = await bMp3Url(text);
+  if (request !== speechRequest) return;
+  if (!url) return speakAsync(text, speed);
+  return playRecorded(url, text, 'zh-CN', speed, false);
 }
 
 export function previewKoreanVoice() {
@@ -133,7 +162,7 @@ let passive: HTMLAudioElement | null = null;
 export const getPassiveAudio = () => (passive ??= new Audio());
 /** mp3 가 있으면 재생 후 true, 없으면 false (건너뛴다). 중단되면 true. */
 let passiveRequest = 0;
-export async function playPassive(text: string, rate: number | undefined, lang: 'zh' | 'ko' = 'zh'): Promise<boolean> {
+export async function playPassive(text: string, rate: number | undefined, lang: 'zh' | 'ko' = 'zh', b = false): Promise<boolean> {
   if (document.hidden) return false;
   const request = ++passiveRequest;
   const settings = useSettingsStore.getState();
@@ -141,7 +170,8 @@ export async function playPassive(text: string, rate: number | undefined, lang: 
     await speakAsync(text, rate, lang);
     return !useOfflineStore.getState().playbackError;
   }
-  const url = await (lang === 'ko' ? koMp3Url(text) : mp3Url(text));
+  let url = await (lang === 'ko' ? koMp3Url(text) : b ? bMp3Url(text) : mp3Url(text));
+  if (!url && b && lang === 'zh') url = await mp3Url(text);
   if (request !== passiveRequest || document.hidden || !url) return false;
   const a = getPassiveAudio();
   return new Promise<boolean>((resolve) => {

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { onPlaybackExit } from '../lib/playbackLifecycle';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { loadLesson, loadMeta } from '../lib/contentLoader';
-import { speakAsync, stopSpeak } from '../lib/tts';
+import { speakAsync, speakDialogueB, stopSpeak } from '../lib/tts';
 import { recommendLesson } from "../lib/recommend";
 import { getMasteryResult, isUnlocked, useProgressStore } from '../stores/useProgressStore';
 import { useSettingsStore } from '../stores/useSettingsStore';
@@ -30,6 +30,8 @@ type DeckResult = { correct: number; total: number };
 const btn = 'inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white text-sm font-semibold px-3 py-2 disabled:opacity-40';
 const btnBrand = 'inline-flex items-center gap-1.5 rounded-full bg-brand text-white text-sm font-semibold px-4 py-2 disabled:opacity-40';
 
+const speakLine = (line: StudyLine) => line.speaker === 'B' ? speakDialogueB(line.verse.zh) : speakAsync(line.verse.zh);
+
 /** 선택한 대화 또는 패턴 전체를 순서대로 1회 재생한다. */
 function usePlayAll(lines: StudyLine[]) {
   const [playing, setPlaying] = useState(-1);
@@ -41,7 +43,7 @@ function usePlayAll(lines: StudyLine[]) {
     for (let i = 0; i < lines.length; i++) {
       if (token.current !== my) return;
       setPlaying(i);
-      await speakAsync(lines[i].verse.zh);
+      await speakLine(lines[i]);
       if (token.current !== my) return;
       if (useOfflineStore.getState().playbackError) { setPlaying(-1); return; }
       await new Promise((r) => setTimeout(r, 400));
@@ -315,7 +317,7 @@ export function QuizRun({ face, lines, previous, onDone, max = 10, extra, redNot
   const item = items[n];
   useEffect(() => {
     if (!item || done) return;
-    void speakAsync(lines[item.index].verse.zh);
+    void speakLine(lines[item.index]);
     return () => stopSpeak();
   }, [item, done, lines]);
   useEffect(() => () => {
@@ -358,7 +360,7 @@ export function QuizRun({ face, lines, previous, onDone, max = 10, extra, redNot
   return (
     <section className="space-y-3" aria-label="듣고 이해 퀴즈">
       <p className="text-sm text-slate-600">{face === 'ko' ? '자막 없이 소리를 듣고, 알맞은 한글 뜻을 고르세요.' : '소리를 듣고, 들은 문장과 같은 간체를 고르세요.'} ({n + 1}/{items.length}){previous ? ` · 지난 결과 ${previous.correct}/${previous.total}` : ''}</p>
-      <button type="button" className={btnBrand} onClick={() => void speakAsync(lines[item.index].verse.zh)}><Icon name="speaker" size={16} /> 다시 듣기</button>
+      <button type="button" className={btnBrand} onClick={() => void speakLine(lines[item.index])}><Icon name="speaker" size={16} /> 다시 듣기</button>
       <div className="space-y-2" role="group" aria-label={face === 'ko' ? '한글 뜻 선택' : '간체 선택'}>
         {item.options.map((o, i) => {
           const state = chosen === null ? 'border-slate-200 bg-white' : i === item.answer ? 'border-green-600 bg-green-50 ring-1 ring-green-500' : i === chosen ? 'border-red-500 bg-red-50 ring-1 ring-red-400' : 'border-slate-200 bg-white opacity-60';
