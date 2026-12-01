@@ -250,11 +250,15 @@ export default function SettingsPage() {
               onChange={(mode) => { stopSpeak(); s.setVoiceMode(mode); showToast(mode === 'device' ? '기기 음성으로 재생해요.' : '녹음 음성으로 재생해요.'); }} />
           </Row>
           {s.voiceMode === 'recorded' ? (
-            <Row label="A/B 화자 음성" description="녹음 음성은 준비된 A/B 음원을 사용해요.">
-              <span className="text-sm text-slate-500">녹음 음원</span>
+            <Row label="화자 분리" description="B 대사를 준비된 B 음원으로 재생해요. 단일 음성을 고르면 B도 A 음원으로 재생해요." stack>
+              <Segmented<'split' | 'single'>
+                value={s.deviceAB ? 'split' : 'single'}
+                options={[{ v: 'split', l: '화자 분리(권장)' }, { v: 'single', l: '단일 음성' }]}
+                onChange={(v) => { stopSpeak(); s.setDeviceAB(v === 'split'); showToast(v === 'split' ? 'B 대사도 B 음원으로 재생해요.' : 'B 대사도 A 음원으로 재생해요.'); }}
+              />
             </Row>
           ) : voices.length > 1 ? (
-            <Row label="A/B 화자 음성" description="B 대사를 A와 다른 목소리로 재생해요. 단일 음성을 고르면 B도 A 음성으로 재생해요." stack>
+            <Row label="화자 분리" description="B 대사를 A와 다른 목소리로 재생해요. 단일 음성을 고르면 B도 A 음성으로 재생해요." stack>
               <Segmented<'split' | 'single'>
                 value={s.deviceAB ? 'split' : 'single'}
                 options={[{ v: 'split', l: '화자 분리(권장)' }, { v: 'single', l: '단일 음성' }]}
@@ -262,7 +266,7 @@ export default function SettingsPage() {
               />
             </Row>
           ) : (
-            <Row label="A/B 화자 음성" description="이 기기에서는 중국어 기기 음성이 1개뿐이라 B도 A와 같은 음성으로 재생해요.">
+            <Row label="화자 분리" description="이 기기에서는 중국어 기기 음성이 1개뿐이라 B도 A와 같은 음성으로 재생해요.">
               <span className="text-sm text-slate-500">A 음성으로 재생</span>
             </Row>
           )}
@@ -296,7 +300,17 @@ export default function SettingsPage() {
               {voices.map((v) => <option key={v.voiceURI} value={v.voiceURI}>{voiceLabel(v)}</option>)}
             </select>
           </Row>
-          {s.voiceMode === 'device' && (!s.deviceAB ? (
+          {s.voiceMode === 'recorded' ? (
+            s.deviceAB ? (
+              <Row label="대화 B 화자 음성" description="화자 분리 모드라 B 대사를 준비된 B 음원으로 재생해요.">
+                <span className="text-sm text-slate-500">B 음원</span>
+              </Row>
+            ) : (
+              <Row label="대화 B 화자 음성" description="단일 음성 모드라 B 대사도 A 음원으로 재생해요.">
+                <span className="text-sm text-slate-500">A 음원</span>
+              </Row>
+            )
+          ) : (!s.deviceAB ? (
             <Row label="대화 B 화자 음성" description="단일 음성 모드라 B 대사도 A와 같은 중국어 음성으로 재생해요.">
               <span className="text-sm text-slate-500">A 음성으로 재생</span>
             </Row>

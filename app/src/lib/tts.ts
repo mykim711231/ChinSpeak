@@ -162,6 +162,7 @@ function dialogueBVoiceUri(): string | null | undefined {
 }
 
 export async function speakDialogueB(text: string, rate?: number): Promise<void> {
+  if (!useSettingsStore.getState().deviceAB) return speakAsync(text, rate);
   const settings = useSettingsStore.getState();
   const speed = rate ?? settings.ttsRate;
   if (settings.voiceMode === 'device') return speakAsync(text, speed, 'zh', true, dialogueBVoiceUri());
@@ -197,13 +198,14 @@ export async function playPassive(text: string, rate: number | undefined, lang: 
   if (document.hidden) return false;
   const request = ++passiveRequest;
   const settings = useSettingsStore.getState();
+  const useB = b && settings.deviceAB;
   if (settings.voiceMode === 'device') {
-    const voiceUriOverride = b && lang === 'zh' ? dialogueBVoiceUri() : undefined;
+    const voiceUriOverride = useB && lang === 'zh' ? dialogueBVoiceUri() : undefined;
     await speakAsync(text, rate, lang, false, voiceUriOverride);
     return !useOfflineStore.getState().playbackError;
   }
-  let url = await (lang === 'ko' ? koMp3Url(text) : b ? bMp3Url(text) : mp3Url(text));
-  if (!url && b && lang === 'zh') url = await mp3Url(text);
+  let url = await (lang === 'ko' ? koMp3Url(text) : useB ? bMp3Url(text) : mp3Url(text));
+  if (!url && useB && lang === 'zh') url = await mp3Url(text);
   if (request !== passiveRequest || document.hidden || !url) return false;
   const a = getPassiveAudio();
   return new Promise<boolean>((resolve) => {
