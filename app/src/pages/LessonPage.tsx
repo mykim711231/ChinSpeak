@@ -325,6 +325,20 @@ export default function LessonPage() {
         </section>
       )}
 
+      {tab === 'applied' && lesson.tasks.length > 0 && (
+        <section className={card}>
+          <h2 className="mb-2 text-sm font-bold text-brand">역할극 · 과업</h2>
+          <div className="space-y-3">
+            {lesson.tasks.map((t, i) => (
+              <div key={i} className="space-y-1">
+                <h3 className="text-sm font-semibold text-brand">{t.title}</h3>
+                {t.lines.map((l, j) => <p key={j} className="text-sm text-slate-700">{l.text}</p>)}
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
       {tab === 'vocab' && vocabulary.length > 0 && (
         <section>
           <h2 className="mb-2 text-sm font-bold text-brand">주요 단어</h2>
