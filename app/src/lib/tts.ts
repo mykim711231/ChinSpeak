@@ -162,8 +162,8 @@ function dialogueBVoiceUri(): string | null | undefined {
 }
 
 export async function speakDialogueB(text: string, rate?: number): Promise<void> {
-  if (!useSettingsStore.getState().deviceAB) return speakAsync(text, rate);
   const settings = useSettingsStore.getState();
+  if (settings.voiceMode === 'device' && !settings.deviceAB) return speakAsync(text, rate);
   const speed = rate ?? settings.ttsRate;
   if (settings.voiceMode === 'device') return speakAsync(text, speed, 'zh', true, dialogueBVoiceUri());
   stopSpeak();
@@ -198,7 +198,8 @@ export async function playPassive(text: string, rate: number | undefined, lang: 
   if (document.hidden) return false;
   const request = ++passiveRequest;
   const settings = useSettingsStore.getState();
-  const useB = b && settings.deviceAB;
+  // 녹음 음성은 항상 B 음원을 쓰고, 기기 음성에서만 화자 분리 설정을 따른다.
+  const useB = b && (settings.voiceMode === 'device' ? settings.deviceAB : true);
   if (settings.voiceMode === 'device') {
     const voiceUriOverride = useB && lang === 'zh' ? dialogueBVoiceUri() : undefined;
     await speakAsync(text, rate, lang, false, voiceUriOverride);

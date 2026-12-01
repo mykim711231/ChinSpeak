@@ -27,6 +27,46 @@ const normalize = (lang: string) => lang.toLowerCase().replace('_', '-');
 
 const baseName = (name: string) => name.replace(/\s*\([^)]*\)\s*$/, '').trim();
 
+const FEMALE_NAMES = [
+  'huihui', 'yaoyao', 'xiaoxiao', 'xiaoyi', 'ayumi', 'haruka', 'nanami', 'mayumi',
+  'tingting', 'meijia', 'kyoko', 'o-ren', 'samantha', 'karen', 'ava', 'allison',
+  'susan', 'victoria', 'fiona', 'tessa', 'moira', 'serena', 'yuna', 'sunhi',
+  'heami', 'seohyeon', 'jimin', 'zira', 'hazel', 'aria', 'jenny', 'emma',
+  'michelle', 'ana', 'ashley', 'cora', 'elizabeth', 'monica', 'sara', 'nancy',
+  'amber', 'luna', 'olivia', 'irene', 'us english', '日本語', '普通话',
+];
+
+const MALE_NAMES = [
+  'kangkang', 'yunxi', 'yunjian', 'yunyang', 'yunze', 'yunhao', 'zhiwei', 'keita',
+  'daichi', 'naoki', 'ichiro', 'takumi', 'kenji', 'alex', 'daniel', 'fred', 'aaron',
+  'arthur', 'gordon', 'lee', 'oliver', 'thomas', 'david', 'mark', 'guy', 'eric',
+  'christopher', 'andrew', 'brian', 'roger', 'steffan', 'ryan', 'tony', 'jason',
+  'brandon', 'jacob', 'william', 'liam', 'connor', 'injoon', 'gookmin', 'bongjin',
+  'hyunwoo',
+];
+
+/**
+ * 성별 판별용 이름 본문. 공급자 접두어(microsoft/google/samsung/apple)를 지우고
+ * " - " 앞부분만 남긴 뒤 괄호(반각·전각)를 지워 소문자로 만든다.
+ */
+function voiceCore(name: string): string {
+  return name
+    .replace(/\b(?:microsoft|google|samsung|apple)\b/gi, ' ')
+    .split(' - ')[0]
+    .replace(/\([^)]*\)|（[^）]*）/g, ' ')
+    .toLowerCase()
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/** 이름으로 성별을 추정한다. 확실하지 않으면 null. */
+export function voiceGender(voice: SpeechSynthesisVoice): '남성' | '여성' | null {
+  const core = voiceCore(voice.name);
+  if (/\bfemale\b/.test(core) || FEMALE_NAMES.some((name) => core.includes(name))) return '여성';
+  if (/\bmale\b/.test(core) || MALE_NAMES.some((name) => core.includes(name))) return '남성';
+  return null;
+}
+
 /** 같은 로캘의 음성을 모두 남긴다. 중국어는 북경어, 영어는 미국 영어만. */
 export function cleanVoices(voices: SpeechSynthesisVoice[], locale: string): SpeechSynthesisVoice[] {
   const prefix = normalize(locale).slice(0, 2);
@@ -56,7 +96,9 @@ export function cleanVoices(voices: SpeechSynthesisVoice[], locale: string): Spe
 /** select 옵션 라벨. 음질 점수 없이 이름·언어·온라인 여부만 보여 준다. */
 export function voiceLabel(voice: SpeechSynthesisVoice): string {
   const service = voice.localService === false ? ' · 온라인' : ' · 오프라인';
-  return `${voice.name} · ${voice.lang}${service}`;
+  const gender = voiceGender(voice);
+  const genderPart = gender ? ` · ${gender}` : '';
+  return `${voice.name} · ${voice.lang}${genderPart}${service}`;
 }
 
 /**
