@@ -14,18 +14,23 @@ let preparing: Promise<void> | undefined;
 let started = false;
 let lastCheck = 0;
 let checking: Promise<void> | undefined;
-const bootAt = typeof performance === 'undefined' ? Date.now() : performance.now();
 let interacted = false;
 
 function updateAvailable(): void {
   useOfflineStore.setState((s) => ({ updateReady: true, updateState: s.updateState === 'applying' ? 'applying' : 'ready' }));
 }
 
-function autoReloadForUpdate(): void {
-  if (interacted || document.visibilityState !== 'visible') return;
-  if (useOfflineStore.getState().updateState === 'applying') return;
-  if (performance.now() - bootAt > 10_000) return;
-  window.location.reload();
+function coreVersion(): string {
+  return `${__APP_VERSION__}-${__APP_BUILD__}`;
+}
+
+/** 캐시만 확인해 코어 준비 상태를 갱신한다. 부팅 중에는 네트워크로 받지 않는다. */
+async function refreshCoreStatus(): Promise<void> {
+  try {
+    const cache = await caches.open(CORE_CACHE);
+    const cachedVersion = await cache.match('core-version').then((r) => (r ? r.text() : null)).catch(() => null);
+    useOfflineStore.setState({ core: cachedVersion === coreVersion() ? 'ready' : 'idle' });
+  } catch { useOfflineStore.setState({ core: 'idle' }); }
 }
 
 function shouldDownloadAudio(): boolean {
@@ -81,13 +86,17 @@ export async function pauseOfflineDownload(): Promise<void> {
   if (!shouldDownloadAudio()) useOfflineStore.setState({ audio: navigator.onLine ? 'paused' : 'offline' });
 }
 
-function prepareOffline(): Promise<void> {
+function prepareOffline(force = false): Promise<void> {
+  if (!force && !interacted) {
+    useOfflineStore.setState({ core: 'idle' });
+    return Promise.resolve();
+  }
   if (preparing) return preparing;
   preparing = (async () => {
     try {
       const urls = CORE.map((file) => new URL(`${B}${file}`, location.origin).href);
       const cache = await caches.open(CORE_CACHE);
-      const version = `${__APP_VERSION__}-${__APP_BUILD__}`;
+      const version = coreVersion();
       const cachedVersion = await cache.match('core-version').then((r) => (r ? r.text() : null)).catch(() => null);
       const stale = cachedVersion !== version;
       if (!navigator.onLine) {
@@ -98,13 +107,19 @@ function prepareOffline(): Promise<void> {
       } else if (stale) {
         // 앱 버전이 바뀌었을 때만 네트워크로 코어를 갱신한다. 동일 버전 재실행은
         // 재다운로드·재기록을 생략해 부팅을 빠르게 한다.
-        await Promise.all(urls.map(async (url) => {
-          try {
-            const response = await fetch(url, { cache: 'no-store' });
-            if (!response.ok) throw new Error('download');
-            await cache.put(url, response.clone());
-          } catch (error) {
-            if (!(await cache.match(url, { ignoreSearch: true }))) throw error;
+        useOfflineStore.setState({ core: 'preparing' });
+        // 앱의 교재·단어장 요청이 굶지 않도록 동시 연결 수를 제한한다.
+        let next = 0;
+        await Promise.all(Array.from({ length: Math.min(3, urls.length) }, async () => {
+          while (next < urls.length) {
+            const url = urls[next++];
+            try {
+              const response = await fetch(url, { cache: 'no-store' });
+              if (!response.ok) throw new Error('download');
+              await cache.put(url, response.clone());
+            } catch (error) {
+              if (!(await cache.match(url, { ignoreSearch: true }))) throw error;
+            }
           }
         }));
         await cache.put('core-version', new Response(version));
@@ -112,7 +127,9 @@ function prepareOffline(): Promise<void> {
       await migrateAudioCache();
       useOfflineStore.setState({ core: 'ready' });
       // 녹음 음원 자동 다운로드는 부팅에서 분리한다(첫 사용자 상호작용 후 시작).
-      useOfflineStore.setState({ audio: navigator.onLine ? 'paused' : 'offline' });
+      if (useOfflineStore.getState().audio === 'idle') {
+        useOfflineStore.setState({ audio: navigator.onLine ? 'paused' : 'offline' });
+      }
       if (interacted && shouldDownloadAudio()) void resumeOfflineDownload();
     } catch { useOfflineStore.setState({ core: 'error' }); }
   })().finally(() => { preparing = undefined; });
@@ -169,7 +186,7 @@ export async function applyAppUpdate(): Promise<void> {
 
 export async function retryOfflineSetup(): Promise<void> {
   if (!registration) await registerWorker();
-  else if (registration.active) await prepareOffline();
+  await prepareOffline(true);
 }
 
 async function registerWorker(): Promise<void> {
@@ -183,7 +200,7 @@ async function registerWorker(): Promise<void> {
         if (worker.state === 'activated') {
           activated = true;
           if (!useOfflineStore.getState().updateReady) useOfflineStore.setState({ updateState: 'current' });
-          void prepareOffline();
+          void refreshCoreStatus();
         }
         // 이미 사용한 워커가 새 버전으로 교체되어 종료되는 것은 설치 실패가 아니다.
         if (worker.state === 'redundant' && !activated) {
@@ -200,7 +217,7 @@ async function registerWorker(): Promise<void> {
     });
     if (registration.installing) watch(registration.installing);
     if (registration.waiting) updateAvailable();
-    if (registration.active) await prepareOffline();
+    if (registration.active) await refreshCoreStatus();
     void checkForUpdate();
   } catch { useOfflineStore.setState({ core: 'error' }); }
 }
@@ -217,8 +234,10 @@ export function startOfflineFeatures(): void {
   let previousController = navigator.serviceWorker.controller;
   const markInteracted = () => {
     interacted = true;
-    // 녹음 음원 자동 다운로드는 첫 사용자 상호작용 후에 시작한다(부팅 지연 방지).
-    if (useOfflineStore.getState().core === 'ready' && shouldDownloadAudio()) void resumeOfflineDownload();
+    // 교재·음원 자동 저장은 첫 사용자 상호작용 후에 시작한다(부팅 지연 방지).
+    if (useOfflineStore.getState().core === 'ready') {
+      if (shouldDownloadAudio()) void resumeOfflineDownload();
+    } else void prepareOffline();
   };
   window.addEventListener('pointerdown', markInteracted, { capture: true, once: true, passive: true });
   window.addEventListener('touchstart', markInteracted, { capture: true, once: true, passive: true });
@@ -227,7 +246,6 @@ export function startOfflineFeatures(): void {
     const current = navigator.serviceWorker.controller;
     if (previousController && current && current !== previousController) {
       updateAvailable();
-      autoReloadForUpdate();
     }
     previousController = current;
   });
@@ -239,8 +257,10 @@ export function startOfflineFeatures(): void {
   });
   const resume = () => {
     void checkForUpdate();
-    if (registration?.active) void prepareOffline();
-    else if (!registration) void registerWorker();
+    if (registration?.active) {
+      if (interacted) void prepareOffline();
+      else void refreshCoreStatus();
+    } else if (!registration) void registerWorker();
   };
   window.addEventListener('online', resume);
   window.addEventListener('offline', () => { controller?.abort(); useOfflineStore.setState({ audio: 'offline' }); });
