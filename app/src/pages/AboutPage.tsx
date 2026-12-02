@@ -3,6 +3,10 @@ import { Link } from 'react-router-dom';
 export default function AboutPage() {
   return (
     <main className="p-4 text-sm leading-relaxed">
+      <div role="status" className="mb-3 rounded-2xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
+        <b>AI 초안 · 원어민 미검증</b>
+        <span className="mt-0.5 block text-xs">원어민 검수 전 초안입니다.</span>
+      </div>
       <Link to="/settings" className="text-slate-500">
         ← 설정
       </Link>

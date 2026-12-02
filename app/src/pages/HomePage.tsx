@@ -53,6 +53,10 @@ export default function HomePage() {
 
   return (
     <main className="p-4 space-y-4">
+      <div role="status" className="rounded-2xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
+        <b>AI 초안 · 원어민 미검증</b>
+        <span className="mt-0.5 block text-xs">원어민 검수 전 초안입니다. 표현·격식·문화 적절성은 검증되지 않았습니다.</span>
+      </div>
       <VoiceSetupBanner locale="zh-CN" languageLabel="중국어" settingsTo="/settings" />      {inApp.kind && (
         <div role="alert" className="rounded-2xl border border-amber-300 bg-amber-50 p-3 text-sm space-y-2">
           <p className="font-bold inline-flex items-center gap-1.5"><Icon name="alert" size={16} /> {inApp.label} 안의 브라우저로 열렸어요</p>
