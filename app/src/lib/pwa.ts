@@ -87,13 +87,17 @@ function prepareOffline(): Promise<void> {
     try {
       const urls = CORE.map((file) => new URL(`${B}${file}`, location.origin).href);
       const cache = await caches.open(CORE_CACHE);
-      // 서비스 워커가 아직 페이지를 제어하지 않는 첫 실행에서도 자료를 확실히 저장한다.
-      // 온라인에서는 매번 최신 응답으로 갱신하고, 실패하면 기존 캐시로 계속 쓸 수 있게 한다.
+      const version = `${__APP_VERSION__}-${__APP_BUILD__}`;
+      const cachedVersion = await cache.match('core-version').then((r) => (r ? r.text() : null)).catch(() => null);
+      const stale = cachedVersion !== version;
       if (!navigator.onLine) {
+        // 오프라인이면 캐시로만 검증한다.
         const missing = (await Promise.all(urls.map(async (url) => (await cache.match(url, { ignoreSearch: true })) ? null : url)))
           .filter((url): url is string => !!url);
         if (missing.length) throw new Error('offline');
-      } else {
+      } else if (stale) {
+        // 앱 버전이 바뀌었을 때만 네트워크로 코어를 갱신한다. 동일 버전 재실행은
+        // 재다운로드·재기록을 생략해 부팅을 빠르게 한다.
         await Promise.all(urls.map(async (url) => {
           try {
             const response = await fetch(url, { cache: 'no-store' });
@@ -103,11 +107,13 @@ function prepareOffline(): Promise<void> {
             if (!(await cache.match(url, { ignoreSearch: true }))) throw error;
           }
         }));
+        await cache.put('core-version', new Response(version));
       }
       await migrateAudioCache();
       useOfflineStore.setState({ core: 'ready' });
-      if (shouldDownloadAudio()) void resumeOfflineDownload();
-      else useOfflineStore.setState({ audio: 'paused' });
+      // 녹음 음원 자동 다운로드는 부팅에서 분리한다(첫 사용자 상호작용 후 시작).
+      useOfflineStore.setState({ audio: navigator.onLine ? 'paused' : 'offline' });
+      if (interacted && shouldDownloadAudio()) void resumeOfflineDownload();
     } catch { useOfflineStore.setState({ core: 'error' }); }
   })().finally(() => { preparing = undefined; });
   return preparing;
@@ -209,7 +215,11 @@ export function startOfflineFeatures(): void {
   }
   void Promise.resolve().then(() => navigator.storage?.persist?.()).catch(() => false);
   let previousController = navigator.serviceWorker.controller;
-  const markInteracted = () => { interacted = true; };
+  const markInteracted = () => {
+    interacted = true;
+    // 녹음 음원 자동 다운로드는 첫 사용자 상호작용 후에 시작한다(부팅 지연 방지).
+    if (useOfflineStore.getState().core === 'ready' && shouldDownloadAudio()) void resumeOfflineDownload();
+  };
   window.addEventListener('pointerdown', markInteracted, { capture: true, once: true, passive: true });
   window.addEventListener('touchstart', markInteracted, { capture: true, once: true, passive: true });
   window.addEventListener('keydown', markInteracted, { capture: true, once: true });
