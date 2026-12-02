@@ -17,6 +17,10 @@ import { isBasicMode } from '../lib/compatibility';
 import type { Lesson, LessonMeta, Vocab, VocabularyGroup } from '../types/lesson';
 
 type Tab = LessonTab;
+const groupKindLabel: Record<string, string> = {
+  meaning: '의미', nuance: '뉘앙스', synonym: '유의어', antonym: '반의어',
+  related: '연관어', confusable: '혼동어', situation: '상황',
+};
 
 const chip = (on: boolean) =>
   `px-3 py-1 rounded-full text-sm border ${
@@ -161,6 +165,7 @@ export default function LessonPage() {
                   <span className="text-xs text-slate-500">{v.pos}</span>
                 </div>
                 {caption.showKo && <p className="text-sm text-slate-800 mt-0.5">{v.ko}</p>}
+                {v.nuance && <p className="text-xs font-medium text-brand mt-1">{v.nuance}</p>}
                 {v.hanjaNote && <p className="text-xs text-slate-500 mt-1">{v.hanjaNote}</p>}
                 {v.exZh && (caption.showZh || caption.showPinyin || caption.showKo) && (
                   <div className="mt-2 rounded-lg bg-brand-50 px-2 py-2">
@@ -326,7 +331,11 @@ export default function LessonPage() {
           {memoryGroups.length === 0 && <p role="status" className="text-sm text-slate-600">{loaded ? '이 과의 묶음 단어를 불러오지 못했어요.' : '묶음 단어를 불러오는 중이에요.'}</p>}
           {memoryGroups.map((group, groupIndex) => (
             <section key={group.title} className="space-y-2">
-              <h3 className="text-sm font-semibold text-brand">{group.title} ({group.words.length})</h3>
+              <div className="flex flex-wrap items-center gap-2">
+                <h3 className="text-sm font-semibold text-brand">{group.title} ({group.words.length})</h3>
+                {group.kind && <span className="rounded-full bg-brand-50 px-2 py-0.5 text-[10px] font-semibold text-brand">{groupKindLabel[group.kind] ?? group.kind}</span>}
+              </div>
+              {group.description && <p className="text-xs text-slate-500">{group.description}</p>}
               {renderVocabulary(group.words, memoryGroups.slice(0, groupIndex).reduce((count, previous) => count + previous.words.length, 0), group.title)}
             </section>
           ))}

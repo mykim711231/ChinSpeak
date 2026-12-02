@@ -2,9 +2,11 @@ export type Chunk = { id: string; zh: string; pinyin: string; ko: string };
 export type StudySource = 'basic' | 'applied' | 'combined';
 export type MasterySource = StudySource;
 export type Verse = { zh: string; pinyin: string; ko: string; chunks: Chunk[]; words?: number[]; phrases?: number[] };
+export type MemoryGroupKind = 'meaning' | 'nuance' | 'synonym' | 'antonym' | 'related' | 'confusable' | 'situation';
 export type Vocab = {
   zh: string; pinyin: string; pos: string; ko: string;
   hanjaNote?: string; exZh?: string; exPinyin?: string; exKo?: string;
+  nuance?: string; relation?: string;
 };
 export type RelatedGroup = { title: string; rows: { zh: string; pinyin: string; ko: string }[] };
 export type Trap = { target: string; pinyin: string; mistake: string; correct: string };
@@ -27,4 +29,11 @@ export type Lesson = {
 };
 export type LessonMeta = Pick<Lesson, 'id' | 'vol' | 'no' | 'level' | 'titleZh' | 'titlePinyin' | 'titleKo'>;
 
-export type VocabularyGroup = { title: string; words: Vocab[] };
+export type VocabularyGroup = {
+  title: string;
+  words: Vocab[];
+  kind?: MemoryGroupKind;
+  description?: string;
+  sourceSubSituationId?: string;
+  scope?: 'lesson' | 'series';
+};

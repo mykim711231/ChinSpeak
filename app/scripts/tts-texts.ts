@@ -36,9 +36,22 @@ export function collectBTexts(lessons: Lesson[]): string[] {
   return [...set];
 }
 
+export function loadGroupTexts(lessonIds: Set<string>): string[] {
+  const path = join(DATA, 'vocabulary-groups.json');
+  if (!existsSync(path)) return [];
+  try {
+    const groups = JSON.parse(readFileSync(path, 'utf8')) as Record<string, { words: { zh: string; exZh?: string }[] }[]>;
+    return Object.entries(groups).filter(([id]) => lessonIds.has(id)).flatMap(([, rows]) =>
+      rows.flatMap((group) => group.words.flatMap((word) => [word.zh, word.exZh].filter((value): value is string => Boolean(value)))));
+  } catch {
+    return [];
+  }
+}
+
 export function collectTexts(lessons: Lesson[]): string[] {
   const set = new Set<string>();
   const add = (t?: string) => t && set.add(normalizeTts(t));
+  for (const t of loadGroupTexts(new Set(lessons.map((lesson) => lesson.id)))) add(t);
   for (const l of lessons) {
     for (const v of l.text) {
       add(v.zh);
