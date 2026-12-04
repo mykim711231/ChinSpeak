@@ -107,8 +107,7 @@ export default function PassivePage() {
         if (signal.aborted) return;
         const settings = useSettingsStore.getState();
         const doKo = settings.koVoice && !!v.ko;
-        const koFirst = doKo && settings.koOrder === 'before';
-        if (koFirst) {
+        if (doKo) { // 편하게 듣기는 한국어 → 원문 순서로 고정
           await playbackDelay(300, signal);
           if (signal.aborted) return;
           await playPassive(v.ko, undefined, 'ko');
@@ -118,12 +117,6 @@ export default function PassivePage() {
         if (await playPassive(v.zh, rate, 'zh', speaker === 'B')) played++;
         if (signal.aborted) return;
         if (useOfflineStore.getState().playbackError) { stop(); return; }
-        if (doKo && !koFirst) {
-          await playbackDelay(300, signal);
-          if (signal.aborted) return;
-          await playPassive(v.ko, undefined, 'ko');
-          if (signal.aborted) return;
-        }
         await playbackDelay(700, signal);
       }
       if (signal.aborted) return;
