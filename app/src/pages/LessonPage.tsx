@@ -44,7 +44,7 @@ export default function LessonPage() {
   const [tab, setTab] = useState<Tab>(focusTab);
   const [loadedGroups, setLoadedGroups] = useState<{ id: string; groups: VocabularyGroup[] } | null>(null);
   const settings = useSettingsStore();
-  const { showZh, showPinyin, showKo, showMeaningUnits, toggle } = settings;
+  const { showZh, showPinyin, showKo, toggle } = settings;
   const setLast = useProgressStore((state) => state.setLast);
   const basic = isBasicMode();
   const loaded = loadedGroups?.id === id;
@@ -275,7 +275,6 @@ export default function LessonPage() {
         <button type="button" disabled={learning} aria-pressed={caption.showZh} className={chip(caption.showZh)} onClick={() => toggle('showZh')}>한자</button>
         <button type="button" disabled={learning} aria-pressed={caption.showPinyin} className={chip(caption.showPinyin)} onClick={() => toggle('showPinyin')}>병음</button>
         <button type="button" disabled={learning} aria-pressed={caption.showKo} className={chip(caption.showKo)} onClick={() => toggle('showKo')}>한글</button>
-        <button type="button" aria-pressed={showMeaningUnits} className={chip(showMeaningUnits)} onClick={() => toggle('showMeaningUnits')}>의미단위</button>
       </div>
 
       {tab === 'applied' && !playableVerses.length && <p role="status" className="text-sm text-slate-600">이 과에는 응용 대화가 없어요.</p>}
