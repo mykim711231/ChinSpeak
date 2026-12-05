@@ -68,7 +68,7 @@ export default function SeriesPage() {
         {SERIES.map((app) => <Row key={app.id} app={app} online={online} onQr={() => setQr(app)} />)}
       </ul>
       <p className="text-sm">
-        <a href={`${window.location.origin}/SpeakEnglish/#/series`} {...(isStandalone() ? { target: '_blank', rel: 'noopener' } : {})} className="font-semibold text-brand underline">
+        <a href="https://mykim711231.github.io/SpeakChinese/#/series" {...(isStandalone() ? { target: '_blank', rel: 'noopener' } : {})} className="font-semibold text-brand underline">
           언어별 Speak 앱(Speak 시리즈) 더 보기 →
         </a>
       </p>
