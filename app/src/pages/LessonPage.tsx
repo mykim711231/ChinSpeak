@@ -13,7 +13,6 @@ import { useProgressStore } from '../stores/useProgressStore';
 import { useLessonPlayback } from '../hooks/useLessonPlayback';
 import { usePlaybackFollow } from '../hooks/usePlaybackFollow';
 import { DIALOG_PASSES, LISTENING_GUIDE, VOCAB_GUIDE, VOCAB_PASSES } from '../lib/learningListening';
-import { isBasicMode } from '../lib/compatibility';
 import type { Lesson, LessonMeta, Vocab, VocabularyGroup } from '../types/lesson';
 
 type Tab = LessonTab;
@@ -46,7 +45,6 @@ export default function LessonPage() {
   const settings = useSettingsStore();
   const { showZh, showPinyin, showKo, toggle } = settings;
   const setLast = useProgressStore((state) => state.setLast);
-  const basic = isBasicMode();
   const loaded = loadedGroups?.id === id;
   const memoryGroups = loaded ? loadedGroups.groups : [];
   useEffect(() => {
@@ -213,16 +211,6 @@ export default function LessonPage() {
       </header>
 
       <div ref={follow.controlsRef} role="group" aria-label="학습 도구" className="sticky z-20 flex flex-wrap items-center gap-2 bg-paper py-1">
-        {!basic && (
-          <Link to={`/daily?id=${lesson.id}`} className="inline-flex items-center gap-1.5 rounded-full bg-brand text-white text-sm font-semibold px-3 py-1">
-            <Icon name="timer" size={14} /> 10분 데일리
-          </Link>
-        )}
-        {!basic && (
-          <Link to={`/lesson/${lesson.id}/mastery`} className="inline-flex items-center gap-1.5 rounded-full bg-brand text-white text-sm font-semibold px-3 py-1">
-            <Icon name="target" size={14} /> 심화 학습
-          </Link>
-        )}
         {playableVerses.length > 0 && (
           <button
             type="button"
