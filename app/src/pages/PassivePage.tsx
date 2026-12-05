@@ -11,7 +11,6 @@ import LessonRange from '../components/LessonRange';
 import { useLessonRange } from '../hooks/useLessonRange';
 import { studyLines, studySourceLabel, studyTargetText } from '../lib/studyContent';
 import { useStudySource } from '../hooks/useStudySource';
-import StudySourceSelector from '../components/StudySourceSelector';
 import { isBasicMode } from '../lib/compatibility';
 import { useProgressStore } from '../stores/useProgressStore';
 
@@ -25,7 +24,7 @@ const btnBrand = 'inline-flex items-center gap-1.5 rounded-full bg-brand text-wh
 
 export default function PassivePage() {
   const basic = isBasicMode();
-  const { source, setSource } = useStudySource();
+  const { source } = useStudySource();
   const [params] = useSearchParams();
   const requestedId = params.get('id');
   const range = useLessonRange(requestedId, 'all');
@@ -172,7 +171,6 @@ export default function PassivePage() {
   return (
     <main className="p-4 pb-28 space-y-4">
       <h1 className="text-xl font-bold inline-flex items-center gap-2"><Icon name="headphones" size={22} className="text-brand" /> 편하게 듣기</h1>
-      <StudySourceSelector value={source} onChange={(value) => { resetPlayback(); setSource(value); }} />
       <p className="text-sm text-brand">재생 대상: {studyTargetText(source)}</p>
       <p className="text-sm text-slate-600">고른 과에서 선택한 대화를 들을 수 있어요. 화면을 켜 둔 상태에서 사용해 주세요.</p>
 

@@ -19,7 +19,6 @@ import { useHighlightStore } from '../stores/useHighlightStore';
 import { useShadowing, type ShadowingController } from '../hooks/useShadowing';
 import { usePlaybackFollow } from '../hooks/usePlaybackFollow';
 import { useStudySource } from '../hooks/useStudySource';
-import StudySourceSelector from '../components/StudySourceSelector';
 
 const STAGES = ['듣고 이해', '보고 떠올리기', '따라 말하기'] as const;
 type Face = 'ko' | 'zh';
@@ -55,11 +54,11 @@ function usePlayAll(lines: StudyLine[]) {
 /** 심화 학습은 대화와 패턴을 함께 다룬다. */
 export default function MasteryPage() {
   const { id = '' } = useParams();
-  const { source, setSource } = useStudySource();
-  return <MasteryContent key={`${id}:${source}`} id={id} source={source} onSourceChange={setSource} />;
+  const { source } = useStudySource();
+  return <MasteryContent key={`${id}:${source}`} id={id} source={source} />;
 }
 
-function MasteryContent({ id, source, onSourceChange }: { id: string; source: MasterySource; onSourceChange: (source: MasterySource) => void }) {
+function MasteryContent({ id, source }: { id: string; source: MasterySource }) {
   const [lesson, setLesson] = useState<Lesson | null | undefined>(undefined);
   const [stage, setStage] = useState(0);
   const kKey = pendingKey(id, source, 'ko');
@@ -123,12 +122,6 @@ function MasteryContent({ id, source, onSourceChange }: { id: string; source: Ma
         <h1 className="text-xl font-bold">심화 학습</h1>
         {finished && <span className="text-xs rounded-full bg-green-100 text-green-800 px-2 py-0.5">{sourceLabel} 완료 · {finished.score}점{finished.score >= 80 ? ' · 마스터' : ''}</span>}
       </div>
-
-      <StudySourceSelector value={source} lesson={lesson} onChange={(next) => {
-        if (next === source) return;
-        all.stop(); shadow.stopPlayback(); shadow.stopRecording();
-        onSourceChange(next);
-      }} />
 
       <p className="text-xs text-slate-500">{studyTargetText(source, lines.length)} · 3단계(듣고 이해 → 보고 떠올리기(한글/간체) → 따라 말하기)로 진행해요.</p>
       {!lines.length && <p role="status" className="text-sm text-slate-500">등록된 {sourceLabel} 내용이 없어요. 다른 학습 내용을 선택해 주세요.</p>}

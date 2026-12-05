@@ -10,10 +10,9 @@ import { useHighlightStore } from '../stores/useHighlightStore';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import { useOfflineStore } from '../stores/useOfflineStore';
 import Icon from '../components/Icon';
-import type { Lesson, StudySource, Verse } from '../types/lesson';
+import type { Lesson, Verse } from '../types/lesson';
 import { studyLines, studyTargetText } from '../lib/studyContent';
 import { useStudySource } from '../hooks/useStudySource';
-import StudySourceSelector from '../components/StudySourceSelector';
 import HanText from '../components/HanText';
 import { alignChars } from '../lib/pinyin';
 
@@ -32,7 +31,7 @@ const mmss = (s: number) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${St
 
 export default function DailyPage() {
   const [params] = useSearchParams();
-  const { source, setSource } = useStudySource();
+  const { source } = useStudySource();
   const speed = Math.max(1, Number(params.get('speed')) || 1);
   const { meta: loadedMeta } = useLessonMeta();
   const meta = loadedMeta ?? [];
@@ -133,12 +132,6 @@ export default function DailyPage() {
     prog.setLast(lesson.id);
     cursor.current = 0; setStep(0); setLeft(STEPS[0].sec); setVIdx(0); setState('running');
   };
-  const changeSource = (next: StudySource) => {
-    stopSpeak();
-    cursor.current = 0;
-    setState('idle'); setStep(0); setLeft(STEPS[0].sec); setVIdx(0);
-    setSource(next);
-  };
   const skip = () => setLeft(0);
   const total = STEPS.reduce((a, s) => a + s.sec, 0);
   const remaining = STEPS.slice(step + 1).reduce((a, s) => a + s.sec, 0) + Math.max(0, left);
@@ -154,8 +147,7 @@ export default function DailyPage() {
         <h1 className="text-xl font-bold inline-flex items-center gap-2"><Icon name="timer" size={22} className="text-brand" /> 10분 데일리</h1>
         {state !== 'idle' && state !== 'done' && <span className="font-mono text-lg" aria-label="남은 시간">{mmss(remaining)}</span>}
       </div>
-      <StudySourceSelector value={source} lesson={lesson} onChange={changeSource} />
-      <p className="text-xs text-slate-500">{studyTargetText(source, lines.length)}{state === 'running' || state === 'paused' ? ' · 대상을 바꾸면 처음부터 시작해요.' : ''}</p>
+      <p className="text-xs text-slate-500">{studyTargetText(source, lines.length)}</p>
       {lesson && !lines.length && <p role="status" className="text-sm text-slate-500">선택한 대상의 문장이 없어요. 다른 대상을 선택해 주세요.</p>}
 
       {state === 'idle' && (
