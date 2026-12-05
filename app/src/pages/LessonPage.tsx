@@ -43,7 +43,6 @@ export default function LessonPage() {
   const [tab, setTab] = useState<Tab>(focusTab);
   const [loadedGroups, setLoadedGroups] = useState<{ id: string; groups: VocabularyGroup[] } | null>(null);
   const settings = useSettingsStore();
-  const simple = settings.simpleMode;
   const { showZh, showPinyin, showKo, toggle } = settings;
   const setLast = useProgressStore((state) => state.setLast);
   const loaded = loadedGroups?.id === id;
@@ -218,7 +217,7 @@ export default function LessonPage() {
             disabled={!playableVerses.length}
             aria-pressed={learning}
             onClick={() => { if (learning) stopAll(); else void play('learning'); }}
-            className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border-2 border-brand bg-white px-4 text-sm font-semibold text-brand disabled:opacity-40 disabled:cursor-not-allowed ${simple ? 'hidden' : ''}`}
+            className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border-2 border-brand bg-white px-4 text-sm font-semibold text-brand disabled:opacity-40 disabled:cursor-not-allowed`}
           >
             <Icon name={learning ? 'stop' : 'repeat'} size={14} /> {learning ? '학습 듣기 멈추기' : `${tabLabel} ${passCount}회 학습 듣기`}
           </button>
@@ -332,13 +331,13 @@ export default function LessonPage() {
 
       <nav className="flex items-center justify-between gap-3 pt-4 border-t border-slate-200">
         {prev ? (
-          <Link to={`/lesson/${prev.id}`} className={`rounded-full border border-slate-200 px-4 py-2 text-sm ${simple ? 'min-h-12 inline-flex items-center px-6 text-base' : ''}`}>
+          <Link to={`/lesson/${prev.id}`} className={`rounded-full border border-slate-200 px-4 py-2 text-sm`}>
             ← 이전
           </Link>
         ) : <span />}
-        <Link to="/path" className={`text-sm text-slate-500 underline ${simple ? 'text-base' : ''}`}>목차</Link>
+        <Link to="/path" className={`text-sm text-slate-500 underline`}>목차</Link>
         {next ? (
-          <Link to={`/lesson/${next.id}`} className={`rounded-full bg-brand text-white px-4 py-2 text-sm font-semibold ${simple ? 'min-h-12 inline-flex items-center px-6 text-base' : ''}`}>
+          <Link to={`/lesson/${next.id}`} className={`rounded-full bg-brand text-white px-4 py-2 text-sm font-semibold`}>
             다음 →
           </Link>
         ) : <span />}

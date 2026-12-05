@@ -21,8 +21,6 @@ type S = {
   wifiOnlyDownloads: boolean;
   /** 편하게 듣기 재생 중 터치를 막아 화면 이동을 방지한다. */
   passiveLock: boolean;
-  /** 간단 모드: 어르신용으로 꼭 필요한 기능만 보여 준다. */
-  simpleMode: boolean;
   blueLight: BlueLight;
   ttsRate: number;
   voiceMode: 'device' | 'recorded';
@@ -68,7 +66,6 @@ type S = {
   setTtsVolume: (v: number) => void;
   setWifiOnlyDownloads: (v: boolean) => void;
   setPassiveLock: (v: boolean) => void;
-  setSimpleMode: (v: boolean) => void;
   setBlueLight: (b: BlueLight) => void;
   setTtsRate: (r: number) => void;
   resetSettings: () => void;
@@ -85,7 +82,6 @@ export const useSettingsStore = create<S>()(
       ttsVolume: 1,
       wifiOnlyDownloads: false,
       passiveLock: false,
-      simpleMode: true,
       blueLight: 0,
       ttsRate: 1,
       voiceMode: 'device',
@@ -122,7 +118,6 @@ export const useSettingsStore = create<S>()(
       setTtsVolume: (ttsVolume) => set({ ttsVolume }),
       setWifiOnlyDownloads: (wifiOnlyDownloads) => set({ wifiOnlyDownloads }),
       setPassiveLock: (passiveLock) => set({ passiveLock }),
-      setSimpleMode: (simpleMode) => set({ simpleMode }),
       setBlueLight: (blueLight) => set({ blueLight }),
       setTtsRate: (ttsRate) => set({ ttsRate }),
       resetSettings: () => set((state) => ({
@@ -134,7 +129,6 @@ export const useSettingsStore = create<S>()(
         ttsVolume: 1,
         wifiOnlyDownloads: false,
         passiveLock: false,
-        simpleMode: true,
         blueLight: 0,
         ttsRate: 1,
         voiceMode: 'device',
