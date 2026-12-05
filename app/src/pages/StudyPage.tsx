@@ -5,7 +5,6 @@ import { recommendLesson } from '../lib/recommend';
 import { useProgressStore } from '../stores/useProgressStore';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import Icon from '../components/Icon';
-import StudySourceSelector from '../components/StudySourceSelector';
 import { Toggle } from '../components/ui';
 import { useStudySource } from '../hooks/useStudySource';
 import { parseLessonTab, studySourceLabel } from '../lib/studyContent';
@@ -17,7 +16,7 @@ const card = 'rounded-2xl border border-slate-200 bg-white shadow-sm flex items-
 /** 학습 메뉴: 10분 데일리 · 편하게 듣기 · 심화 학습 · 심화 학습 복습 */
 export default function StudyPage() {
   const basic = isBasicMode();
-  const { source, setSource } = useStudySource();
+  const { source } = useStudySource();
   const { meta: loadedMeta } = useLessonMeta();
   const meta = loadedMeta ?? [];
   const prog = useProgressStore();
@@ -36,9 +35,8 @@ export default function StudyPage() {
       {selLesson ? (
         <p className="text-sm text-slate-600">{selLesson.vol}권 {selLesson.no}과 · <span className="font-medium">{selLesson.titleZh}</span> <span className="text-slate-400">{selLesson.titleKo}</span></p>
       ) : (
-        <p className="text-sm text-slate-600">{basic ? '학습 대상을 고른 뒤 교재나 편하게 듣기를 여세요.' : '학습 대상을 고르고 원하는 학습을 시작하세요.'}</p>
+        <p className="text-sm text-slate-600">{basic ? '교재나 편하게 듣기를 여세요.' : '원하는 학습을 시작하세요.'}</p>
       )}
-      <StudySourceSelector value={source} onChange={setSource} />
 
       {basic ? (
         <Link to={sel ? `/lesson/${sel}?tab=${parseLessonTab(source)}` : '/path'} className={card}>
