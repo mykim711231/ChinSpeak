@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { onPlaybackExit, playbackDelay } from '../lib/playbackLifecycle';
 import { Link, useSearchParams } from 'react-router-dom';
-import { loadLesson, loadMeta } from '../lib/contentLoader';
+import { loadLesson } from '../lib/contentLoader';
+import { useLessonMeta } from '../hooks/useLessonMeta';
 import { recommendLesson } from '../lib/recommend';
 import { speakAsync, speakDialogueB, speakKoIfOn, stopSpeak } from '../lib/tts';
 import { calcStreak, useProgressStore } from '../stores/useProgressStore';
@@ -9,7 +10,7 @@ import { useHighlightStore } from '../stores/useHighlightStore';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import { useOfflineStore } from '../stores/useOfflineStore';
 import Icon from '../components/Icon';
-import type { Lesson, LessonMeta, StudySource, Verse } from '../types/lesson';
+import type { Lesson, StudySource, Verse } from '../types/lesson';
 import { studyLines, studyTargetText } from '../lib/studyContent';
 import { useStudySource } from '../hooks/useStudySource';
 import StudySourceSelector from '../components/StudySourceSelector';
@@ -30,11 +31,11 @@ const btnBrand = 'inline-flex items-center gap-1.5 rounded-full bg-brand text-wh
 const mmss = (s: number) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Math.max(0, Math.ceil(s)) % 60).padStart(2, '0')}`;
 
 export default function DailyPage() {
-  const [params, setParams] = useSearchParams();
+  const [params] = useSearchParams();
   const { source, setSource } = useStudySource();
   const speed = Math.max(1, Number(params.get('speed')) || 1);
-  const [meta, setMeta] = useState<LessonMeta[]>([]);
-  const [id, setId] = useState<string | null>(params.get('id'));
+  const { meta: loadedMeta } = useLessonMeta();
+  const meta = loadedMeta ?? [];
   const [lesson, setLesson] = useState<Lesson | null>(null);
   const [state, setState] = useState<'idle' | 'running' | 'paused' | 'done'>('idle');
   const [step, setStep] = useState(0);
@@ -49,9 +50,8 @@ export default function DailyPage() {
   stepRef.current = step;
   const lines = useMemo(() => lesson ? studyLines(lesson, source) : [], [lesson, source]);
 
-  useEffect(() => { void loadMeta().then(setMeta); }, []);
   const rec = useMemo(() => recommendLesson(meta, prog, level), [meta, prog.last, prog.mastered, prog.dailyDone, level]); // eslint-disable-line react-hooks/exhaustive-deps
-  const curId = id ?? rec?.id ?? null;
+  const curId = params.get('id') ?? rec?.id ?? null;
   useEffect(() => {
     let active = true;
     setLesson(null);
@@ -130,7 +130,7 @@ export default function DailyPage() {
   };
   const start = () => {
     if (!lesson || !lines.length) return;
-    setId(lesson.id); prog.setLast(lesson.id);
+    prog.setLast(lesson.id);
     cursor.current = 0; setStep(0); setLeft(STEPS[0].sec); setVIdx(0); setState('running');
   };
   const changeSource = (next: StudySource) => {
@@ -161,23 +161,7 @@ export default function DailyPage() {
       {state === 'idle' && (
         <section className="space-y-3">
           <p className="text-sm text-slate-600">출퇴근·자투리 시간 10분, 소리에 매일 노출되는 습관을 만들어요. 6단계가 타이머로 자동 전환됩니다.</p>
-          <label className="block text-sm font-semibold">
-            오늘의 음원
-            <select
-              value={curId ?? ''} onChange={(e) => {
-                setId(e.target.value);
-                cursor.current = 0; setVIdx(0);
-                const query = new URLSearchParams(params); query.set('id', e.target.value); setParams(query, { replace: true });
-              }}
-              className="mt-1 block w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-normal"
-            >
-              {meta.map((m) => (
-                <option key={m.id} value={m.id}>
-                  Vol.{m.vol} · {m.no}과 · {m.titleZh} {m.titleKo}{m.id === rec?.id ? ' (추천)' : ''}
-                </option>
-              ))}
-            </select>
-          </label>
+          {lesson && <p className="text-sm text-slate-600">{lesson.vol}권 {lesson.no}과 · <span className="font-medium">{lesson.titleZh}</span> <span className="text-slate-400">{lesson.titleKo}</span></p>}
           <ol className="text-sm space-y-1 rounded-xl border border-slate-200 bg-white p-3">
             {STEPS.map((s, i) => (
               <li key={s.name} className="flex gap-2"><span className="w-12 flex-none text-slate-500">{s.sec / 60}분</span><span><b>{i + 1}. {s.name}</b> — {s.desc}</span></li>

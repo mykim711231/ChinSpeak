@@ -1,14 +1,12 @@
-import { useEffect, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
-import { loadMeta } from '../lib/contentLoader';
+import { useSearchParams } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+import { useLessonMeta } from '../hooks/useLessonMeta';
 import { recommendLesson } from '../lib/recommend';
-import { isUnlocked, useProgressStore } from '../stores/useProgressStore';
+import { useProgressStore } from '../stores/useProgressStore';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import Icon from '../components/Icon';
 import StudySourceSelector from '../components/StudySourceSelector';
-import LessonSelect from '../components/LessonSelect';
 import { Toggle } from '../components/ui';
-import type { LessonMeta } from '../types/lesson';
 import { useStudySource } from '../hooks/useStudySource';
 import { parseLessonTab, studySourceLabel } from '../lib/studyContent';
 import { isBasicMode } from '../lib/compatibility';
@@ -20,23 +18,26 @@ const card = 'rounded-2xl border border-slate-200 bg-white shadow-sm flex items-
 export default function StudyPage() {
   const basic = isBasicMode();
   const { source, setSource } = useStudySource();
-  const [meta, setMeta] = useState<LessonMeta[]>([]);
+  const { meta: loadedMeta } = useLessonMeta();
+  const meta = loadedMeta ?? [];
   const prog = useProgressStore();
   const reviewCards = useReviewStore((s) => s.cards);
   const dueCount = dueCards(reviewCards).length;
   const level = useSettingsStore((s) => s.level);
   const { koVoice, setKoVoice } = useSettingsStore();
-  useEffect(() => { void loadMeta().then(setMeta); }, []);
   const rec = recommendLesson(meta, prog, level);
   const [params] = useSearchParams();
-  const [pick, setPick] = useState<string | null>(params.get('id'));
-  const sel = pick ?? rec?.id ?? null;
+  const sel = params.get('id') ?? rec?.id ?? null;
+  const selLesson = meta.find((m) => m.id === sel);
 
   return (
     <main className="p-4 pb-28 space-y-3">
       <h1 className="text-xl font-bold">학습</h1>
-      <p className="text-sm text-slate-600">{basic ? '과와 학습 대상을 고른 뒤 교재나 편하게 듣기를 여세요.' : '과와 학습 대상을 고르고 원하는 학습을 시작하세요.'}</p>
-      <LessonSelect label="학습할 과" metas={meta} value={sel} onChange={setPick} recId={rec?.id} isDone={basic ? undefined : (id) => isUnlocked(prog, id)} />
+      {selLesson ? (
+        <p className="text-sm text-slate-600">{selLesson.vol}권 {selLesson.no}과 · <span className="font-medium">{selLesson.titleZh}</span> <span className="text-slate-400">{selLesson.titleKo}</span></p>
+      ) : (
+        <p className="text-sm text-slate-600">{basic ? '학습 대상을 고른 뒤 교재나 편하게 듣기를 여세요.' : '학습 대상을 고르고 원하는 학습을 시작하세요.'}</p>
+      )}
       <StudySourceSelector value={source} onChange={setSource} />
 
       {basic ? (

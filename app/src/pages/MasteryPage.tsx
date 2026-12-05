@@ -1,15 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { onPlaybackExit } from '../lib/playbackLifecycle';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { loadLesson, loadMeta } from '../lib/contentLoader';
+import { loadLesson } from '../lib/contentLoader';
 import { speakAsync, speakDialogueB, stopSpeak } from '../lib/tts';
-import { recommendLesson } from "../lib/recommend";
-import { getMasteryResult, isUnlocked, useProgressStore } from '../stores/useProgressStore';
+import { getMasteryResult, useProgressStore } from '../stores/useProgressStore';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import { useOfflineStore } from '../stores/useOfflineStore';
 import Icon from '../components/Icon';
-import LessonSelect from '../components/LessonSelect';
-import type { Lesson, LessonMeta, MasterySource, Verse } from '../types/lesson';
+import type { Lesson, MasterySource, Verse } from '../types/lesson';
 import { studyLines, studySourceLabel, studyTargetText, type StudyLine } from '../lib/studyContent';
 import HanText from '../components/HanText';
 import { alignChars } from '../lib/pinyin';
@@ -86,14 +84,11 @@ function MasteryContent({ id, source, onSourceChange }: { id: string; source: Ma
   const [deckKey, setDeckKey] = useState({ ko: 0, zh: 0 });
   const prog = useProgressStore();
   const { markMastered, setLast } = prog;
-  const level = useSettingsStore((s) => s.level);
   const lines = useMemo(() => lesson ? studyLines(lesson, source) : [], [lesson, source]);
   const all = usePlayAll(lines);
   const shadow = useShadowing(lines, all.stop);
   const follow = usePlaybackFollow(stage === 2 ? all.playing : -1, `${lesson?.id ?? ''}:${source}:${stage}`);
   const nav = useNavigate();
-  const [metas, setMetas] = useState<LessonMeta[]>([]);
-  useEffect(() => { void loadMeta().then(setMetas); }, []);
 
   useEffect(() => {
     let active = true;
@@ -128,8 +123,6 @@ function MasteryContent({ id, source, onSourceChange }: { id: string; source: Ma
         <h1 className="text-xl font-bold">심화 학습</h1>
         {finished && <span className="text-xs rounded-full bg-green-100 text-green-800 px-2 py-0.5">{sourceLabel} 완료 · {finished.score}점{finished.score >= 80 ? ' · 마스터' : ''}</span>}
       </div>
-
-      <LessonSelect label="과 선택" metas={metas} value={lesson.id} recId={recommendLesson(metas, prog, level)?.id} isDone={(id) => isUnlocked(prog, id)} onChange={(v) => { all.stop(); nav(`/lesson/${v}/mastery?source=${source}`); }} />
 
       <StudySourceSelector value={source} lesson={lesson} onChange={(next) => {
         if (next === source) return;

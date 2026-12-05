@@ -24,6 +24,9 @@ type P = {
   setLast: (id: string) => void;
   markMastered: (id: string, score: number, source?: MasterySource) => void;
   markDaily: (id: string, source?: MasterySource) => void;
+  /** 편하게 듣기에서 마지막으로 재생한 과(백업 대상 아님). */
+  passiveLast: string | null;
+  setPassiveLast: (id: string) => void;
 };
 
 export const isUnlocked = (s: Pick<P, 'mastered' | 'dailyDone'>, id: string) => !!(s.mastered[id] || s.dailyDone[id]);
@@ -52,6 +55,8 @@ export const useProgressStore = create<P>()(persist((set) => ({
   dailyDone: {},
   dailyBySource: {},
   days: {},
+  passiveLast: null,
+  setPassiveLast: (passiveLast) => set({ passiveLast }),
   markDone: (id) => set((s) => ({ done: { ...s.done, [id]: true } })),
   markUndone: (id) => set((s) => {
     const done = { ...s.done };

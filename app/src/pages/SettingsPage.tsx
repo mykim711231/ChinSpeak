@@ -21,6 +21,7 @@ import { openInChromeUrl } from '../lib/inapp';
 import { isIOS } from '../lib/inapp';
 import { cleanVoices, findVoice, voiceLabel, watchVoices } from '../lib/voiceList';
 import VoiceSetupCard from '../components/VoiceSetupCard';
+import { feedbackUrl } from '../lib/feedback';
 
 const pill = 'inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white text-sm font-semibold px-3 py-2';
 
@@ -37,7 +38,7 @@ function VolDownload({ vol }: { vol: number }) {
     void volUrls(vol).then(async (u) => { if (!alive) return; setUrls(u); setHave(await cachedCount(u)); }).catch(() => undefined);
     return () => { alive = false; cancel.current.abort(); };
   }, [vol]);
-  useEffect(() => { if (autoPhase !== 'downloading') void refresh(); }, [autoPhase]);
+  useEffect(() => { if (autoPhase !== 'downloading') void refresh(); }, [autoPhase]); // eslint-disable-line react-hooks/exhaustive-deps
   const total = urls.length;
   const full = total > 0 && have >= total;
   const run = async () => {
@@ -84,6 +85,7 @@ export default function SettingsPage() {
   const savedKoMissing = !!s.koreanVoiceUri && !savedKoVoice;
   const refreshVoices = () => setDeviceVoices(window.speechSynthesis.getVoices());
   const externalUrl = openInChromeUrl(window.location.href);
+  const fbUrl = feedbackUrl();
   useEffect(() => {
     if (!ttsSupported()) return;
     const update = () => setDeviceVoices(window.speechSynthesis.getVoices());
@@ -116,18 +118,18 @@ export default function SettingsPage() {
     if (zhB && s.voiceUriB && zhB.voiceURI !== s.voiceUriB) s.setVoiceUriB(zhB.voiceURI);
     const ko = findVoice(cleanVoices(deviceVoices, 'ko-KR'), s.koreanVoiceUri);
     if (ko && s.koreanVoiceUri && ko.voiceURI !== s.koreanVoiceUri) s.setKoreanVoiceUri(ko.voiceURI);
-  }, [deviceVoices, s.ttsVoiceUri, s.voiceUriB, s.koreanVoiceUri]);
+  }, [deviceVoices, s.ttsVoiceUri, s.voiceUriB, s.koreanVoiceUri]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const showToast = (t: string) => {
     setToast(t);
     if (timer.current) window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => setToast(null), 3000);
   };
-  const refresh = () => void getStorageInfo().then(setStorage);
+  const refreshStorage = () => void getStorageInfo().then(setStorage);
   useEffect(() => {
     let debounce = 0;
-    const onChanged = () => { window.clearTimeout(debounce); debounce = window.setTimeout(refresh, 600); };
-    refresh();
+    const onChanged = () => { window.clearTimeout(debounce); debounce = window.setTimeout(refreshStorage, 600); };
+    refreshStorage();
     window.addEventListener('speak-audio-changed', onChanged);
     return () => {
       window.clearTimeout(debounce);
@@ -166,7 +168,7 @@ export default function SettingsPage() {
     await cancelAudioDownloads();
     const n = await clearContentCaches();
     setMsg({ text: `다운로드 음원 캐시 ${n}개를 삭제했습니다. 교재·단어장과 학습 기록은 유지됩니다.` });
-    refresh();
+    refreshStorage();
   };
 
   const onClearAll = async () => {
@@ -183,108 +185,15 @@ export default function SettingsPage() {
     <main className="p-4 space-y-2">
       <h1 className="text-xl font-bold">설정</h1>
 
+      {/* 1. 소리 */}
       <section>
-        <SectionHeader title="화면" />
+        <SectionHeader title="소리" subtitle={s.voiceMode === 'device' ? '선택한 중국어 기기 음성으로 읽어 줘요.' : '녹음된 mp3를 우선 재생해요.'} />
         <Card className="divide-y divide-slate-200">
-          <Row label="화면 테마" stack description="라이트·세피아·다크·시스템 중에서 고릅니다.">
-            <Segmented<string>
-              value={s.theme}
-              options={THEMES.map((value) => ({ v: value, l: value === 'light' ? '라이트' : value === 'sepia' ? '세피아' : value === 'dark' ? '다크' : '시스템' }))}
-              onChange={(value) => s.setTheme(value as typeof s.theme)}
-            />
-          </Row>
-          <Row label="청색광 차단" description="화면 전체에 따뜻한 색을 덧입혀 파란빛을 줄여요. 단계가 높을수록 더 따뜻해져요." stack>
-            <Segmented<string>
-              value={String(s.blueLight)}
-              options={[{ v: '0', l: '끄기' }, { v: '1', l: '약하게' }, { v: '2', l: '보통' }, { v: '3', l: '강하게' }]}
-              onChange={(v) => { s.setBlueLight(Number(v) as BlueLight); showToast(v === '0' ? '청색광 차단을 껐어요.' : '청색광 차단을 켰어요.'); }}
-            />
-          </Row>
-          <Row label="글자 크기" description="화면 전체의 글자 크기예요." stack>
-            <Segmented<FontSize>
-              value={s.fontSize}
-              options={[{ v: 'md', l: '보통' }, { v: 'lg', l: '크게' }, { v: 'xl', l: '아주 크게' }]}
-              onChange={(v) => { s.setFontSize(v); showToast(v === 'md' ? '글자 크기를 보통으로 맞췄어요.' : v === 'lg' ? '글자를 크게 키웠어요.' : '글자를 아주 크게 키웠어요.'); }}
-            />
-          </Row>
-          <Row label="한자 표시" description="중국어 문장(中文)을 보여줍니다.">
-            <Toggle label="한자 표시" on={s.showZh} onClick={() => { s.toggle('showZh'); showToast(s.showZh ? '한자를 숨겼어요.' : '한자를 다시 표시해요.'); }} />
-          </Row>
-          <Row label="병음 표시" description="한자 발음(pīnyīn)을 보여줍니다.">
-            <Toggle label="병음 표시" on={s.showPinyin} onClick={() => { s.toggle('showPinyin'); showToast(s.showPinyin ? '병음을 숨겼어요.' : '병음을 다시 표시해요.'); }} />
-          </Row>
-          <Row label="한글 표시" description="한국어 뜻을 함께 보여줍니다.">
-            <Toggle label="한글 표시" on={s.showKo} onClick={() => { s.toggle('showKo'); showToast(s.showKo ? '한글 뜻을 숨겼어요.' : '한글 뜻을 다시 표시해요.'); }} />
-          </Row>
-        </Card>
-      </section>
-
-      <section>
-        <SectionHeader title="학습" subtitle="홈 진도의 기준 레벨과 카드 학습 동작을 설정해요." />
-        <Card className="divide-y divide-slate-200">
-          <Row label="내 레벨" stack>
-            <Segmented<string>
-              grid
-              value={String(s.level)}
-              options={[1, 2, 3, 4].map((l) => ({ v: String(l), l: LEVEL_NAMES[l] }))}
-              onChange={(v) => { s.setLevel(Number(v) as 1 | 2 | 3 | 4); showToast('내 레벨을 바꿨어요.'); }}
-            />
-          </Row>
-          <Row label="자동 음성 재생" description="카드가 바뀌면 자동으로 중국어 음성이 한 번 재생돼요.">
-            <Toggle label="자동 음성 재생" on={s.flashcardAutoPlay} onClick={() => s.setFlashcardAutoPlay(!s.flashcardAutoPlay)} />
-          </Row>
-        </Card>
-      </section>
-
-      <section>
-        <SectionHeader title="음성 재생 방식" subtitle="기기 음성 모드에서 브라우저가 제공하는 기기·온라인 음성을 선택할 수 있어요. 녹음 음성 모드는 MP3를 우선 재생해요." />
-        <Card>
           <Row label="재생 방식" description="기기 음성을 오프라인에서 쓰려면 스마트폰에 중국어 음성팩이 설치되어 있어야 해요." stack>
             <Segmented<'device' | 'recorded'> value={s.voiceMode}
               options={[{ v: 'device', l: '기기 음성' }, { v: 'recorded', l: '녹음 음성' }]}
               onChange={(mode) => { stopSpeak(); s.setVoiceMode(mode); showToast(mode === 'device' ? '기기 음성으로 재생해요.' : '녹음 음성으로 재생해요.'); }} />
           </Row>
-          {s.voiceMode === 'recorded' ? (
-            <Row label="화자 분리" description="녹음 음성은 A 대사를 A 음원, B 대사를 B 음원으로 재생해요. A Xiaoxiao(여성) / B Yunxi(남성)." stack>
-              <span className="text-sm text-slate-500">A Xiaoxiao(여성) / B Yunxi(남성)</span>
-            </Row>
-          ) : voices.length > 1 ? (
-            <Row label="화자 분리" description="B 대사를 A와 다른 목소리로 재생해요. 단일 음성을 고르면 B도 A 음성으로 재생해요." stack>
-              <Segmented<'split' | 'single'>
-                value={s.deviceAB ? 'split' : 'single'}
-                options={[{ v: 'split', l: '화자 분리(권장)' }, { v: 'single', l: '단일 음성' }]}
-                onChange={(v) => { stopSpeak(); s.setDeviceAB(v === 'split'); showToast(v === 'split' ? 'B 대사도 다른 음성으로 재생해요.' : 'B 대사도 A와 같은 음성으로 재생해요.'); }}
-              />
-            </Row>
-          ) : (
-            <Row label="화자 분리" description="이 기기에서는 중국어 기기 음성이 1개뿐이라 B도 A와 같은 음성으로 재생해요.">
-              <span className="text-sm text-slate-500">A 음성으로 재생</span>
-            </Row>
-          )}
-        </Card>
-      </section>
-
-      <section>
-        <SectionHeader title="녹음 음원·오프라인 저장" subtitle="녹음 음성을 쓸 때 음원을 저장해 두면 오프라인에서도 들어요." />
-        <Card className="divide-y divide-slate-200 mb-3">
-          <div className="p-4"><OfflineStatus /></div>
-          {s.voiceMode === 'recorded' ? <Row label="녹음 음원 자동 저장" description="녹음 음성을 사용할 때 전체 녹음 음원을 받아 두고, 중단되면 이어받아요. Wi-Fi 사용을 권장해요.">
-            <Toggle label="녹음 음원 자동 저장" on={s.autoDownload} onClick={() => s.setAutoDownload(!s.autoDownload)} />
-          </Row> : <Row label="녹음 음원 자동 저장" description="기기 음성 사용 중에는 받지 않아요. 녹음 음성을 선택하면 자동 저장을 설정할 수 있어요."><span className="text-sm text-slate-500">사용 안 함</span></Row>}
-          <Row label="Wi-Fi에서만 음원 받기" description="모바일 데이터 사용을 줄이고 Wi-Fi에서만 오프라인 음원을 받아요.">
-            <Toggle label="Wi-Fi에서만 음원 받기" on={s.wifiOnlyDownloads} onClick={() => s.setWifiOnlyDownloads(!s.wifiOnlyDownloads)} />
-          </Row>
-
-        </Card>
-        <SectionHeader title="권별 녹음 음원" subtitle="녹음 음성이 필요하면 받기를 눌러 원하는 권만 직접 저장할 수 있어요." />
-        <Card className="divide-y divide-slate-200">
-          {[1, 2, 3, 4, 5, 6, 7, 8].map((v) => <VolDownload key={v} vol={v} />)}
-        </Card>
-      </section>
-
-      <section>
-        <SectionHeader title="음성 (TTS)" subtitle={s.voiceMode === 'device' ? '선택한 중국어 기기 음성으로 읽어 줘요.' : '녹음된 mp3를 우선 재생해요.'} />
-        <Card className="divide-y divide-slate-200">
           <Row label={`속도: ${s.ttsRate.toFixed(2)}×`} description="처음 배울 때는 0.80× 정도를 권해요.">
             <input
               type="range" {...VOICE_RATE_RANGE} value={s.ttsRate} className="h-6 w-36 max-w-full accent-brand" aria-label="음성 속도"
@@ -310,6 +219,23 @@ export default function SettingsPage() {
             </select>
           </Row>
           {s.voiceMode === 'recorded' ? (
+            <Row label="화자 분리" description="녹음 음성은 A 대사를 A 음원, B 대사를 B 음원으로 재생해요. A Xiaoxiao(여성) / B Yunxi(남성)." stack>
+              <span className="text-sm text-slate-500">A Xiaoxiao(여성) / B Yunxi(남성)</span>
+            </Row>
+          ) : voices.length > 1 ? (
+            <Row label="화자 분리" description="B 대사를 A와 다른 목소리로 재생해요. 단일 음성을 고르면 B도 A 음성으로 재생해요." stack>
+              <Segmented<'split' | 'single'>
+                value={s.deviceAB ? 'split' : 'single'}
+                options={[{ v: 'split', l: '화자 분리(권장)' }, { v: 'single', l: '단일 음성' }]}
+                onChange={(v) => { stopSpeak(); s.setDeviceAB(v === 'split'); showToast(v === 'split' ? 'B 대사도 다른 음성으로 재생해요.' : 'B 대사도 A와 같은 음성으로 재생해요.'); }}
+              />
+            </Row>
+          ) : (
+            <Row label="화자 분리" description="이 기기에서는 중국어 기기 음성이 1개뿐이라 B도 A와 같은 음성으로 재생해요.">
+              <span className="text-sm text-slate-500">A 음성으로 재생</span>
+            </Row>
+          )}
+          {s.voiceMode === 'recorded' ? (
             <Row label="대화 B 화자 음성" description="녹음 음성은 B 대사를 준비된 B 음원으로 재생해요.">
               <span className="text-sm text-slate-500">B 음원</span>
             </Row>
@@ -332,12 +258,15 @@ export default function SettingsPage() {
               <span className="text-sm text-slate-500">A 음성으로 재생</span>
             </Row>
           ))}
+          <Row label="자동 음성 재생(플래시카드)" description="카드가 바뀌면 자동으로 중국어 음성이 한 번 재생돼요.">
+            <Toggle label="자동 음성 재생" on={s.flashcardAutoPlay} onClick={() => s.setFlashcardAutoPlay(!s.flashcardAutoPlay)} />
+          </Row>
         </Card>
         <div className="mt-2"><VoiceSetupCard voices={voices} locale="zh-CN" languageLabel="중국어" externalUrl={externalUrl} onRefresh={refreshVoices} /></div>
+        <div className="mt-2"><VoiceHelp externalUrl={externalUrl} /></div>
       </section>
 
-      <VoiceHelp externalUrl={externalUrl} />
-
+      {/* 2. 한국어 뜻 읽기 */}
       <section>
         <SectionHeader title="한국어 뜻 읽기" />
         <Card className="divide-y divide-slate-200">
@@ -370,25 +299,84 @@ export default function SettingsPage() {
         <div className="mt-2"><VoiceSetupCard voices={koreanVoices} locale="ko-KR" languageLabel="한국어" externalUrl={externalUrl} onRefresh={refreshVoices} /></div>
       </section>
 
+      {/* 3. 화면 */}
       <section>
-        <SectionHeader title="앱 관리" subtitle="업데이트·백업·저장 공간을 한곳에서 관리해요." />
-        <h3 className="mb-1 mt-4 text-sm font-semibold text-slate-700">앱 업데이트</h3>
-        <Card className="p-4 space-y-3">
-          <AppUpdate />
-          <div className="border-t border-slate-200 pt-3 text-sm space-y-2">
-            <p className="font-semibold">현재 사용 모드: {basic ? '기본 학습' : '전체 기능'}</p>
-            <p>구형 Android·Chrome에서는 교재·듣기 위주의 기본 학습 모드로 실행해요. 전체 기능은 지원 중인 Android와 최신 Chrome에서 이용하세요. 기본 모드도 같은 최신 ChinSpeak로 업데이트돼요.</p>
-            <a className="inline-block rounded-full border border-brand px-3 py-2 font-semibold text-brand" href={`${import.meta.env.BASE_URL}browser.html#/`}>브라우저 호환 모드 열기</a>
-            <a className="ml-2 inline-block rounded-full border border-brand px-3 py-2 font-semibold text-brand" href={openInChromeUrl(`${window.location.origin}${import.meta.env.BASE_URL}`)}>Chrome에서 열고 다시 설치</a>
-            {window.location.pathname.endsWith('/browser.html') && <a className="ml-2 inline-block text-brand underline" href={`${import.meta.env.BASE_URL}#/`}>일반 주소로 열기</a>}
-            <p className="text-xs text-slate-500">호환 화면을 Chrome에서 연 뒤 ⋮ → 홈 화면에 추가 → 바로가기 만들기로 추가하세요. 앱 설치 대신 Chrome으로 여는 바로가기를 사용해요. 같은 Chrome의 학습 기록과 저장 자료를 사용해요.</p>
-          </div>
+        <SectionHeader title="화면" />
+        <Card className="divide-y divide-slate-200">
+          <Row label="화면 테마" stack description="라이트·세피아·다크·시스템 중에서 고릅니다.">
+            <Segmented<string>
+              value={s.theme}
+              options={THEMES.map((value) => ({ v: value, l: value === 'light' ? '라이트' : value === 'sepia' ? '세피아' : value === 'dark' ? '다크' : '시스템' }))}
+              onChange={(value) => s.setTheme(value as typeof s.theme)}
+            />
+          </Row>
+          <Row label="청색광 차단" description="화면 전체에 따뜻한 색을 덧입혀 파란빛을 줄여요. 단계가 높을수록 더 따뜻해져요." stack>
+            <Segmented<string>
+              value={String(s.blueLight)}
+              options={[{ v: '0', l: '끄기' }, { v: '1', l: '약하게' }, { v: '2', l: '보통' }, { v: '3', l: '강하게' }]}
+              onChange={(v) => { s.setBlueLight(Number(v) as BlueLight); showToast(v === '0' ? '청색광 차단을 껐어요.' : '청색광 차단을 켰어요.'); }}
+            />
+          </Row>
+          <Row label="글자 크기" description="화면 전체의 글자 크기예요." stack>
+            <Segmented<FontSize>
+              value={s.fontSize}
+              options={[{ v: 'md', l: '보통' }, { v: 'lg', l: '크게' }, { v: 'xl', l: '아주 크게' }]}
+              onChange={(v) => { s.setFontSize(v); showToast(v === 'md' ? '글자 크기를 보통으로 맞췄어요.' : v === 'lg' ? '글자를 크게 키웠어요.' : '글자를 아주 크게 키웠어요.'); }}
+            />
+          </Row>
+          <Row label="내 레벨" stack>
+            <Segmented<string>
+              grid
+              value={String(s.level)}
+              options={[1, 2, 3, 4].map((l) => ({ v: String(l), l: LEVEL_NAMES[l] }))}
+              onChange={(v) => { s.setLevel(Number(v) as 1 | 2 | 3 | 4); showToast('내 레벨을 바꿨어요.'); }}
+            />
+          </Row>
         </Card>
-        <h3 className="mb-1 mt-4 text-sm font-semibold text-slate-700">학습 진행상황 백업</h3>
+      </section>
+
+      {/* 4. 글자 표시 */}
+      <section>
+        <SectionHeader title="글자 표시" />
+        <Card className="divide-y divide-slate-200">
+          <Row label="한자 표시" description="중국어 문장(中文)을 보여줍니다.">
+            <Toggle label="한자 표시" on={s.showZh} onClick={() => { s.toggle('showZh'); showToast(s.showZh ? '한자를 숨겼어요.' : '한자를 다시 표시해요.'); }} />
+          </Row>
+          <Row label="병음 표시" description="한자 발음(pīnyīn)을 보여줍니다.">
+            <Toggle label="병음 표시" on={s.showPinyin} onClick={() => { s.toggle('showPinyin'); showToast(s.showPinyin ? '병음을 숨겼어요.' : '병음을 다시 표시해요.'); }} />
+          </Row>
+          <Row label="한글 표시" description="한국어 뜻을 함께 보여줍니다.">
+            <Toggle label="한글 표시" on={s.showKo} onClick={() => { s.toggle('showKo'); showToast(s.showKo ? '한글 뜻을 숨겼어요.' : '한글 뜻을 다시 표시해요.'); }} />
+          </Row>
+        </Card>
+      </section>
+
+      {/* 5. 인터넷 없이 듣기 */}
+      <section>
+        <SectionHeader title="인터넷 없이 듣기" subtitle="녹음 음성을 쓸 때 음원을 저장해 두면 오프라인에서도 들어요." />
+        <Card className="divide-y divide-slate-200 mb-3">
+          <div className="p-4"><OfflineStatus /></div>
+          {s.voiceMode === 'recorded' ? (
+            <Row label="녹음 음원 자동 저장" description="녹음 음성을 사용할 때 전체 녹음 음원을 받아 두고, 중단되면 이어받아요. Wi-Fi 사용을 권장해요.">
+              <Toggle label="녹음 음원 자동 저장" on={s.autoDownload} onClick={() => s.setAutoDownload(!s.autoDownload)} />
+            </Row>
+          ) : (
+            <Row label="녹음 음원 자동 저장" description="기기 음성 사용 중에는 받지 않아요. 녹음 음성을 선택하면 자동 저장을 설정할 수 있어요."><span className="text-sm text-slate-500">사용 안 함</span></Row>
+          )}
+          <Row label="Wi-Fi에서만 음원 받기" description="모바일 데이터 사용을 줄이고 Wi-Fi에서만 오프라인 음원을 받아요.">
+            <Toggle label="Wi-Fi에서만 음원 받기" on={s.wifiOnlyDownloads} onClick={() => s.setWifiOnlyDownloads(!s.wifiOnlyDownloads)} />
+          </Row>
+        </Card>
+        <SectionHeader title="권별 녹음 음원" subtitle="녹음 음성이 필요하면 받기를 눌러 원하는 권만 직접 저장할 수 있어요." />
+        <Card className="divide-y divide-slate-200">
+          {[1, 2, 3, 4, 5, 6, 7, 8].map((v) => <VolDownload key={v} vol={v} />)}
+        </Card>
+      </section>
+
+      {/* 6. 기록 백업 */}
+      <section>
+        <SectionHeader title="기록 백업" subtitle="이 앱은 서버가 없어 기록이 이 기기 안에만 저장됩니다. 기기를 바꾸거나 앱을 다시 설치하기 전에 백업해 두세요." />
         <Card className="p-4 space-y-3">
-          <p className="text-sm text-slate-500 leading-snug">
-            이 앱은 서버가 없어 기록이 이 기기 안에만 저장됩니다. 기기를 바꾸거나 앱을 다시 설치하기 전에 백업해 두세요.
-          </p>
           <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" onChange={(e) => void onImport(e)} />
           <div className="flex flex-wrap gap-2">
             <button type="button" onClick={onExport} className="inline-flex items-center gap-1.5 rounded-full bg-brand text-white text-sm font-semibold px-3 py-2">
@@ -400,7 +388,10 @@ export default function SettingsPage() {
           </div>
           {msg && <p className={`text-sm ${msg.error ? 'text-red-600' : 'text-green-700'}`}>{msg.text}</p>}
         </Card>
-        <div className="mb-1 mt-4 flex items-center justify-between"><h3 className="text-sm font-semibold text-slate-700">저장 공간</h3><button type="button" onClick={refresh} className="inline-flex items-center gap-1 text-sm text-brand"><Icon name="refresh" size={14} /> 새로고침</button></div>
+        <div className="mb-1 mt-4 flex items-center justify-between">
+          <h3 className="text-sm font-semibold text-slate-700">저장 공간</h3>
+          <button type="button" onClick={refreshStorage} className="inline-flex items-center gap-1 text-sm text-brand"><Icon name="refresh" size={14} /> 새로고침</button>
+        </div>
         <Card className="p-4 space-y-3">
           {storage?.supported ? (
             <>
@@ -420,7 +411,50 @@ export default function SettingsPage() {
           ) : (
             <p className="text-sm text-slate-500">브라우저가 저장 공간 정보를 제공하지 않습니다.</p>
           )}
-          <div className="flex flex-wrap gap-2 pt-1">
+        </Card>
+      </section>
+
+      {/* 7. 정보 */}
+      <section>
+        <SectionHeader title="정보" />
+        <AppUpdate compact />
+        <Card className="divide-y divide-slate-200 mt-2">
+          <div className="p-4 space-y-2 text-sm">
+            <p className="font-semibold">현재 사용 모드: {basic ? '기본 학습' : '전체 기능'}</p>
+            <p className="text-slate-600">구형 Android·Chrome에서는 교재·듣기 위주의 기본 학습 모드로 실행해요. 전체 기능은 지원 중인 Android와 최신 Chrome에서 이용하세요. 기본 모드도 같은 최신 ChinSpeak로 업데이트돼요.</p>
+            <div className="flex flex-wrap gap-2 pt-1">
+              <a className="inline-block rounded-full border border-brand px-3 py-2 font-semibold text-brand text-xs" href={`${import.meta.env.BASE_URL}browser.html#/`}>브라우저 호환 모드 열기</a>
+              <a className="inline-block rounded-full border border-brand px-3 py-2 font-semibold text-brand text-xs" href={openInChromeUrl(`${window.location.origin}${import.meta.env.BASE_URL}`)}>Chrome에서 열고 다시 설치</a>
+              {window.location.pathname.endsWith('/browser.html') && <a className="inline-block text-brand underline text-xs" href={`${import.meta.env.BASE_URL}#/`}>일반 주소로 열기</a>}
+            </div>
+            <p className="text-xs text-slate-500">호환 화면을 Chrome에서 연 뒤 ⋮ → 홈 화면에 추가 → 바로가기 만들기로 추가하세요.</p>
+          </div>
+          <Link to="/series" className="flex items-center justify-between gap-3 px-4 py-3">
+            <span className="inline-flex items-center gap-2"><Icon name="map" size={16} className="text-brand" /> Speak 시리즈 · 다른 언어 앱</span>
+            <Icon name="chevronRight" size={16} className="text-slate-400" />
+          </Link>
+          <Link to="/help" className="flex items-center justify-between gap-3 px-4 py-3">
+            <span className="inline-flex items-center gap-2"><Icon name="help" size={16} className="text-brand" /> 도움말</span>
+            <Icon name="chevronRight" size={16} className="text-slate-400" />
+          </Link>
+          {fbUrl && (
+            <a href={fbUrl} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between gap-3 px-4 py-3">
+              <span className="inline-flex items-center gap-2"><Icon name="flag" size={16} className="text-brand" /> 오류·표현 제보</span>
+              <Icon name="chevronRight" size={16} className="text-slate-400" />
+            </a>
+          )}
+          <Link to="/settings/about" className="flex items-center justify-between gap-3 px-4 py-3">
+            <span className="inline-flex items-center gap-2"><Icon name="info" size={16} className="text-brand" /> 앱 정보 · 라이선스</span>
+            <Icon name="chevronRight" size={16} className="text-slate-400" />
+          </Link>
+        </Card>
+      </section>
+
+      {/* 8. 초기화 */}
+      <section>
+        <SectionHeader title="초기화" />
+        <Card className="p-4 space-y-3">
+          <div className="flex flex-wrap gap-2">
             <button type="button" onClick={() => void onClearContent()} className={pill}>
               <Icon name="trash" size={14} /> 다운로드한 음원 비우기
             </button>
@@ -428,20 +462,7 @@ export default function SettingsPage() {
               <Icon name="trash" size={14} /> 전체 초기화
             </button>
           </div>
-        </Card>
-      </section>
-
-      <section>
-        <SectionHeader title="정보" />
-        <Card className="divide-y divide-slate-200">
-          <Link to="/settings/about" className="flex items-center justify-between gap-3 px-4 py-3">
-            <span className="inline-flex items-center gap-2"><Icon name="info" size={16} className="text-brand" /> 앱 정보 · 라이선스</span>
-            <Icon name="chevronRight" size={16} className="text-slate-400" />
-          </Link>
-          <Link to="/help" className="flex items-center justify-between gap-3 px-4 py-3">
-            <span className="inline-flex items-center gap-2"><Icon name="help" size={16} className="text-brand" /> 도움말</span>
-            <Icon name="chevronRight" size={16} className="text-slate-400" />
-          </Link>
+          <p className="text-xs text-slate-500">전체 초기화를 하면 캐시와 학습 진도·복습·형광펜·플래시카드 기록 및 설정이 모두 삭제됩니다.</p>
         </Card>
       </section>
 

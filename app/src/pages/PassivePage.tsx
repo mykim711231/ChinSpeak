@@ -12,6 +12,7 @@ import { studyLines, studySourceLabel, studyTargetText } from '../lib/studyConte
 import { useStudySource } from '../hooks/useStudySource';
 import StudySourceSelector from '../components/StudySourceSelector';
 import { isBasicMode } from '../lib/compatibility';
+import { useProgressStore } from '../stores/useProgressStore';
 
 type Mode = 'one' | 'all' | 'shuffle';
 const MODES: { v: Mode; l: string; icon: string }[] = [
@@ -28,8 +29,10 @@ export default function PassivePage() {
   const requestedId = params.get('id');
   const range = useLessonRange(requestedId, 'all');
   const rate = useSettingsStore((s) => s.ttsRate);
+  const passiveLast = useProgressStore((s) => s.passiveLast);
+  const setPassiveLast = useProgressStore((s) => s.setPassiveLast);
   const [mode, setMode] = useState<Mode>('all');
-  const [cur, setCur] = useState<string | null>(requestedId);
+  const [cur, setCur] = useState<string | null>(requestedId ?? passiveLast);
   const currentId = cur && range.selected.has(cur) ? cur : range.scope[0]?.id ?? '';
   const [playing, setPlaying] = useState(false);
   const [note, setNote] = useState<string | null>(null);
@@ -54,8 +57,8 @@ export default function PassivePage() {
     checkpoint.current = null;
     setPaused(false);
     setNote(null);
-    setCur(requestedId);
-  }, [requestedId, stop]);
+    setCur(requestedId ?? passiveLast);
+  }, [requestedId, stop]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const resetPlayback = () => {
     stop();
@@ -93,6 +96,7 @@ export default function PassivePage() {
       const lesson = await loadLesson(id);
       if (!lesson || !m || signal.aborted) break;
       setCur(id);
+      setPassiveLast(id);
       if (!basic && 'mediaSession' in navigator) {
         navigator.mediaSession.metadata = new MediaMetadata({ title: `${lesson.no}. ${lesson.titleZh} · ${studySourceLabel(source)}`, artist: 'ChinSpeak', album: `Vol.${lesson.vol}` });
         navigator.mediaSession.playbackState = 'playing';
@@ -139,7 +143,7 @@ export default function PassivePage() {
       setPlaying(false);
       if (!basic && 'mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused';
     }
-  }, [rate, source, stop, basic]);
+  }, [rate, source, stop, basic, setPassiveLast]);
 
   // 잠금화면/알림 컨트롤
   useEffect(() => {
