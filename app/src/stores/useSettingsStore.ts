@@ -17,7 +17,6 @@ type S = {
   showKo: boolean;
   fontSize: FontSize;
   theme: Theme;
-  keepAwake: boolean;
   ttsVolume: number;
   wifiOnlyDownloads: boolean;
   blueLight: BlueLight;
@@ -62,7 +61,6 @@ type S = {
   setLevel: (l: Level) => void;
   setFontSize: (f: FontSize) => void;
   setTheme: (t: Theme) => void;
-  setKeepAwake: (v: boolean) => void;
   setTtsVolume: (v: number) => void;
   setWifiOnlyDownloads: (v: boolean) => void;
   setBlueLight: (b: BlueLight) => void;
@@ -78,7 +76,6 @@ export const useSettingsStore = create<S>()(
       showKo: true,
       fontSize: 'md',
       theme: 'light',
-      keepAwake: false,
       ttsVolume: 1,
       wifiOnlyDownloads: false,
       blueLight: 0,
@@ -114,7 +111,6 @@ export const useSettingsStore = create<S>()(
       setLevel: (level) => set({ level }),
       setFontSize: (fontSize) => set({ fontSize }),
       setTheme: (theme) => set({ theme }),
-      setKeepAwake: (keepAwake) => set({ keepAwake }),
       setTtsVolume: (ttsVolume) => set({ ttsVolume }),
       setWifiOnlyDownloads: (wifiOnlyDownloads) => set({ wifiOnlyDownloads }),
       setBlueLight: (blueLight) => set({ blueLight }),
@@ -125,7 +121,6 @@ export const useSettingsStore = create<S>()(
         showKo: true,
         fontSize: 'md',
         theme: 'light',
-        keepAwake: false,
         ttsVolume: 1,
         wifiOnlyDownloads: false,
         blueLight: 0,
