@@ -91,6 +91,7 @@ export default function HomePage() {
       <section className="rounded-2xl bg-brand p-5 text-white shadow-sm">
         <div className="flex items-start gap-3">
           <div className="min-w-0 flex-1">
+            <span className="mb-1 inline-block rounded-full bg-white/20 px-2.5 py-0.5 text-xs font-semibold">Speak 클래식</span>
             <p className="text-sm opacity-80">현대 중국어 회화</p>
             <h1 className="mt-1 text-3xl font-extrabold leading-tight break-keep">대화로 배우는 중국어</h1>
           </div>

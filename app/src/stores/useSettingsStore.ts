@@ -19,6 +19,8 @@ type S = {
   theme: Theme;
   ttsVolume: number;
   wifiOnlyDownloads: boolean;
+  /** 편하게 듣기 재생 중 터치를 막아 화면 이동을 방지한다. */
+  passiveLock: boolean;
   blueLight: BlueLight;
   ttsRate: number;
   voiceMode: 'device' | 'recorded';
@@ -63,6 +65,7 @@ type S = {
   setTheme: (t: Theme) => void;
   setTtsVolume: (v: number) => void;
   setWifiOnlyDownloads: (v: boolean) => void;
+  setPassiveLock: (v: boolean) => void;
   setBlueLight: (b: BlueLight) => void;
   setTtsRate: (r: number) => void;
   resetSettings: () => void;
@@ -78,6 +81,7 @@ export const useSettingsStore = create<S>()(
       theme: 'light',
       ttsVolume: 1,
       wifiOnlyDownloads: false,
+      passiveLock: false,
       blueLight: 0,
       ttsRate: 1,
       voiceMode: 'device',
@@ -113,6 +117,7 @@ export const useSettingsStore = create<S>()(
       setTheme: (theme) => set({ theme }),
       setTtsVolume: (ttsVolume) => set({ ttsVolume }),
       setWifiOnlyDownloads: (wifiOnlyDownloads) => set({ wifiOnlyDownloads }),
+      setPassiveLock: (passiveLock) => set({ passiveLock }),
       setBlueLight: (blueLight) => set({ blueLight }),
       setTtsRate: (ttsRate) => set({ ttsRate }),
       resetSettings: () => set((state) => ({
@@ -123,6 +128,7 @@ export const useSettingsStore = create<S>()(
         theme: 'light',
         ttsVolume: 1,
         wifiOnlyDownloads: false,
+        passiveLock: false,
         blueLight: 0,
         ttsRate: 1,
         voiceMode: 'device',

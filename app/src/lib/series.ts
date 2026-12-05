@@ -7,51 +7,19 @@ export type SeriesApp = {
   /** Windows 음성 로케일 */ windowsLocale: string;
 };
 
-/** Speak 시리즈 앱 목록. SpeakThai 등 템플릿 앱과 같은 목록을 쓴다. 앱이 늘면 이 목록만 갱신한다. 모든 앱이 같은 출처의 `/앱이름/` 경로에 배포된다. */
+/** Speak 시리즈 앱 목록(ChinSpeak·EngSpeak·JapanSpeak). Speak<언어> 앱과는 별개 시리즈다. 앱이 늘면 이 목록만 갱신한다. 모든 앱이 같은 출처의 `/앱이름/` 경로에 배포된다. */
 export const SERIES: readonly SeriesApp[] = [
   {
-    name: 'SpeakArabic', id: 'speakarabic', langKo: '아랍어',
-    standard: '현대 표준 아랍어(MSA)', reading: '하라카트·로마자', ttsLocale: 'ar-SA', windowsLang: '아랍어(사우디아라비아)', windowsLocale: 'ar-SA',
-  },
-  {
-    name: 'SpeakChinese', id: 'speakchinese', langKo: '중국어',
+    name: 'ChinSpeak', id: 'chinspeak', langKo: '중국어',
     standard: '본토 보통화', reading: '병음·성조', ttsLocale: 'zh-CN', windowsLang: '중국어 간체(중국)', windowsLocale: 'zh-CN',
   },
   {
-    name: 'SpeakEnglish', id: 'speakenglish', langKo: '영어',
+    name: 'EngSpeak', id: 'engspeak', langKo: '영어',
     standard: '미국 영어', reading: 'IPA', ttsLocale: 'en-US', windowsLang: '영어(미국)', windowsLocale: 'en-US',
   },
   {
-    name: 'SpeakFrench', id: 'speakfrench', langKo: '프랑스어',
-    standard: '프랑스 표준 프랑스어', reading: 'IPA', ttsLocale: 'fr-FR', windowsLang: '프랑스어(프랑스)', windowsLocale: 'fr-FR',
-  },
-  {
-    name: 'SpeakGerman', id: 'speakgerman', langKo: '독일어',
-    standard: '독일 표준 독일어', reading: 'IPA', ttsLocale: 'de-DE', windowsLang: '독일어(독일)', windowsLocale: 'de-DE',
-  },
-  {
-    name: 'SpeakIndonesian', id: 'speakindonesian', langKo: '인도네시아어',
-    standard: '표준 인도네시아어', reading: 'IPA', ttsLocale: 'id-ID', windowsLang: '인도네시아어(인도네시아)', windowsLocale: 'id-ID',
-  },
-  {
-    name: 'SpeakJapanese', id: 'speakjapanese', langKo: '일본어',
-    standard: '표준 일본어', reading: '히라가나 읽기', ttsLocale: 'ja-JP', windowsLang: '일본어(일본)', windowsLocale: 'ja-JP',
-  },
-  {
-    name: 'SpeakRussian', id: 'speakrussian', langKo: '러시아어',
-    standard: '표준 러시아어', reading: '강세·IPA', ttsLocale: 'ru-RU', windowsLang: '러시아어(러시아)', windowsLocale: 'ru-RU',
-  },
-  {
-    name: 'SpeakSpanish', id: 'speakspanish', langKo: '스페인어',
-    standard: '중립 라틴아메리카 스페인어', reading: '강세·IPA', ttsLocale: 'es-419 우선, 없으면 es-MX', windowsLang: '스페인어(멕시코)', windowsLocale: 'es-MX',
-  },
-  {
-    name: 'SpeakThai', id: 'speakthai', langKo: '태국어',
-    standard: '방콕 기준 표준 태국어', reading: '로마자·성조', ttsLocale: 'th-TH', windowsLang: '태국어(태국)', windowsLocale: 'th-TH',
-  },
-  {
-    name: 'SpeakVietnamese', id: 'speakvietnamese', langKo: '베트남어',
-    standard: '하노이 기준 표준 베트남어', reading: '성조·IPA', ttsLocale: 'vi-VN', windowsLang: '베트남어(베트남)', windowsLocale: 'vi-VN',
+    name: 'JapanSpeak', id: 'japanspeak', langKo: '일본어',
+    standard: '표준 일본어', reading: '가나·요미가나', ttsLocale: 'ja-JP', windowsLang: '일본어(일본)', windowsLocale: 'ja-JP',
   },
 ];
 

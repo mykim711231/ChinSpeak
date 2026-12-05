@@ -6,6 +6,7 @@ import { playPassive, stopPassive } from '../lib/tts';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import { useOfflineStore } from '../stores/useOfflineStore';
 import Icon from '../components/Icon';
+import ScreenLock from '../components/ScreenLock';
 import LessonRange from '../components/LessonRange';
 import { useLessonRange } from '../hooks/useLessonRange';
 import { studyLines, studySourceLabel, studyTargetText } from '../lib/studyContent';
@@ -29,6 +30,9 @@ export default function PassivePage() {
   const requestedId = params.get('id');
   const range = useLessonRange(requestedId, 'all');
   const rate = useSettingsStore((s) => s.ttsRate);
+  const passiveLock = useSettingsStore((s) => s.passiveLock);
+  const setPassiveLock = useSettingsStore((s) => s.setPassiveLock);
+  const [unlocked, setUnlocked] = useState(false);
   const passiveLast = useProgressStore((s) => s.passiveLast);
   const setPassiveLast = useProgressStore((s) => s.setPassiveLast);
   const [mode, setMode] = useState<Mode>('all');
@@ -88,6 +92,7 @@ export default function PassivePage() {
     setPaused(false);
     if (!resume) checkpoint.current = null;
     let id: string | null = startId;
+    setUnlocked(false);
     setPlaying(true);
     setNote(null);
     let emptyLessons = 0;
@@ -203,10 +208,21 @@ export default function PassivePage() {
                 <Icon name="play" size={16} /> {paused ? '이어서 듣기' : '재생'}
               </button>
             )}
+            <label className="inline-flex items-center gap-2 text-sm">
+              <input type="checkbox" checked={passiveLock} className="accent-brand"
+                onChange={(event) => { setPassiveLock(event.target.checked); setUnlocked(false); }} />
+              화면 이동 방지
+            </label>
             {!currentId && <span role="status" className="text-xs text-slate-500">재생할 과를 선택해 주세요.</span>}
           </div>
+          <p className="text-xs text-slate-500">켜 두고 재생하면 재생 중 터치를 막아요. 주머니에 넣어도 화면이 바뀌지 않아요.</p>
           {note && <p role="status" className="text-xs text-amber-800">{note}</p>}
         </>
+      )}
+      {playing && passiveLock && !unlocked && (
+        <ScreenLock
+          title={(() => { const lesson = range.lessons.find((item) => item.id === currentId); return lesson ? `${lesson.vol}권 ${lesson.no}과 · ${lesson.titleKo}` : ''; })()}
+          onUnlock={() => setUnlocked(true)} />
       )}
       <Link to="/study" className="block text-center text-sm text-slate-500 underline">학습 메뉴</Link>
     </main>

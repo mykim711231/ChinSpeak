@@ -67,6 +67,11 @@ export default function SeriesPage() {
       <ul className="card divide-y divide-slate-200 !p-0">
         {SERIES.map((app) => <Row key={app.id} app={app} online={online} onQr={() => setQr(app)} />)}
       </ul>
+      <p className="text-sm">
+        <a href={`${window.location.origin}/SpeakEnglish/#/series`} {...(isStandalone() ? { target: '_blank', rel: 'noopener' } : {})} className="font-semibold text-brand underline">
+          언어별 Speak 앱(Speak 시리즈) 더 보기 →
+        </a>
+      </p>
       <p className="text-xs text-slate-500">설치한 앱이 있으면 앱으로 열릴 수 있어요. 기기와 브라우저에 따라 새 창이나 브라우저로 열릴 수도 있어요.</p>
       <details className="card">
         <summary className="cursor-pointer font-semibold">언어별 음성 기준</summary>
