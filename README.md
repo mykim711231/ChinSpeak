@@ -2,6 +2,19 @@
 
 ChinTalk와 별도로 만드는 **회화 중심 중국어 학습 PWA**입니다. 상황과 관계에 맞는 실제 대화를 듣고, 핵심 표현과 단어를 익힌 뒤 대사를 따라 말하는 구조를 목표로 합니다.
 
+## 유틸리티
+
+아래 명령은 프로젝트의 [app](app/) 폴더에서 실행합니다. 전체 명령은 [package.json](app/package.json)에 있습니다.
+
+| 명령 | 용도 |
+|---|---|
+| `npm run dev` | 로컬 개발 서버를 시작한다. |
+| `npm run build:content` | 중국어 원고에서 앱용 교재 데이터를 생성한다. |
+| `npm run verify:dict` | 사전의 구조와 교재 단어 수록 범위를 검사한다. |
+| `npm run verify:tts` | 교재에 대응하는 음성의 수록 범위를 검사한다. |
+| `npm run test:meaning` | 대사의 의미 단위 처리를 테스트한다. |
+| `npm run test:pwa` | 프로덕션 빌드 후 브라우저에서 PWA 업데이트 동작을 테스트한다. |
+
 - **현재 상태**: Phase 0 파일럿 — vol1 1과 「인사」 수록
 - **최종 목표**: 8권 160과
 - **앱 주소(예정)**: https://mykim711231.github.io/ChinSpeak/
