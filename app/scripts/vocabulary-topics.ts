@@ -27,8 +27,8 @@ const explicitGroups = (lesson: Lesson): VocabularyGroup[] =>
   }));
 
 function readTopics(path: string, lessonIds: Set<string>) {
-  const topics = new Map<string, VocabularyGroup[]>();
-  let lesson: VocabularyGroup[] | undefined;
+  const topics = new Map<string, { groups: VocabularyGroup[]; append: boolean }>();
+  let lesson: { groups: VocabularyGroup[]; append: boolean } | undefined;
   let group: VocabularyGroup | undefined;
 
   for (const line of readFileSync(path, 'utf8').split(/\r?\n/)) {
@@ -36,14 +36,16 @@ function readTopics(path: string, lessonIds: Set<string>) {
     if (heading) {
       const id = heading[1];
       if (!lessonIds.has(id) || topics.has(id)) throw new Error(`알 수 없는 묶음 단어 과 ID: ${id}`);
-      lesson = [];
+      lesson = { groups: [], append: false };
       topics.set(id, lesson);
       group = undefined;
+    } else if (lesson && !group && line.trim() === '- 방식: 추가') {
+      lesson.append = true;
     } else if (line.startsWith('### ')) {
       const title = line.slice(4).trim();
-      if (!lesson || !title || lesson.some((entry) => entry.title === title)) throw new Error(`알 수 없는 묶음 단어 제목: ${line}`);
+      if (!lesson || !title || lesson.groups.some((entry) => entry.title === title)) throw new Error(`알 수 없는 묶음 단어 제목: ${line}`);
       group = { title, words: [], kind: 'situation', description: `${title}에서 함께 익히는 단어`, scope: 'lesson' };
-      lesson.push(group);
+      lesson.groups.push(group);
     } else if (group && /^-\s*(유형|종류|설명|연결|서브 상황|범위)\s*:/.test(line)) {
       const [, key, value] = line.match(/^-\s*(유형|종류|설명|연결|서브 상황|범위)\s*:\s*(.*)$/) ?? [];
       if (key === '유형' || key === '종류') group.kind = groupKind(value);
@@ -51,17 +53,17 @@ function readTopics(path: string, lessonIds: Set<string>) {
       else if (key === '연결' || key === '서브 상황') group.sourceSubSituationId = value.trim();
       else if (key === '범위') group.scope = value.trim() === 'series' ? 'series' : 'lesson';
     } else if (line.startsWith('|') && !/^\|\s*(?:표제어|---)/.test(line)) {
-      const [, term, reading, pos, meaning, nuance] = line.split('|').map((cell) => cell.trim());
-      if (!group || !term || !pos || !meaning || (!reading && pos !== '표현')) {
+      const [, term, reading, pos, meaning, nuance, example, exampleReading, exampleKo] = line.split('|').map((cell) => cell.trim());
+      if (!group || !term || !pos || !meaning || (!reading && pos !== '표현') || !!example !== !!exampleKo || !!example !== !!exampleReading) {
         throw new Error(`잘못된 묶음 단어 줄: ${line}`);
       }
-      group.words.push(makeWord(term, reading, pos, meaning, nuance));
+      group.words.push({ ...makeWord(term, reading, pos, meaning, nuance), ...(example && { exZh: example, exPinyin: exampleReading, exKo: exampleKo }) });
     }
   }
 
-  for (const [id, groups] of topics) {
+  for (const [id, { groups, append }] of topics) {
     const terms = groups.flatMap((group) => group.words.map((word) => wordKey(getTerm(word))));
-    if (groups.length < 2 || groups.some((group) => group.words.length === 0) || new Set(terms).size !== terms.length) {
+    if (groups.length < (append ? 1 : 2) || groups.some((group) => group.words.length === 0) || new Set(terms).size !== terms.length) {
       throw new Error(`묶음 단어가 비었거나 중복 표제어가 있습니다: ${id}`);
     }
   }
@@ -82,8 +84,8 @@ export function writeVocabularyTopics(root: string, lessons: Lesson[]) {
   const topics: Record<string, VocabularyGroup[]> = {};
   for (const lesson of lessons) {
     const authored = overrides.get(lesson.id);
-    if (authored) {
-      topics[lesson.id] = authored;
+    if (authored && !authored.append) {
+      topics[lesson.id] = authored.groups;
       continue;
     }
 
@@ -116,7 +118,7 @@ export function writeVocabularyTopics(root: string, lessons: Lesson[]) {
       groups.push({ title: '보충 단어', kind: 'related', description: '이 과에서 함께 익힐 단어', scope: 'lesson', words: fallback });
     }
     if (groups.length < 2) throw new Error(`묶음 단어 과부족: ${lesson.id}`);
-    topics[lesson.id] = groups;
+    topics[lesson.id] = authored?.append ? [...groups, ...authored.groups] : groups;
   }
 
   const output = join(root, 'app', 'public', 'data', 'vocabulary-groups.json');
